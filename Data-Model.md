@@ -13,7 +13,11 @@ We build BWT for the **reverse** sequences, or equivalently sort the **reverse p
 * Each path is terminated by **endmarker** node *0*, which is not a real node of the graph.
 * **Path identifiers** are integers starting from *0* denoting the order of insertion.
 
-## Input format
+## Construction and input format
+
+The input is a concatenation of **0-terminated integer sequences**. It is stored as an SDSL integer vector: either **in memory** as `int_vector<0>` or **on disk** as `int_vector_buffer<0>`.
+
+GBWT construction is **incremental**. We insert a **batch** of sequences into a dynamic FM-index, **extending** each sequence in the batch simultaneously by one node.
 
 ## Queries
 
