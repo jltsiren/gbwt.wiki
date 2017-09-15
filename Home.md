@@ -1,0 +1,20 @@
+# Documentation
+
+* [[Data model|Data Model]]
+* [[File formats|File Formats]]
+* Interface: [[Construction|Construction Interface]] | [[Queries|Query Interface]]
+* Benchmarks
+* [[Version history|Version History]]
+
+# Public interface
+
+* [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h): Construction interface
+  * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
+* [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h): Query interface
+  * Includes [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h)
+  * Includes [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h)
+* [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h): File formats
+  * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
+* [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h): Support structures
+  * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
+* [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h): Definitions and utility methods
