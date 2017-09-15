@@ -1,10 +1,10 @@
-# Introduction
+## Introduction
 
 Graph BWT (GBWT) is a **substring index** for collections of **similar paths** in a graph. It is implemented as a **multi-string BWT** of the node sequences. Hence GBWT is a variant of the graph extension (gPBWT) of the **positional BWT** (PBWT).
 
 We build BWT for the **reverse** sequences, or equivalently sort the **reverse prefixes** of the paths in **lexicographic order**. As a result, **LF-mapping** moves forward on the paths.
 
-# Assumptions
+## Assumptions
 
 * We store **arbitrary paths** in a **general graph**.
 * The collection of paths is **highly repetitive**, making the BWT compressible with **run-length encoding**.
@@ -13,9 +13,9 @@ We build BWT for the **reverse** sequences, or equivalently sort the **reverse p
 * Each path is terminated by **endmarker** node *0*, which is not a real node of the graph.
 * **Path identifiers** are integers starting from *0* denoting the order of insertion.
 
-# Input format
+## Input format
 
-# Queries
+## Queries
 
 As an FM-index, GBWT supports many kinds of queries. The following have been implemented so far:
 
