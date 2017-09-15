@@ -69,6 +69,9 @@ The compressed index is used for **queries** and **serialization**. It is roughl
   * If the run length is less than *x*, it is encoded in the first byte as *run length - 1*.
   * Otherwise the first byte contains *x* and the following bytes encode *run length - x* using `ByteCode`.
   * If the local alphabet size (outdegree) is too large, we encode pair *(edge rank, run length - 1)* using `ByteCode`.
+* **Sampled identifiers** are stored in a global structure.
+  * Some nodes have many samples, making linear search through them expensive.
+  * Many nodes have samples, making the overhead from individual structures high.
 
 ```
 struct RecordArray
@@ -84,6 +87,27 @@ struct RecordArray
 * `index` marks the start of each record with 1-bits, while `select` is used for finding the 1-bits.
 * `data` is a byte array containing the encoding.
 
+```
+struct DASamples
+{
+  sdsl::bit_vector                 sampled_records;
+  sdsl::bit_vector::rank_1_type    record_rank;
+
+  sdsl::sd_vector<>                bwt_ranges;
+  sdsl::sd_vector<>::select_1_type bwt_select;
+
+  sdsl::sd_vector<>                sampled_offsets;
+  sdsl::sd_vector<>::rank_1_type   sample_rank;
+
+  sdsl::int_vector<0>              array;
+};
+```
+
+* `sampled_records` tells whether a record has samples, while `record_rank` gives a rank among the records with samples.
+  * As most nodes do not have samples, this offers a quick way of skipping them when searching for the next sample.
+* `bwt_ranges` is a bitvector over the concatenated offset space of the records with samples. 1-bits mark the beginning of each record, and `bwt_select` is used for finding the 1-bits.
+* `sampled_offsets` is another bitvector over the concatenated offset spaces, marking the sampled offsets with 1-bits. `sample_rank` gives a rank among the samples.
+* `array` contains the sampled path identifiers.
 
 ```
 class GBWT
