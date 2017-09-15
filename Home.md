@@ -1,4 +1,4 @@
-# Documentation
+## Documentation
 
 * [[Data model|Data Model]]
 * [[File formats|File Formats]]
@@ -6,7 +6,7 @@
 * Benchmarks
 * [[Version history|Version History]]
 
-# Public interface
+## Public interface
 
 * [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h): Construction interface
   * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
