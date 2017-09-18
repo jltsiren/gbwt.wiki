@@ -15,6 +15,11 @@ We build BWT for the **reverse** sequences, or equivalently sort the **reverse p
 
 ## Construction and input format
 
+```
+typedef sdsl::int_vector<0>        text_type;
+typedef sdsl::int_vector_buffer<0> text_buffer_type;
+```
+
 The input is a concatenation of **0-terminated integer sequences**. It is stored as an SDSL integer vector: either **in memory** as `int_vector<0>` or **on disk** as `int_vector_buffer<0>`.
 
 GBWT construction is **incremental**. We insert a **batch** of sequences into a dynamic FM-index, **extending** each sequence in the batch simultaneously by one node.
