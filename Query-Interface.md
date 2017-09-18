@@ -18,7 +18,7 @@ The interface uses several aliases for `size_type`:
 * `comp_type`: **Record identifier**, compacted node identifier.
 * `rank_type`: **Edge rank**, a character in the local alphabet of a record.
 
-Plain `size_type` is used for **path identifiers** and **offsets** within a record.
+Plain `size_type` is used for **path identifiers** and **record offsets**.
 
 ### Ranges
 
@@ -54,12 +54,21 @@ typedef std::pair<rank_type, size_type> run_type;
 typedef std::pair<size_type, size_type> sample_type;
 ```
 
-* `edge_type`: Node identifier and offset within a record.
+* `edge_type`: Node identifier and record offset.
 * `run_type`: Edge rank and run length.
-* `sample_type`: Offset within a record and path identifier.
+* `sample_type`: Record offset and path identifier.
 
 ## Index statistics
 
+
 ## Navigation and searching
+
+These operations are based on **positions** expressed as a combination of a **node identifier** and a **record offset**. They return either positions or offsets. Errors are expressed with `invalid_edge()`, `invalid_offset()`, or `Range::empty_range()`.
+
+* `edge_type LF(node_type from, size_type i) const`: Move from node `from` offset `i` to the next node on the path.
+* `edge_type LF(edge_type position) const`: As above.
+* `size_type LF(node_type from, size_type i, node_type to) const`: Start from node `from` offset `i` and get the new offset, assuming that the next node is `to`.
+* `size_type LF(edge_type position, node_type to) const`: As above.
+* `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the range of successors in node `to`.
 
 ## Sequence identifiers
