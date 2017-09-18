@@ -12,6 +12,8 @@ See [the data model|Data Model] for input specifications.
 
 ## Construction programs
 
+### Construction
+
 The main construction program is `build_gbwt`.
 
 ```
@@ -23,6 +25,8 @@ build_gbwt [options] base_name
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
+
+### Merging
 
 Existing indexes can be merged with `merge_gbwt`.
 
@@ -48,6 +52,35 @@ The construction writes **status information** to `stderr`. There are four possi
 |`Verbosity::FULL`    |        3|Adds detailed information for each batch (default)|
 
 ## GBWT construction
+
+`DynamicGBWT` is defined in [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h).
+
+GBWT construction is based on creating an empty index with the **default constructor** `DynamicGBWT()` and then **inserting** sequences into it with one or more `DynamicGBWT::insert()` calls.
+
+### Single batch
+
+If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly.
+
+```
+void insert(const text_type& text);
+```
+
+* `text`: a batch of sequences.
+
+**Example:**
+
+```
+DynamicGBWT gbwt;
+for(size_type i = 0; i < source.size(); i += 1000)
+{
+  sdsl::int_vector<0> batch = source.get(i, std::min(i + 1000, source.size()) - 1);
+  gbwt.insert(batch);
+}
+```
+
+This builds GBWT for `source`, generating batches of 1000 sequences and inserting them into an initially empty index.
+
+## Serialization
 
 ## References
 
