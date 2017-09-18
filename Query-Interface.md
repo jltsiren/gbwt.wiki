@@ -83,4 +83,43 @@ These operations are based on **positions** expressed as a combination of a **no
 * `size_type LF(edge_type position, node_type to) const`: As above.
 * `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the **range of successors** in node `to`.
 
-## Sequence identifiers
+## Path identifiers
+
+These convert **positions** to **path identifiers**. On the average, it takes *d/2* steps of `LF()` to find a sampled identifier, where *d* is the sample interval.
+
+### tryLocate(node, i)
+
+```
+size_type tryLocate(node_type node, size_type i) const
+size_type tryLocate(edge_type position) const
+```
+
+This query checks whether the given position contains a **sample**, and returns either the sampled **path identifier** or `invalid_sequence()`.
+
+* `node`: Node identifier.
+* `i`: Record offset.
+* `position`: A combination of the above.
+
+### locate(node, i)
+
+```
+size_type locate(node_type node, size_type i) const
+size_type locate(edge_type position) const
+```
+
+This query returns the **path identifier** for the given position. It **iterates** `LF()` until it finds a sample. If the position is invalid, the return value is `invalid_sequence()`.
+
+* `node`: Node identifier.
+* `i`: Record offset.
+* `position`: A combination of the above.
+
+### locate(node, range)
+
+```
+std::vector<size_type> locate(node_type node, range_type range) const
+```
+
+This query returns the **set of path identifiers** for the given range of positions. It is much **faster** than calling `locate()` separately for each record offset. If the range of positions is invalid, the returned set will be empty.
+
+* `node`: Node identifier.
+* `range`: Range of record offsets.
