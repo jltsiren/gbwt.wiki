@@ -62,7 +62,7 @@ GBWT construction is based on creating an empty index with the **default constru
 If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly.
 
 ```
-void insert(const text_type& text);
+void insert(const text_type& text)
 ```
 
 * `text`: Batch of sequences.
@@ -85,7 +85,7 @@ This builds GBWT for `source`, generating batches of 1000 sequences and insertin
 If the sequences are stored **on disk**, this option inserts them in multiple batches.
 
 ```
-void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE);
+void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE)
 ```
 
 * `text`: Sequences on disk.
@@ -106,7 +106,7 @@ This inserts the sequences from file `input_name` into an empty GBWT in batches 
 This option **extracts** the sequences from a compressed GBWT and inserts them into the index. It is around **2 times slower** than the other construction options.
 
 ```
-void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE);
+void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE)
 ```
 
 * `source`: Input GBWT.
@@ -129,8 +129,8 @@ This reads the index from file `input1_name` as a dynamic GBWT `input1` and the 
 GBWT uses the **SDSL interface** for serializing and loading structures.
 
 ```
-size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const;
-void load(std::istream& in);
+size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
+void load(std::istream& in)
 ```
 
 * `out`: Any output stream.
