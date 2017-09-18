@@ -126,6 +126,21 @@ This reads the index from file `input1_name` as a dynamic GBWT `input1` and the 
 
 ## Serialization
 
+GBWT uses the **SDSL interface** for serializing and loading structures.
+
+```
+size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const;
+void load(std::istream& in);
+```
+
+* `out`: Any output stream.
+* `v`, `name`: These can be ignored by the user.
+* `in`: Any input stream.
+
+**Example:** `sdsl::store_to_file(index, filename);` writes `index` to `filename`.
+
+**Example:** `GBWT index; sdsl::load_from_file(index, filename);` loads `index` from `filename`.
+
 ## References
 
 Markus J. Bauer, Anthony J. Cox, and Giovanna Rosone: **Lightweight algorithms for constructing and inverting the BWT of string collections**.
