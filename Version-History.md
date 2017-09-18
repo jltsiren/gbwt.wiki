@@ -1,14 +1,14 @@
 ## Current version
 
-* The first pre-release.
-* Incremental index construction and GBWT merging.
-* LF-mapping and `locate()` queries for determining path identifiers.
+* ...
 
 ## Releases
 
-### ...
+### v0.1 (2017-09-18)
 
-* ...
+* The first pre-release.
+* Incremental index construction and GBWT merging.
+* LF-mapping and `locate()` queries for determining path identifiers.
 
 ## Future work
 
