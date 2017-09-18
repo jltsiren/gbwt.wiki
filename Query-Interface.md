@@ -1,5 +1,7 @@
 ## General
 
+All queries use a **single thread**. Unless otherwise noted, they are member functions of `GBWT`, which is defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h).
+
 ## Data types and utility methods
 
 These are defined in [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h).
@@ -76,6 +78,8 @@ Most of these are **fast inline functions**.
 ## Navigation and searching
 
 These operations are based on **positions** expressed as a combination of a **node identifier** and a **record offset**. They return either positions or offsets. Errors are expressed with `invalid_edge()`, `invalid_offset()`, or `Range::empty_range()`.
+
+**Invalid node identifiers** often result in a crash. They can be checked with `contains()` if necessary.
 
 * `edge_type LF(node_type from, size_type i) const`: Move from node `from` offset `i` to the **next node** on the path.
 * `edge_type LF(edge_type position) const`: As above.
