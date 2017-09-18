@@ -60,15 +60,27 @@ typedef std::pair<size_type, size_type> sample_type;
 
 ## Index statistics
 
+Most of these are **fast inline functions**.
+
+* `size_type size() const`: **Total length** of the paths.
+* `bool empty() const`: Is the index **empty**?
+* `size_type sequences() const`: **Number of sequences** in the index.
+* `size_type sigma() const`: **Alphabet size**; largest node identifier + 1.
+* `size_type effective() const`: **Effective alphabet size**; largest record identifier + 1.
+* `size_type count(node_type node) const`: **Record size** for node `node`; the number of occurrences of `node` in the BWT. Relatively expensive.
+* `bool contains(node_type node) const`: Is there **a record** for node `node`; is `node` in the effective alphabet?
+* `comp_type toComp(node_type node) const`: **Record identifier** for node `node`.
+* `size_type runs() const`: **Number of runs** in the BWT. Expensive.
+* `size_type samples() const`: **Number of sampled path identifiers** in the index.
 
 ## Navigation and searching
 
 These operations are based on **positions** expressed as a combination of a **node identifier** and a **record offset**. They return either positions or offsets. Errors are expressed with `invalid_edge()`, `invalid_offset()`, or `Range::empty_range()`.
 
-* `edge_type LF(node_type from, size_type i) const`: Move from node `from` offset `i` to the next node on the path.
+* `edge_type LF(node_type from, size_type i) const`: Move from node `from` offset `i` to the **next node** on the path.
 * `edge_type LF(edge_type position) const`: As above.
-* `size_type LF(node_type from, size_type i, node_type to) const`: Start from node `from` offset `i` and get the new offset, assuming that the next node is `to`.
+* `size_type LF(node_type from, size_type i, node_type to) const`: Start from node `from` offset `i` and get the **next offset**, assuming that the next node is `to`.
 * `size_type LF(edge_type position, node_type to) const`: As above.
-* `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the range of successors in node `to`.
+* `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the **range of successors** in node `to`.
 
 ## Sequence identifiers
