@@ -8,7 +8,7 @@ Each batch must consist of **entire sequences**. If batch size is specified in n
 
 The construction is **partially multi-threaded**. There is little benefit in using more than 2 or 4 threads, however. Index verification can take advantage of tens of threads.
 
-See [the data model|Data Model] for input specifications.
+See [[the data model|Data Model]] for input specifications.
 
 ## Construction programs
 
