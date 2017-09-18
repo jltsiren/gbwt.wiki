@@ -36,11 +36,25 @@ typedef std::pair<size_type, size_type> range_type;
 
 ### Integer pairs
 
+The following types use 32-bit integers to **reduce the size** of the dynamic GBWT: 
+
 ```
 typedef std::pair<short_type, short_type> edge_type;
 typedef std::pair<short_type, short_type> run_type;
 typedef std::pair<short_type, short_type> sample_type;
 ```
+
+Their intended semantics are the following:
+
+```
+typedef std::pair<node_type, size_type> edge_type;
+typedef std::pair<rank_type, size_type> run_type;
+typedef std::pair<size_type, size_type> sample_type;
+```
+
+* `edge_type`: Node identifier and offset within a record.
+* `run_type`: Edge rank and run length.
+* `sample_type`: Offset within a record and path identifier.
 
 ## Index statistics
 
