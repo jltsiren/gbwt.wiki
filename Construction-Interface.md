@@ -36,7 +36,7 @@ merge_gbwt [options] input1 [input2 ...] output
 
 * The program reads `input1.gbwt`, inserts the sequences from `input2.gbwt` (and further inputs) to it, and writes the merged index to `output.gbwt`.
 * For best performance, `input1` should be the largest input.
-* `-b N`: Use batch size of `N` sequences. Default: 2000.
+* `-b N`: Use batch size of `N` sequences. If the batch size is 0, all sequences are inserted as a single batch. Default: 2000.
 
 **Example:** `merge_gbwt large small1 small2 merged` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
 
@@ -65,7 +65,7 @@ If you can generate the sequences **incrementally**, this options allows buildin
 void insert(const text_type& text);
 ```
 
-* `text`: a batch of sequences.
+* `text`: Batch of sequences.
 
 **Example:**
 
@@ -73,12 +73,56 @@ void insert(const text_type& text);
 DynamicGBWT gbwt;
 for(size_type i = 0; i < source.size(); i += 1000)
 {
-  sdsl::int_vector<0> batch = source.get(i, std::min(i + 1000, source.size()) - 1);
+  text_type batch = source.get(i, std::min(i + 1000, source.size()) - 1);
   gbwt.insert(batch);
 }
 ```
 
 This builds GBWT for `source`, generating batches of 1000 sequences and inserting them into an initially empty index.
+
+### Construction from disk
+
+If the sequences are stored **on disk**, this option inserts them in multiple batches.
+
+```
+void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE);
+```
+
+* `text`: Sequences on disk.
+* `batch_size`: Batch size in number of nodes. Use 0 to insert all sequences as a single batch. Default: 100 million.
+
+**Example:**
+
+```
+DynamicGBWT gbwt;
+text_buffer_type text(input_name);
+gbwt.insert(text, 200 * MILLION);
+```
+
+This inserts the sequences from file `input_name` into an empty GBWT in batches of 200 million nodes.
+
+### Merging
+
+This option **extracts** the sequences from a compressed GBWT and inserts them into the index. It is around **2 times slower** than the other construction options.
+
+```
+void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE);
+```
+
+* `source`: Input GBWT.
+* `batch_size`: Batch size in number of sequences. Use 0 to insert all sequences as a single batch. Default: 2000.
+
+**Example:**
+
+```
+DynamicGBWT input1;
+sdsl::load_from_file(input1, input1_name);
+GBWT input2;
+sdsl::load_from_file(input2, input2_name);
+input1.insert(input2);
+```
+
+This reads the index from file `input1_name` as a dynamic GBWT `input1` and the index from file `input2_name` as a compressed GBWT `input2`. Then it inserts the sequences from `input2` into `input1`.
 
 ## Serialization
 
