@@ -27,7 +27,7 @@ As an FM-index, GBWT supports many kinds of queries. The following have been imp
 * Find the **lexicographic range** of subpaths matching the **pattern string**.
 * Determine the **identifier** of a path, given the **lexicographic rank** of a reverse prefix.
 
-# References
+## References
 
 Richard Durbin: **Efficient haplotype matching and storage using the Positional Burrows-Wheeler Transform (PBWT)**.
 Bioinformatics 30(9):1266-1272, 2014.
