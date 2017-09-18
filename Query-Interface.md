@@ -18,6 +18,8 @@ The interface uses several aliases for `size_type`:
 * `comp_type`: **Record identifier**, compacted node identifier.
 * `rank_type`: **Edge rank**, a character in the local alphabet of a record.
 
+Plain `size_type` is used for **path identifiers** and **offsets** within a record.
+
 ### Ranges
 
 ```
