@@ -1,6 +1,7 @@
 ## Current version
 
-* ...
+* High-level interface (`find()`, `extend()`, `locate()`, `extract()`) shared between `GBWT` and `DynamicGBWT`.
+* Construction from `std::vector<node_type>`, which is also the type of extracted sequences.
 
 ## Releases
 
