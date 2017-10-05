@@ -17,28 +17,33 @@ See [[the data model|Data Model]] for input specifications.
 The main construction program is `build_gbwt`.
 
 ```
-build_gbwt [options] base_name
+build_gbwt [options] input1 [input2 ...]
 ```
 
-* The program reads input from `base_name` and writes the index to `base_name.gbwt`.
+The builds an index for **all input files** `output.gbwt`. If no output is specified, there is only one input file, and no existing index is loaded, `input1` is used as the base name for output.
+
 * `-b N`: Insert the sequences in batches of `N` million nodes. Use batch size 0 to insert all sequences in a single batch. Default: 100.
+* `-i X`: Insert the sequences to an existing index `X.gbwt`.
+* `-o X`: Use `X` as the base name for output.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
+
+**Example:** `build_gbwt -i index -o output input` reads the sequences from `input`, inserts them into `index.gbwt`, and writes the result to `output.gbwt`.
 
 ### Merging
 
 Existing indexes can be merged with `merge_gbwt`.
 
 ```
-merge_gbwt [options] input1 [input2 ...] output
+merge_gbwt [options] -o output input1 input2 [input3 ...]
 ```
+The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (and further inputs) to it, and writes the merged index to `output.gbwt`. For best performance, `input1` should be the **largest input**.
 
-* The program reads `input1.gbwt`, inserts the sequences from `input2.gbwt` (and further inputs) to it, and writes the merged index to `output.gbwt`.
-* For best performance, `input1` should be the largest input.
 * `-b N`: Use batch size of `N` sequences. If the batch size is 0, all sequences are inserted as a single batch. Default: 2000.
+* `-o X`: Write the output to `X.gbwt`. Required.
 
-**Example:** `merge_gbwt large small1 small2 merged` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
+**Example:** `merge_gbwt -o merged large small1 small2` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
 
 ## Global settings
 
