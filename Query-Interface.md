@@ -1,10 +1,10 @@
 ## General
 
-All queries use a **single thread**. Unless otherwise noted, they are member functions of `GBWT`, which is defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h).
+All queries use a **single thread**. Unless otherwise noted, they are member functions of `GBWT` and `DynamicGBWT`. The structures are defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h) and [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h), respectively.
 
 ## Data types and utility methods
 
-These are defined in [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h).
+These are defined in [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h), unless otherwise noted.
 
 ### Integer types
 
@@ -60,7 +60,29 @@ typedef std::pair<size_type, size_type> sample_type;
 * `run_type`: Edge rank and run length.
 * `sample_type`: Record offset and path identifier.
 
-## Index statistics
+### Search state
+
+Many **high-level queries** use search states, which represent a range of record offsets in a node. The state is defined in [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h).
+
+```
+struct SearchState
+{
+  node_type  node;
+  range_type range;
+};
+```
+
+* `node`: Node identifier.
+* `range`: Range of record offsets.
+
+## High-level interface
+
+
+## Low-level interface
+
+The low-level interface assumes that the parameter values are **valid**. The validity can be checked with `contains()`.
+
+### Index statistics
 
 Most of these are **fast inline functions**.
 
@@ -69,25 +91,29 @@ Most of these are **fast inline functions**.
 * `size_type sequences() const`: **Number of sequences** in the index.
 * `size_type sigma() const`: **Alphabet size**; largest node identifier + 1.
 * `size_type effective() const`: **Effective alphabet size**; largest record identifier + 1.
-* `size_type count(node_type node) const`: **Record size** for node `node`; the number of occurrences of `node` in the BWT. Relatively expensive.
-* `bool contains(node_type node) const`: Is there **a record** for node `node`; is `node` in the effective alphabet?
-* `comp_type toComp(node_type node) const`: **Record identifier** for node `node`.
 * `size_type runs() const`: **Number of runs** in the BWT. Expensive.
-* `size_type samples() const`: **Number of sampled path identifiers** in the index.
+* `size_type samples() const`: **Number of sampled path identifiers** in the index. Expensive in `DynamicGBWT`.
 
-## Navigation and searching
+### Nodes
+
+* `bool contains(node_type node) const`: Is there **a record** for node `node`; is `node` in the effective alphabet?
+* `bool contains(edge_type position) const`: As above, but also checks that the **record offset** is valid.
+* `bool contains(SearchState state) const`: As above, but also checks that the **range of record offsets** is non-empty and valid.
+* `comp_type toComp(node_type node) const`: **Record identifier** for node `node`.
+* `size_type nodeSize(node_type node) const`: **Record size** for node `node`; the number of occurrences of `node` in the BWT. Relatively expensive in `GBWT`.
+
+### Navigation and searching
 
 These operations are based on **positions** expressed as a combination of a **node identifier** and a **record offset**. They return either positions or offsets. Errors are expressed with `invalid_edge()`, `invalid_offset()`, or `Range::empty_range()`.
-
-**Invalid node identifiers** often result in a crash. They can be checked with `contains()` if necessary.
 
 * `edge_type LF(node_type from, size_type i) const`: Move from node `from` offset `i` to the **next node** on the path.
 * `edge_type LF(edge_type position) const`: As above.
 * `size_type LF(node_type from, size_type i, node_type to) const`: Start from node `from` offset `i` and get the **next offset**, assuming that the next node is `to`.
 * `size_type LF(edge_type position, node_type to) const`: As above.
 * `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the **range of successors** in node `to`.
+* `range_type LF(SearchState state, node_type to) const`: As above.
 
-## Path identifiers
+### Path identifiers
 
 These convert **positions** to **path identifiers**. On the average, it takes *d/2* steps of `LF()` to find a sampled identifier, where *d* is the sample interval.
 
