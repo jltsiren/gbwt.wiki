@@ -148,6 +148,14 @@ This query returns the **set of path identifiers** for the given range of positi
 
 ### Extracting paths
 
+```
+std::vector<node_type> extract(size_type sequence) const
+```
+
+This query returns the **path** with **path identifier** `sequence`. If the identifier is invalid, the returned path is **empty**.
+
+* `sequence`: Path identifier.
+
 ## Low-level interface
 
 The low-level interface assumes that the parameter values are **valid**. The validity can be checked with `contains()`.
