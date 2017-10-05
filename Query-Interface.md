@@ -81,8 +81,48 @@ struct SearchState
 * `bool empty() const`: The same as `Range::empty(range)`.
 
 ## High-level interface
+
+The high-level queries check that the query parameters are **valid**.
+
+### Searching
+
+These queries return a **search state**, which is empty if the parameters are invalid. A pattern **matches** a search state, if the **prefixes** in the range of record offsets **end** with the pattern. The iterators are assumed to be **input iterators**.
+
+```
+template<class Iterator> SearchState find(Iterator begin, Iterator end) const
+```
+
+This query returns the **search state** matching the **pattern**.
+
+* `begin`: **Start** of the pattern, inclusive.
+* `end`: **End** of the pattern, exclusive.
+
+```
+SearchState prefix(node_type node) const
+template<class Iterator> SearchState prefix(Iterator begin, Iterator end) const
+```
+
+These queries return the **search state** for the prefixes that are **equal to pattern**.
+
+* `node`: Node identifier.
+* `begin`: Start of the pattern, inclusive.
+* `end`: End of the pattern, exclusive.
+
+```
+SearchState extend(SearchState state, node_type node) const
+template<class Iterator> SearchState extend(SearchState state, Iterator begin, Iterator end) const
+```
+
+These queries **extend the search** from the given **search state**. `extend(find(A), B)` is equivalent to searching for the **concatenation** with `find(A + B)`.
+
+* `state`: Search state where the search is started.
+* `node`: Node identifier.
+* `begin`: Start of the pattern, inclusive.
+* `end`: End of the pattern, exclusive.
+
+### Path identifiers
+
 These convert **positions** to **path identifiers**. On the average, it takes *d/2* steps of `LF()` to find a sampled identifier, where *d* is the sample interval.
-### locate(node, i)
 
 ```
 size_type locate(node_type node, size_type i) const
@@ -95,17 +135,18 @@ This query returns the **path identifier** for the given position. It **iterates
 * `i`: Record offset.
 * `position`: A combination of the above.
 
-### locate(node, range)
-
 ```
 std::vector<size_type> locate(node_type node, range_type range) const
+std::vector<size_type> locate(SearchState state) const
 ```
 
 This query returns the **set of path identifiers** for the given range of positions. It is much **faster** than calling `locate()` separately for each record offset. If the range of positions is invalid, the returned set will be empty.
 
 * `node`: Node identifier.
 * `range`: Range of record offsets.
+* `state`: A combination of the above.
 
+### Extracting paths
 
 ## Low-level interface
 
