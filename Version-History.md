@@ -18,5 +18,4 @@
 * Special case for merging when the node ids do not overlap.
 * Encode the destination of the first outgoing edge relative to the current node.
 * Construction parameters: sample interval, verbosity level.
-* Construction program: insert sequences to an existing index.
 * Memory-mapped compressed GBWT.
