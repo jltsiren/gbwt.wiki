@@ -1,4 +1,11 @@
-**Everything here is subject to change.**
+## General
+
+This describes the **current version** of the GBWT file format. The default extension is `.gbwt`.
+
+|File format version|GBWT version|Changes|
+|:-----------------:|:----------:|:------|
+|1                  |v0.2        |The first proper version, effectively the same as 0.|
+|0                  |v0.1        | |
 
 ## Records
 
