@@ -68,6 +68,7 @@ If you can generate the sequences **incrementally**, this options allows buildin
 
 ```
 void insert(const text_type& text)
+void insert(const std::vector<node_type>& text)
 ```
 
 * `text`: Batch of sequences.
