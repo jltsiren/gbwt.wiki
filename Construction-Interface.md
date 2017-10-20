@@ -6,7 +6,7 @@ GBWT is built by inserting sequences in **batches** to a dynamic FM-index (`Dyna
 
 Each batch must consist of **entire sequences**. If batch size is specified in number of nodes and the last sequence is not fully contained in the batch, the actual batch size will be **smaller than specified**.
 
-The construction is **partially multi-threaded**. There is little benefit in using more than 2 or 4 threads, however. Index verification can take advantage of tens of threads.
+The construction is **single-threaded**, as the plan is to use **task-level parallelism** to build GBWT for multiple chromosomes. There will soon be an option to do the construction in a **worker thread**, while the main thread generates more sequences. Index verification can take advantage of tens of threads.
 
 See [[the data model|Data Model]] for input specifications.
 
