@@ -1,6 +1,6 @@
 ## Documentation
 
-* [[Data model|Data Model]]
+* Data model: [[General|Data Model]] | [[Identifiers|Identifiers]]
 * [[File formats|File Formats]]
 * Interface: [[Construction|Construction Interface]] | [[Queries|Query Interface]]
 * Benchmarks
