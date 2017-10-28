@@ -4,6 +4,8 @@ Graph BWT (GBWT) is a **substring index** for collections of **similar paths** i
 
 We build BWT for the **reverse** sequences, or equivalently sort the **reverse prefixes** of the paths in **lexicographic order**. As a result, **LF-mapping** moves forward on the paths.
 
+There is [[a separate page|Identifiers]] for further discussion on node and path identifiers.
+
 ## Assumptions
 
 * We store **arbitrary paths** in a **general graph**.
