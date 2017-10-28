@@ -1,0 +1,41 @@
+## Introduction
+
+GBWT assumes that **node identifiers** and **path identifiers** are arbitrary integers without any structure. In many applications, we want to store the **orientation** of a node or a path, and then quickly find the identifier with the opposite orientation.
+
+For this purpose, GBWT provides a simple encoding, where the orientation is stored in the **low-order bit** and the actual identifier in the high-order bits of the identifier value. The encodings for node identifiers and path identifiers are **semantically separate** but functionally identical. They are defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h).
+
+See [[Data Model]] for further discussion of the data model and [[Query Interface]] for the definitions of data types.
+
+## Node
+
+```
+struct Node
+{
+  static size_type id(node_type node);
+  static bool is_reverse(node_type node);
+  static node_type encode(size_type node_id, bool reversed);
+  static node_type reverse(node_type node);
+};
+```
+
+* `static size_type id(node_type node)`: The **identifier** encoded in `node`.
+* `static bool is_reverse(node_type node)`: The **orientation** encoded in `node`.
+* `static node_type encode(size_type node_id, bool reversed)`: The **encoding** of identifier `node_id`, orientation `reversed`.
+* `static node_type reverse(node_type node)`: The same node in the **opposite orientation**.
+
+## Path
+
+```
+struct Path
+{
+  static size_type id(size_type path);
+  static bool is_reverse(size_type path);
+  static size_type encode(size_type path_id, bool reversed);
+  static size_type reverse(size_type path);
+};
+```
+
+* `static size_type id(size_type path)`: The **identifier** encoded in `path`.
+* `static bool is_reverse(size_type path)`: The **orientation** encoded in `path`.
+* `static size_type encode(size_type path_id, bool reversed)`: The **encoding** of identifier `path_id`, orientation `reversed`.
+* `static size_type reverse(size_type path)`: The same path in the **opposite orientation**.
