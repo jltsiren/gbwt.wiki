@@ -68,10 +68,14 @@ If you can generate the sequences **incrementally**, this options allows buildin
 
 ```
 void insert(const text_type& text)
+void insert(const text_type& text, size_type text_length)
 void insert(const std::vector<node_type>& text)
 ```
 
 * `text`: Batch of sequences.
+* `text_length`: Total length of the sequences including endmarkers.
+
+In a common use case, we have a single `text_type` as a buffer. When the next sequence no longer fits into the buffer, the batch is inserted into the index and the buffer is cleared. Because resizing `text_type` always causes reallocation, it is more efficient to specify the total length of the sequences instead of resizing the buffer.
 
 **Example:**
 
