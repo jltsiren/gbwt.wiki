@@ -24,4 +24,5 @@
 * Special case for merging when the node ids do not overlap.
 * Encode the destination of the first outgoing edge relative to the current node.
 * Construction parameters: sample interval, verbosity level.
+* Incremental construction without buffering: Make the `Sequence` objects public and extend each sequence by one node at a time.
 * Memory-mapped compressed GBWT.
