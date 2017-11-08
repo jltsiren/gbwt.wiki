@@ -1,6 +1,7 @@
 ## Current version
 
 * New construction option: `GBWTBuilder` collects inserted sequences and builds GBWT in a background thread.
+* Support for node and path orientations.
 
 ## Releases
 
