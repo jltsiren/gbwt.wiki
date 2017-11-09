@@ -65,7 +65,7 @@ class DynamicGBWT
 
 ## Compressed index
 
-The compressed index is used for **queries** and **serialization**. It is roughly 10x smaller and 2x slower than the dynamic index. Each record is encoded as follows:
+The compressed index is used for **queries** and **serialization**. It is up to 10x smaller typically 2x to 4. slower than the dynamic index. Each record is encoded as follows:
 
 * **Incoming edges** are not stored. The information is recomputed when the dynamic index is loaded.
 * **Outgoing edges** are encoded using `ByteCode`. The encoding starts with the outdegree, followed by the pairs of integers for each edge.
