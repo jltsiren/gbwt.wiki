@@ -192,7 +192,7 @@ builder.finish();
 builder.swapIndex(existing_index);
 ```
 
-This example first creates a `GBWTBuilder`, using the width of the largest node identifier `max_id` in reverse orientation as `node_width`. It then swaps the index with an existing index and inserts all sequences from `sequences` in both orientations. Finally it finishes the construction and spaws the contents of the index back to `existing_index`.
+This example first creates a `GBWTBuilder`, using the width of the largest node identifier `max_id` in reverse orientation as `node_width`. It then swaps the index with an existing index and inserts all sequences from `sequences` in both orientations. Finally it finishes the construction and swaps the contents of the index back to `existing_index`.
 
 ## Serialization
 
