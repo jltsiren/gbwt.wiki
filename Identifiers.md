@@ -2,7 +2,9 @@
 
 GBWT assumes that **node identifiers** and **path identifiers** are arbitrary integers without any structure. In many applications, we want to store the **orientation** of a node or a path, and then quickly find the identifier with the opposite orientation.
 
-For this purpose, GBWT provides a simple encoding, where the orientation is stored in the **low-order bit** and the actual identifier in the high-order bits of the identifier value. The encodings for node identifiers and path identifiers are **semantically separate** but functionally identical. They are defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h).
+For this purpose, GBWT uses a simple encoding, where the orientation is stored in the **low-order bit** and the actual identifier in the high-order bits of the identifier value. The encodings for node identifiers and path identifiers are **semantically separate** but functionally identical. They are defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h).
+
+The **endmarker** is always assumed to be in forward orientation. (`Node::encode(ENDMARKER, false) == ENDMARKER`, while `Node::encode(ENDMARKER, true)` should never be used.)
 
 See [[Data Model]] for further discussion of the data model and [[Query Interface]] for the definitions of data types.
 
@@ -39,3 +41,19 @@ struct Path
 * `static bool is_reverse(size_type path)`: The **orientation** encoded in `path`.
 * `static size_type encode(size_type path_id, bool reversed)`: The **encoding** of identifier `path_id`, orientation `reversed`.
 * `static size_type reverse(size_type path)`: The same path in the **opposite orientation**.
+
+## In practice
+
+Some **construction methods** support inserting the sequences in **both orientations** (see [[Construction Interface]]). The `i`-th inserted sequence gets **path identifier** `Path::encode(i, false)` in forward orientation and `Path::encode(i, true)` in reverse orientation. The following example shows how the reverse sequence is generated:
+
+```
+std::vector<node_type> reverseComplement(const std::vector<node_type>& sequence)
+{
+  std::vector<node_type> reverse_complement; reverse_complement.reserve(sequence.size());
+  for(auto iter = sequence.rbegin(); iter != sequence.rend(); ++iter)
+  {
+    reverse_complement.push_back(Node::reverse(*iter));
+  }
+  return reverse_complement;
+}
+```
