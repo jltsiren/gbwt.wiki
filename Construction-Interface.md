@@ -6,34 +6,38 @@ GBWT is built by inserting sequences in **batches** to a dynamic FM-index (`Dyna
 
 Each batch must consist of **entire sequences**. If batch size is specified in number of nodes and the last sequence is not fully contained in the batch, the actual batch size will be **smaller than specified**.
 
-The construction is **single-threaded**, as the plan is to use **task-level parallelism** to build GBWT for multiple chromosomes. There will soon be an option to do the construction in a **worker thread**, while the main thread generates more sequences. Index verification can take advantage of tens of threads.
+Some construction options support inserting sequences in **both orientations**. See [[Identifiers]] for further details.
+
+The construction is **single-threaded**, though some construction methods do the actual construction in a background **worker thread**. The **memory usage** of construction is low enough that it is feasible to run multiple **construction jobs** (e.g. for multiple chromosomes) in parallel.
 
 See [[the data model|Data Model]] for input specifications.
 
-## Construction programs
+## Construction tools
 
 ### Construction
 
-The main construction program is `build_gbwt`.
+The main construction tool is `build_gbwt`. It is effectively **single-threaded**, though it uses separate threads for reading the input and for building the index.
 
 ```
 build_gbwt [options] input1 [input2 ...]
 ```
 
-The builds an index for **all input files** `output.gbwt`. If no output is specified, there is only one input file, and no existing index is loaded, `input1` is used as the base name for output.
+This builds an index for **all input files** `output.gbwt`. If no output is specified, there is only one input file, and no existing index is loaded, `input1` is used as the base name for output.
 
 * `-b N`: Insert the sequences in batches of `N` million nodes. Use batch size 0 to insert all sequences in a single batch. Default: 100.
+* `-f`: Insert the sequences only in forward orientation. This is the default behavior.
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
 * `-o X`: Use `X` as the base name for output.
+* `-r`: Insert the sequences in both orientations.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
 
-**Example:** `build_gbwt -i index -o output input` reads the sequences from `input`, inserts them into `index.gbwt`, and writes the result to `output.gbwt`.
+**Example:** `build_gbwt -r -i index -o output input` reads the sequences from `input`, inserts them in both orientations into `index.gbwt`, and writes the result to `output.gbwt`.
 
 ### Merging
 
-Existing indexes can be merged with `merge_gbwt`.
+Existing indexes can be merged with `merge_gbwt`. This tool is **single-threaded**.
 
 ```
 merge_gbwt [options] -o output input1 input2 [input3 ...]
@@ -64,7 +68,7 @@ GBWT construction is based on creating an empty index with the **default constru
 
 ### Single batch
 
-If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly.
+If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly. These functions are **single-threaded**. They are also **space-efficient**, as they use the text directly as an input without additional buffering.
 
 ```
 void insert(const text_type& text)
@@ -92,14 +96,15 @@ This builds GBWT for `source`, generating batches of 1000 sequences and insertin
 
 ### Construction from disk
 
-If the sequences are stored **on disk**, this option inserts them in multiple batches.
+If the sequences are stored **on disk**, this option inserts them in multiple batches. The function is effectively **single-threaded**, though a it uses separate threads for reading the input and for building the index.
 
 ```
-void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE)
+void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE, bool both_orientations = false)
 ```
 
 * `text`: Sequences on disk.
 * `batch_size`: Batch size in number of nodes. Use 0 to insert all sequences as a single batch. Default: 100 million.
+* `both_orientations`: Set to `true` to index the sequences in both orientations.
 
 **Example:**
 
@@ -113,7 +118,7 @@ This inserts the sequences from file `input_name` into an empty GBWT in batches 
 
 ### Merging
 
-This option **extracts** the sequences from a compressed GBWT and inserts them into the index. It is around **2 times slower** than the other construction options.
+This option **extracts** the sequences from a compressed GBWT and inserts them into the index. It is around **2 times slower** than the other construction options. This function is **single-threaded**.
 
 ```
 void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE)
@@ -133,6 +138,23 @@ input1.insert(input2);
 ```
 
 This reads the index from file `input1_name` as a dynamic GBWT `input1` and the index from file `input2_name` as a compressed GBWT `input2`. Then it inserts the sequences from `input2` into `input1`.
+
+## Buffered construction
+
+`class GBWTBuilder` (defined in [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h)) provides a simple interface for **incremental construction**. Sequences are inserted into the **input buffer** one-by-one. When the buffer gets full, it is swapped with the **construction buffer**. A **worker thread** is then launched to insert the sequences in the construction buffer into the index.
+
+The `build_gbwt` tool and the `insert(text_buffer_type& text, ...)` function are based on `GBWTBuilder`.
+
+The **public interface** consists of the following member functions. The index itself can be accessed through the `index` member variable.
+
+```
+GBWTBuilder(size_type node_width, size_type batch_size = DynamicGBWT::INSERT_BATCH_SIZE)
+```
+
+The **constructor** creates a builder containing an empty index.
+
+* `size_type node_width`: Number of bits used to represent a node identifier.
+* `size_type batch_size`: Size of the input buffer and the construction buffer. Default: 100 million.
 
 ## Serialization
 
