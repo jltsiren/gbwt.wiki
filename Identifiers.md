@@ -49,7 +49,7 @@ Some **construction methods** support inserting the sequences in **both orientat
 ```
 std::vector<node_type> reverseComplement(const std::vector<node_type>& sequence)
 {
-  std::vector<node_type> reverse_complement; reverse_complement.reserve(sequence.size());
+  std::vector<node_type> reverse_complement;
   for(auto iter = sequence.rbegin(); iter != sequence.rend(); ++iter)
   {
     reverse_complement.push_back(Node::reverse(*iter));
