@@ -156,6 +156,44 @@ The **constructor** creates a builder containing an empty index.
 * `size_type node_width`: Number of bits used to represent a node identifier.
 * `size_type batch_size`: Size of the input buffer and the construction buffer. Default: 100 million.
 
+```
+void swapIndex(DynamicGBWT& another_index)
+```
+
+This function can be used to **swap the index** stored in the `GBWTBuilder` with another index. With it, the builder can insert the sequences into an **existing index**. If sequences have been inserted into the buffer, `finish()` should be called before calling `swapIndex()`.
+
+* `DynamicGBWT& another_index`: The index to swap the contents of `index` with.
+
+```
+void insert(std::vector<node_type>& sequence, bool both_orientations = false)
+```
+
+**Insert** a single sequence into the buffer. The sequence must not contain **endmarkers**.
+
+* `std::vector<node_type>& sequence`: The sequence to be inserted.
+* `bool both_orientations`: Set to `true` to insert the sequence in both orientations.
+
+```
+void finish()
+```
+
+**Finish** the construction. **Flushes** the buffers and **recodes** the index. The recoding sorts the outgoing edges in each record, making it possible to serialize the index.
+
+**Example:**
+
+```
+GBWTBuilder builder(bit_length(Node::encode(max_id, true)));
+builder.swapIndex(existing_index);
+for(auto& sequence : sequences)
+{
+  builder.insert(sequence, true);
+}
+builder.finish();
+builder.swapIndex(existing_index);
+```
+
+This example first creates a `GBWTBuilder`, using the width of the largest node identifier `max_id` in reverse orientation as `node_width`. It then swaps the index with an existing index and inserts all sequences from `sequences` in both orientations. Finally it finishes the construction and spaws the contents of the index back to `existing_index`.
+
 ## Serialization
 
 GBWT uses the **SDSL interface** for serializing and loading structures.
