@@ -44,7 +44,9 @@ struct Path
 
 ## In practice
 
-Some **construction methods** support inserting the sequences in **both orientations** (see [[Construction Interface]]). The `i`-th inserted sequence gets **path identifier** `Path::encode(i, false)` in forward orientation and `Path::encode(i, true)` in reverse orientation. The following example shows how the reverse sequence is generated:
+Some **construction methods** support inserting the sequences in **both orientations** (see [[Construction Interface]]). The `i`-th inserted sequence gets **path identifier** `Path::encode(i, false)` in forward orientation and `Path::encode(i, true)` in reverse orientation. (When using other construction methods, the `i`-th sequence gets identifier `i`.)
+
+The following example shows how the reverse sequence is generated:
 
 ```
 std::vector<node_type> reverseComplement(const std::vector<node_type>& sequence)
