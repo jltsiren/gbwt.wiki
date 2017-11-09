@@ -9,7 +9,7 @@ This describes the **current version** of the GBWT file format. The default exte
 
 ## Records
 
-We split the BWT into **records**. Each record contains the part of the BWT corresponding to the reverse prefixes ending with a **node** of the graph. We do not have records for the **maximal range** *[1, offset]* of node identifiers not occurring in the collection. The record contains the following information:
+We split the BWT into **records**. Each record contains the part of the BWT corresponding to the reverse prefixes starting with a **node** of the graph. We do not have records for the **maximal range** *[1, offset]* of node identifiers not occurring in the collection. The record contains the following information:
 
 * **Incoming edges** as pairs *(source node, path count)* in sorted order.
 * **Outgoing edges** as pairs *(destination node, path rank)* in sorted order.
