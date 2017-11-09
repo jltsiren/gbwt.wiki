@@ -177,7 +177,7 @@ void insert(std::vector<node_type>& sequence, bool both_orientations = false)
 void finish()
 ```
 
-**Finish** the construction. **Flushes** the buffers and **recodes** the index. The recoding sorts the outgoing edges in each record, making it possible to serialize the index.
+**Finish** the construction. **Flushes** the buffers and **recodes** the index. Recoding sorts the outgoing edges in each record, making it possible to serialize the index (see [[File Formats]]).
 
 **Example:**
 
