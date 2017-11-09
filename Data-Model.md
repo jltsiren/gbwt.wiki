@@ -26,13 +26,19 @@ The input is a concatenation of **0-terminated integer sequences**. It is stored
 
 GBWT construction is **incremental**. We insert a **batch** of sequences into a dynamic FM-index, **extending** each sequence in the batch simultaneously by one node.
 
+## Encoding
+
+We split the BWT into **records**. Each record corresponds to a **node** *v* in the graph. It contains the part of the BWT corresponding to the **reverse prefixes** starting with node *v* (prefixes ending with node *v*). The information required by `find()` and `extract()` queries is stored **locally** in the records, while `locate()` queries use a global data structure.
+
+See [[File Formats]] for further details.
+
 ## Queries
 
 As an FM-index, GBWT supports many kinds of queries. The following have been implemented so far:
 
-* **Extract** a path, given its **identifier**.
-* Find the **lexicographic range** of subpaths matching the **pattern string**.
-* Determine the **identifier** of a path, given the **lexicographic rank** of a reverse prefix.
+* **Extract** a path, given its **identifier** (`extract()`).
+* Find the **lexicographic range** of subpaths matching the **pattern string** (`find()`).
+* Determine the **identifier** of a path, given the **lexicographic rank** of a reverse prefix (`locate()`).
 
 ## References
 
