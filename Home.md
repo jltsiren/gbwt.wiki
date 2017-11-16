@@ -3,7 +3,7 @@
 * Data model: [[General|Data Model]] | [[Identifiers|Identifiers]]
 * [[File formats|File Formats]]
 * Interface: [[Construction|Construction Interface]] | [[Queries|Query Interface]]
-* Benchmarks
+* [[Benchmarks|Construction Benchmarks]]
 * [[Version history|Version History]]
 
 ## Public interface
