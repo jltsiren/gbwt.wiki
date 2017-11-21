@@ -45,6 +45,8 @@ $VG ids -j $(for i in $(seq 1 22); do echo chr${i}.vg; done)
 
 ## GBWT construction
 
+This requires a [specific fork](https://github.com/jltsiren/vg) of VG.
+
 12 construction jobs were run in parallel, starting from the largest chromosomes. The last jobs finished roughly at the same time as the construction for chromosome 2. A rough estimate of the peak memory usage is 1 GB per 10 Mbp.
 
 ```
