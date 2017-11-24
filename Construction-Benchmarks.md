@@ -28,6 +28,16 @@ do
   mv ${NAME} ${SHORT}
   mv ${NAME}.tbi ${SHORT}.tbi
 done
+
+# Get the phasings for chromosomes X and Y
+wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chrX.phase3_shapeit2_mvncall_integrated_v1b.20130502.genotypes.vcf.gz
+wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chrX.phase3_shapeit2_mvncall_integrated_v1b.20130502.genotypes.vcf.gz.tbi
+mv ALL.chrX.phase3_shapeit2_mvncall_integrated_v1b.20130502.genotypes.vcf.gz chrX.vcf.gz
+mv ALL.chrX.phase3_shapeit2_mvncall_integrated_v1b.20130502.genotypes.vcf.gz.tbi chrX.vcf.gz.tbi
+wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chrY.phase3_integrated_v2a.20130502.genotypes.vcf.gz
+wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chrY.phase3_integrated_v2a.20130502.genotypes.vcf.gz.tbi
+mv ALL.chrY.phase3_integrated_v2a.20130502.genotypes.vcf.gz chrY.vcf.gz
+mv ALL.chrY.phase3_integrated_v2a.20130502.genotypes.vcf.gz.tbi chrY.vcf.gz.tbi
 ```
 
 ## Graph construction
@@ -37,10 +47,10 @@ VG=~/vg/bin/vg
 REFERENCE=hs37d5.fa
 
 # Build the VG graphs
-seq 1 22 | parallel -j 22 "${VG} construct -C -R {} -r ${REFERENCE} -v chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
+(seq 1 22; echo X; echo Y) | parallel -j 24 "${VG} construct -C -R {} -r ${REFERENCE} -v ../data/chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
 
 # Harmonize the node ids
-$VG ids -j $(for i in $(seq 1 22); do echo chr${i}.vg; done)
+$VG ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
 ## GBWT construction
@@ -52,31 +62,33 @@ This requires a [specific fork](https://github.com/jltsiren/vg) of VG.
 ```
 VG=~/vg/bin/vg
 
-seq 1 22 | parallel -j 12 "$VG index -v chr{}.vcf.gz -x chr{}.xg -G chr{}.gbwt -p chr{}.vg 2> chr{}.log"
+(echo X; seq 1 22; echo Y) | parallel -j 12 "$VG index -v chr{}.vcf.gz -x chr{}.xg -G chr{}.gbwt -p chr{}.vg 2> chr{}.log"
 ```
 
 |Chromosome| Time (h)|GBWT (MB)|`locate()` (MB)|Total (MB)|
 |:--------:|:-------:|:-------:|:-------------:|:--------:|
-|        1 |   29.47 |     658 |           711 |     1369 |
-|        2 |   32.22 |     685 |           744 |     1429 |
-|        3 |   27.43 |     562 |           596 |     1158 |
-|        4 |   26.38 |     553 |           603 |     1156 |
-|        5 |   24.17 |     504 |           543 |     1046 |
-|        6 |   23.56 |     487 |           516 |     1003 |
-|        7 |   22.03 |     476 |           485 |      962 |
-|        8 |   21.60 |     466 |           463 |      929 |
-|        9 |   17.69 |     391 |           387 |      778 |
-|       10 |   18.56 |     420 |           415 |      835 |
-|       11 |   18.62 |     416 |           416 |      833 |
-|       12 |   17.92 |     407 |           405 |      812 |
-|       13 |   13.40 |     309 |           304 |      613 |
-|       14 |   12.33 |     293 |           284 |      577 |
-|       15 |   11.46 |     277 |           265 |      542 |
-|       16 |   12.52 |     291 |           270 |      561 |
-|       17 |   10.44 |     255 |           235 |      490 |
-|       18 |   10.45 |     239 |           228 |      467 |
-|       19 |    8.18 |     202 |           183 |      385 |
-|       20 |    8.25 |     193 |           180 |      373 |
-|       21 |    5.12 |     132 |           120 |      252 |
-|       22 |    4.92 |     133 |           122 |      256 |
-|**Total** |**32.22**|**8350** |      **8467** |**16826** |
+| 1 | 29.44 | 658 | 711 | 1369 |
+| 2 | 32.20 | 685 | 744 | 1429 |
+| 3 | 27.07 | 562 | 596 | 1158 |
+| 4 | 26.15 | 553 | 603 | 1156 |
+| 5 | 24.17 | 504 | 543 | 1046 |
+| 6 | 23.18 | 487 | 516 | 1003 |
+| 7 | 21.80 | 476 | 485 | 962 |
+| 8 | 21.44 | 466 | 463 | 929 |
+| 9 | 17.31 | 391 | 387 | 778 |
+| 10 | 18.05 | 420 | 415 | 835 |
+| 11 | 18.49 | 416 | 416 | 833 |
+| 12 | 17.40 | 407 | 405 | 812 |
+| 13 | 13.35 | 309 | 304 | 613 |
+| 14 | 12.19 | 293 | 284 | 577 |
+| 15 | 11.27 | 277 | 265 | 542 |
+| 16 | 12.39 | 291 | 270 | 561 |
+| 17 | 10.30 | 255 | 235 | 490 |
+| 18 | 10.29 | 239 | 228 | 467 |
+| 19 | 8.16 | 202 | 183 | 385 |
+| 20 | 8.18 | 193 | 180 | 373 |
+| 21 | 4.99 | 132 | 120 | 252 |
+| 22 | 4.78 | 133 | 122 | 256 |
+| X | 14.46 | 396 | 326 | 722 |
+| Y | 0.19 | 42 | 12 | 54 |
+| **Total** | **34.32** | **8788** | **8814** | **17602** |
