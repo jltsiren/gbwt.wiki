@@ -178,6 +178,7 @@ Most of these are **fast inline functions**.
 * `bool contains(edge_type position) const`: As above, but also checks that the **record offset** is valid.
 * `bool contains(SearchState state) const`: As above, but also checks that the **range of record offsets** is non-empty and valid.
 * `comp_type toComp(node_type node) const`: **Record identifier** for node `node`.
+* `node_type toNode(comp_type comp) const`: **Node identifier** for record `comp`.
 * `size_type nodeSize(node_type node) const`: **Record size** for node `node`; the number of occurrences of `node` in the BWT. Relatively expensive in `GBWT`.
 
 ### Navigation and searching
