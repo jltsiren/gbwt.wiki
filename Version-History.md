@@ -1,9 +1,14 @@
 ## Current version
 
-* New construction option: `GBWTBuilder` collects inserted sequences and builds GBWT in a background thread.
-* Support for node and path orientations.
+* ...
 
 ## Releases
+
+### v0.3 (2017-11-26)
+
+* New construction option: `GBWTBuilder` collects inserted sequences and builds GBWT in a background thread.
+* Support for node and path orientations.
+* Fast merging when the node ids do not overlap.
 
 ### v0.2 (2017-10-20)
 
@@ -22,7 +27,6 @@
 ## Future work
 
 * Construction of compressed/dynamic GBWT from the other.
-* Special case for merging when the node ids do not overlap.
 * Encode the destination of the first outgoing edge relative to the current node.
 * Construction parameters: sample interval, verbosity level.
 * Incremental construction without buffering: Make the `Sequence` objects public and extend each sequence by one node at a time.
