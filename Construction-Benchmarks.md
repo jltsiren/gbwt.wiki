@@ -65,6 +65,14 @@ VG=~/vg/bin/vg
 (echo X; seq 1 22; echo Y) | parallel -j 12 "$VG index -v chr{}.vcf.gz -x chr{}.xg -G chr{}.gbwt -p chr{}.vg 2> chr{}.log"
 ```
 
+We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and 36 GB of memory using a single thread.
+
+```
+MERGE=~/vg/deps/gbwt/merge_gbwt
+
+$MERGE -f -o merged $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}; done)
+```
+
 |Chromosome| Time (h)|GBWT (MB)|`locate()` (MB)|Total (MB)|
 |:--------:|:-------:|:-------:|:-------------:|:--------:|
 | 1 | 29.44 | 658 | 711 | 1369 |
@@ -92,3 +100,4 @@ VG=~/vg/bin/vg
 | X | 14.46 | 396 | 326 | 722 |
 | Y | 0.19 | 42 | 12 | 54 |
 | **Total** | **34.32** | **8788** | **8814** | **17602** |
+| **Merged** | **0.16** | **8849** | **9886** | **18736** |
