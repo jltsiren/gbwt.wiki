@@ -1,6 +1,6 @@
 ## Hardware
 
-The benchmarks were run on a single Amazon EC2 r3.8xlarge instance with 32 cores of Xeon E5-2670v2 and 244 gigabytes of memory.
+The benchmarks were run on a single Amazon EC2 r3.8xlarge instance with 32 cores of Xeon E5-2670v2 and 244 gigabytes of memory. Version 0.3 of GBWT and a specific fork of VG were used.
 
 ## Data
 
