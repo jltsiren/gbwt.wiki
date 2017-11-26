@@ -10,6 +10,8 @@ Some construction options support inserting sequences in **both orientations**. 
 
 The construction is **single-threaded**, though some construction methods do the actual construction in a background **worker thread**. The **memory usage** of construction is low enough that it is feasible to run multiple **construction jobs** (e.g. for multiple chromosomes) in parallel.
 
+If the construction encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
+
 See [[the data model|Data Model]] for input specifications.
 
 ## Construction tools
@@ -45,6 +47,7 @@ merge_gbwt [options] -o output input1 input2 [input3 ...]
 The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (and further inputs) to it, and writes the merged index to `output.gbwt`. For best performance, `input1` should be the **largest input**.
 
 * `-b N`: Use batch size of `N` sequences. If the batch size is 0, all sequences are inserted as a single batch. Default: 2000.
+* `-f`: Use the fast merging algorithm, assuming that the node ids in the input indexes do not overlap. Ignores `-b`.
 * `-o X`: Write the output to `X.gbwt`. Required.
 
 **Example:** `merge_gbwt -o merged large small1 small2` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
@@ -64,7 +67,7 @@ The construction writes **status information** to `stderr`. There are four possi
 
 `DynamicGBWT` is defined in [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h).
 
-GBWT construction is based on creating an empty index with the **default constructor** `DynamicGBWT()` and then **inserting** sequences into it with one or more `DynamicGBWT::insert()` calls.
+GBWT construction is based on creating an empty index with the **default constructor** `DynamicGBWT()` and then **inserting** sequences into it with one or more `DynamicGBWT::insert()` calls. There are also ways to **merge** existing GBWTs.
 
 ### Single batch
 
@@ -138,6 +141,30 @@ input1.insert(input2);
 ```
 
 This reads the index from file `input1_name` as a dynamic GBWT `input1` and the index from file `input2_name` as a compressed GBWT `input2`. Then it inserts the sequences from `input2` into `input1`.
+
+### Fast merging
+
+When the **node ids do not overlap** (e.g. the indexes are for different chromosomes), the record for a particular node will be identical in the merged GBWT and the source GBWT containing that node. We can then **merge the GBWTs** quickly by interleaving the records. This constructor is **single-threaded**.
+
+```
+GBWT(const std::vector<GBWT>& sources)
+```
+
+* `source`: Input GBWTs in the order the sequences will be inserted.
+
+**Example:**
+
+```
+std::vector<GBWT> inputs(argc - 1);
+for(int i = 1; i < argc; i++)
+{
+  std::string input_name = argv[i];
+  sdsl::load_from_file(inputs[i - 1], input_name + GBWT::EXTENSION);
+}
+GBWT merged(inputs);
+```
+
+This reads the GBWT indexes for the base names specified in the command line arguments and merges them into a single index.
 
 ## Buffered construction
 
