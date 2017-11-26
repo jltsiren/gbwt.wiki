@@ -4,7 +4,7 @@ The benchmarks were run on a single Amazon EC2 r3.8xlarge instance with 32 cores
 
 ## Data
 
-The benchmarks were based on 1000 Genomes Project phase 3 data. Only chromosomes 1-22 were used, as `vg index -v` does not support chromosomes X and Y yet.
+The benchmarks are based on 1000 Genomes Project phase 3 data.
 
 ```
 # Get the reference
