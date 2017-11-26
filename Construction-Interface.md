@@ -150,7 +150,7 @@ When the **node ids do not overlap** (e.g. the indexes are for different chromos
 GBWT(const std::vector<GBWT>& sources)
 ```
 
-* `source`: Input GBWTs in the order the sequences will be inserted.
+* `sources`: Input GBWTs in the order the sequences will be inserted.
 
 **Example:**
 
