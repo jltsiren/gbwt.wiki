@@ -166,7 +166,7 @@ Most of these are **fast inline functions**.
 
 * `size_type size() const`: **Total length** of the paths.
 * `bool empty() const`: Is the index **empty**?
-* `size_type sequences() const`: **Number of sequences** in the index.
+* `size_type sequences() const`: **Number of paths** (sequences) in the index.
 * `size_type sigma() const`: **Alphabet size**; largest node identifier + 1.
 * `size_type effective() const`: **Effective alphabet size**; largest record identifier + 1.
 * `size_type runs() const`: **Number of runs** in the BWT. Expensive.
