@@ -26,6 +26,8 @@
 
 ## Future work
 
+* Inverse suffix array functionality.
+  * Get offset for a path in a given node.
 * Construction of compressed/dynamic GBWT from the other.
 * Encode the destination of the first outgoing edge relative to the current node.
 * Construction parameters: sample interval, verbosity level.
