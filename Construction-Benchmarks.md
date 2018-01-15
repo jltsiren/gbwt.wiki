@@ -47,7 +47,7 @@ VG=~/vg/bin/vg
 REFERENCE=hs37d5.fa
 
 # Build the VG graphs
-(seq 1 22; echo X; echo Y) | parallel -j 24 "${VG} construct -C -R {} -r ${REFERENCE} -v ../data/chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
+(seq 1 22; echo X; echo Y) | parallel -j 24 "${VG} construct -C -R {} -r ${REFERENCE} -v chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
 
 # Harmonize the node ids
 $VG ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
