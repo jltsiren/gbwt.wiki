@@ -6,7 +6,7 @@ GBWT is built by inserting sequences in **batches** to a dynamic FM-index (`Dyna
 
 Each batch must consist of **entire sequences**. If batch size is specified in number of nodes and the last sequence is not fully contained in the batch, the actual batch size will be **smaller than specified**.
 
-Some construction options support inserting sequences in **both orientations**. See [[Identifiers]] for further details.
+Some construction options support inserting sequences in **both orientations**. When using this option, the node identifiers are assumed to be **already encoded** with `Node::encode()`, so that the identifier of the reverse node can be determined with `Node::reverse()`. See [[Identifiers]] for further details.
 
 The construction is **single-threaded**, though some construction methods do the actual construction in a background **worker thread**. The **memory usage** of construction is low enough that it is feasible to run multiple **construction jobs** (e.g. for multiple chromosomes) in parallel.
 
