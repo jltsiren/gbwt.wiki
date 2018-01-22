@@ -1,6 +1,6 @@
 ## Current version
 
-* New functionality: `GBWT::hasEdge()`.
+* New functionality: `GBWT::hasEdge()`, `GBWT::edges()`.
 
 ## Releases
 
