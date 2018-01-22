@@ -192,7 +192,7 @@ This function can be used to **swap the index** stored in the `GBWTBuilder` with
 * `DynamicGBWT& another_index`: The index to swap the contents of `index` with.
 
 ```
-void insert(std::vector<node_type>& sequence, bool both_orientations = false)
+void insert(const std::vector<node_type>& sequence, bool both_orientations = false)
 ```
 
 **Insert** a single sequence into the buffer. The sequence must not contain **endmarkers**.
