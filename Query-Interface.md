@@ -89,7 +89,7 @@ The high-level queries check that the query parameters are **valid**.
 These queries return a **search state**, which is empty if the parameters are invalid. A pattern **matches** a search state, if the **prefixes** in the range of record offsets **end** with the pattern. The iterators are assumed to be **input iterators**.
 
 ```
-SearchState find (node_type node) const
+SearchState find(node_type node) const
 template<class Iterator> SearchState find(Iterator begin, Iterator end) const
 ```
 
