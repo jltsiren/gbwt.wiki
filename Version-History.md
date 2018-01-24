@@ -1,6 +1,6 @@
 ## Current version
 
-* New functionality: `GBWT::hasEdge()`, `GBWT::edges()`.
+* New functionality: `GBWT::hasEdge()`, `GBWT::edges()`, `GBWT::find(node)`.
 
 ## Releases
 
