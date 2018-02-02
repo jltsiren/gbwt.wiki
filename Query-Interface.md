@@ -104,7 +104,7 @@ SearchState prefix(node_type node) const
 template<class Iterator> SearchState prefix(Iterator begin, Iterator end) const
 ```
 
-These queries return the **search state** for the prefixes that are **equal to pattern**.
+These queries return the **search state** for the prefixes of the indexed paths that are **equal to the pattern**.
 
 * `node`: Node identifier.
 * `begin`: Start of the pattern, inclusive.
