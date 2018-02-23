@@ -84,19 +84,46 @@ MAPPING=node_mapping
 
 # Harmonize the node ids
 $VG ids -j -m $MAPPING  $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
-cp $MAPPING ${MAPPING}.backup
 ```
 
 This will take several hours. The `vg ids` command produces an empty node mapping that is useful for some GCSA2 construction options.
 
 ## GBWT construction
 
-12 construction jobs were run in parallel, starting from the largest chromosomes. The last jobs finished roughly at the same time as the construction for chromosome 2. A rough estimate of the peak memory usage is 1 GB per 10 Mbp.
+We run 12 construction jobs in parallel, starting from the largest chromosomes. The last jobs will finish soon after chromosome 2. Memory usage is roughly 1 GB for each 10 Mbp. Run the following in `~/indexes` to build per-chromosome XG and GBWT indexes.
 
 ```
-VG=~/vg/bin/vg
+#!/bin/bash
 
-(echo X; seq 1 22; echo Y) | parallel -j 12 "$VG index -v chr{}.vcf.gz -x chr{}.xg -G chr{}.gbwt -p chr{}.vg 2> chr{}.log"
+(echo X; seq 1 22; echo Y) | parallel -j 12 "./build_gbwt.sh {}"
+```
+
+Script `build_gbwt.sh` contains the following:
+
+
+```
+#!/bin/bash
+# $1 - chromosome
+
+VG=~/vg/bin/vg
+DATA=~/data
+GRAPHS=~/graphs
+LOGS=~/logs
+BASENAME=chr${1}
+
+LOGFILE=${LOGS}/gbwt_${BASENAME}.log
+rm -f $LOGFILE
+
+START=$(date +%s)
+echo "Start time: $START" >> $LOGFILE
+echo >> $LOGFILE
+
+$VG index -v ${DATA}/${BASENAME}.vcf.gz -x ${BASENAME}.xg -G ${BASENAME}.gbwt -p ${GRAPHS}/${BASENAME}.vg 2>> $LOGFILE
+
+STOP=$(date +%s)
+echo >> $LOGFILE
+echo "Finish time: $STOP" >> $LOGFILE
+echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 
 We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and 36 GB of memory using a single thread.
