@@ -12,15 +12,15 @@ One Amazon EC2 r3.8xlarge instance:
 
 ## Directory structure
 
-* `/home/ubuntu/vg`: VG
-* `/home/ubuntu/data`: Downloaded data
-* `/home/ubuntu/graphs`: VG graphs
-* `/home/ubuntu/indexes`: XG/GBWT/GCSA2 indexes
-* `/home/ubuntu/logs`: Construction logs
+* `~/vg`: VG
+* `~/data`: Downloaded data
+* `~/graphs`: VG graphs
+* `~/indexes`: XG/GBWT/GCSA2 indexes
+* `~/logs`: Construction logs
 
 ## Data
 
-The benchmarks are based on 1000 Genomes Project phase 3 data. In order to download the data, run the following in `/home/ubuntu/graphs`:
+The benchmarks are based on 1000 Genomes Project phase 3 data. In order to download the data, run the following in `~/graphs`:
 
 ```
 #!/bin/bash
@@ -69,20 +69,27 @@ mv ALL.chrY.phase3_integrated_v2a.20130502.genotypes.vcf.gz.tbi chrY.vcf.gz.tbi
 
 ## Graph construction
 
+We build VG graphs with variants embedded as alt paths. Node size is limited to 32 bases for better GCSA2 query performance. In order to build the graphs, run the following in `~/graphs`:
+
 ```
+#!/bin/bash
+
 VG=~/vg/bin/vg
-REFERENCE=hs37d5.fa
+DATA=~/data
+REFERENCE=${DATA}/hs37d5.fa
+MAPPING=node_mapping
 
 # Build the VG graphs
-(seq 1 22; echo X; echo Y) | parallel -j 24 "${VG} construct -C -R {} -r ${REFERENCE} -v chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
+(seq 1 22; echo X; echo Y) | parallel -j 24 "$VG construct -C -R {} -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
 
 # Harmonize the node ids
-$VG ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+$VG ids -j -m $MAPPING  $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+cp $MAPPING ${MAPPING}.backup
 ```
 
-## GBWT construction
+This will take several hours. The `vg ids` command produces an empty node mapping that is useful for some GCSA2 construction options.
 
-This requires a [specific fork](https://github.com/jltsiren/vg) of VG.
+## GBWT construction
 
 12 construction jobs were run in parallel, starting from the largest chromosomes. The last jobs finished roughly at the same time as the construction for chromosome 2. A rough estimate of the peak memory usage is 1 GB per 10 Mbp.
 
