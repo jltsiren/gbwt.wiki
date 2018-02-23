@@ -1,27 +1,54 @@
-## Hardware
+## Hardware and software
 
-The benchmarks were run on a single Amazon EC2 r3.8xlarge instance with 32 cores of Xeon E5-2670v2 and 244 gigabytes of memory. Version 0.3 of GBWT and a specific fork of VG were used.
+One Amazon EC2 r3.8xlarge instance:
+
+* 32 cores of Xeon E5-2670v2
+* 244 gigabytes of memory
+* `/`: EBS General Purpose SSD (gp2), 128 GB
+* `/disk1`: Instance Store SSD, 320 GB
+* `/disk2`: Instance Store SSD, 320 GB
+* `/large_disk`: EBS Throughput Optimized HDD (st1), 4 TB
+* A recent version of [VG](https://github.com/vgteam/vg)
+
+## Directory structure
+
+* `/home/ubuntu/vg`: VG
+* `/home/ubuntu/data`: Downloaded data
+* `/home/ubuntu/graphs`: VG graphs
+* `/home/ubuntu/indexes`: XG/GBWT/GCSA2 indexes
+* `/home/ubuntu/logs`: Construction logs
 
 ## Data
 
-The benchmarks are based on 1000 Genomes Project phase 3 data.
+The benchmarks are based on 1000 Genomes Project phase 3 data. In order to download the data, run the following in `/home/ubuntu/graphs`:
 
 ```
+#!/bin/bash
+
 # Get the reference
 REFERENCE=hs37d5.fa
 rm -f ${REFERENCE} ${REFERENCE}.gz
 wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/${REFERENCE}.gz
 gunzip ${REFERENCE}
 
+# Get the variants
+VARIANTS=ALL.wgs.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.vcf.gz
+SHORTV=all.vcf.gz
+rm -f ${SHORTV} ${SHORTV}.tbi
+wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/${VARIANTS}
+wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/${VARIANTS}.tbi
+mv ${VARIANTS} ${SHORTV}
+mv ${VARIANTS}.tbi ${SHORTV}.tbi
+
 # Get the phasings for chromosomes 1-22
 PREFIX=ALL.chr
-SHORTP=chr
+SPREFIX=chr
 SUFFIX=.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz
-SHORTS=.vcf.gz
-for i in $(seq 1 22)
+SSUFFIX=.vcf.gz
+for i in $(seq 1 22; echo X; echo Y)
 do
   NAME=${PREFIX}${i}${SUFFIX}
-  SHORT=${SHORTP}${i}${SHORTS}
+  SHORT=${SPREFIX}${i}${SSUFFIX}
   rm -f ${SHORT} ${SHORT}.tbi
   wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/${NAME}
   wget ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/${NAME}.tbi
