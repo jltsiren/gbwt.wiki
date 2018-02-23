@@ -129,9 +129,16 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and 36 GB of memory using a single thread.
 
 ```
-MERGE=~/vg/deps/gbwt/merge_gbwt
+#!/bin/bash
 
-$MERGE -f -o merged $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}; done)
+MERGE=~/vg/deps/gbwt/merge_gbwt
+LOGS=~/logs
+OUTPUT=merged
+
+LOGFILE=${LOGS}/gbwt_merge.log
+rm -f $LOGFILE
+
+$MERGE -f -o $OUTPUT $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}; done) >> $LOGFILE
 ```
 
 |Chromosome| Time (h)|GBWT (MB)|`locate()` (MB)|Total (MB)|
