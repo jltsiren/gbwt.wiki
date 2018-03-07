@@ -15,7 +15,7 @@ One Amazon EC2 r3.8xlarge instance:
 * `~/vg`: VG
 * `~/data`: Downloaded data
 * `~/graphs`: VG graphs
-* `~/indexes`: XG/GBWT/GCSA2 indexes
+* `~/indexes`: GBWT/GCSA2 indexes
 * `~/logs`: Construction logs
 
 ## Data
@@ -118,7 +118,7 @@ START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 echo >> $LOGFILE
 
-$VG index -v ${DATA}/${BASENAME}.vcf.gz -x ${BASENAME}.xg -G ${BASENAME}.gbwt -p ${GRAPHS}/${BASENAME}.vg 2>> $LOGFILE
+$VG index -v ${DATA}/${BASENAME}.vcf.gz -G ${BASENAME}.gbwt -p ${GRAPHS}/${BASENAME}.vg 2>> $LOGFILE
 
 STOP=$(date +%s)
 echo >> $LOGFILE
