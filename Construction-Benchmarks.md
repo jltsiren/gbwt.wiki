@@ -90,7 +90,7 @@ This will take several hours. The `vg ids` command produces an empty node mappin
 
 ## GBWT construction
 
-We run 12 construction jobs in parallel, starting from the largest chromosomes. The last jobs will finish soon after chromosome 2. Memory usage is roughly 1 GB for each 10 Mbp. Run the following in `~/indexes` to build per-chromosome XG and GBWT indexes.
+We run 12 construction jobs in parallel, starting from the largest chromosomes. The last jobs will finish soon after chromosome 2. Memory usage is roughly 1 GB for each 10 Mbp. Run the following in `~/indexes` to build per-chromosome GBWT indexes.
 
 ```
 #!/bin/bash
