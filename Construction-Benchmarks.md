@@ -10,6 +10,18 @@ One Amazon EC2 r3.8xlarge instance:
 * `/large_disk`: EBS Throughput Optimized HDD (st1), 4 TB
 * A recent version of [VG](https://github.com/vgteam/vg)
 
+### New hardware
+
+The benchmarks are being updated to the following:
+
+One Amazon EC2 i3.8xlarge instance:
+
+* 32 cores of Xeon E5-2686 v4
+* 244 gigabytes of memory
+* `/`: EBS General Purpose SSD (gp2), 128 GB
+* `/large_disk`: Instance Store: 4x 1.9 TB NVMe SSD in RAID 0
+* A recent version of [VG](https://github.com/vgteam/vg)
+
 ## Directory structure
 
 * `~/vg`: VG
