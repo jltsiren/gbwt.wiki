@@ -114,7 +114,6 @@ We run 12 construction jobs in parallel, starting from the largest chromosomes. 
 
 Script `build_gbwt.sh` contains the following:
 
-
 ```
 #!/bin/bash
 # $1 - chromosome
@@ -132,7 +131,8 @@ START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 echo >> $LOGFILE
 
-$VG index -v ${DATA}/${BASENAME}.vcf.gz -G ${BASENAME}.gbwt -p ${GRAPHS}/${BASENAME}.vg 2>> $LOGFILE
+$VG index -G ${BASENAME}.gbwt -v ${DATA}/${BASENAME}.vcf.gz \
+    -F ${BASENAME}.threads -p ${GRAPHS}/${BASENAME}.vg 2>> $LOGFILE
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -145,14 +145,15 @@ We can also merge the individual GBWT indexes into a single file. This takes aro
 ```
 #!/bin/bash
 
-MERGE=~/vg/deps/gbwt/merge_gbwt
+VG=~/vg/bin/vg
 LOGS=~/logs
-OUTPUT=merged
+OUTPUT=all.gbwt
 
 LOGFILE=${LOGS}/gbwt_merge.log
 rm -f $LOGFILE
 
-$MERGE -f -o $OUTPUT $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}; done) >> $LOGFILE
+$VG gbwt -m -f -o $OUTPUT -p \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done) 2>> $LOGFILE
 ```
 
 |Chromosome| Time (h)|GBWT (MB)|`locate()` (MB)|Total (MB)|
