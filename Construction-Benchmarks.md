@@ -92,10 +92,12 @@ REFERENCE=${DATA}/hs37d5.fa
 MAPPING=node_mapping
 
 # Build the VG graphs
-(seq 1 22; echo X; echo Y) | parallel -j 24 "$VG construct -C -R {} -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -a -t 1 -m 32 > chr{}.vg"
+(seq 1 22; echo X; echo Y) | parallel -j 24 \
+    "$VG construct -r $REFERENCE -v chr{}.vcf.gz -R {} -C -a > chr{}.vg"
 
 # Harmonize the node ids
 $VG ids -j -m $MAPPING  $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+cp $MAPPING ${MAPPING}.backup
 ```
 
 This will take several hours. The `vg ids` command produces an empty node mapping that is useful for some GCSA2 construction options.
