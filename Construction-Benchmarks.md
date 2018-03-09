@@ -93,7 +93,7 @@ MAPPING=node_mapping
 
 # Build the VG graphs
 (seq 1 22; echo X; echo Y) | parallel -j 24 \
-    "$VG construct -r $REFERENCE -v chr{}.vcf.gz -R {} -C -a > chr{}.vg"
+    "$VG construct -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -R {} -C -a > chr{}.vg"
 
 # Harmonize the node ids
 $VG ids -j -m $MAPPING  $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
