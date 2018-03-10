@@ -152,7 +152,7 @@ OUTPUT=all.gbwt
 LOGFILE=${LOGS}/gbwt_merge.log
 rm -f $LOGFILE
 
-$VG gbwt -m -f -o $OUTPUT -p \
+$VG gbwt -f -o $OUTPUT -p \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done) 2>> $LOGFILE
 ```
 
