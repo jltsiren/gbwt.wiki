@@ -140,7 +140,7 @@ echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 
-We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and 36 GB of memory using a single thread.
+We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and less than 30 gigabytes of memory using a single thread.
 
 ```
 #!/bin/bash
