@@ -32,7 +32,7 @@ One Amazon EC2 i3.8xlarge instance:
 
 ## Data
 
-The benchmarks are based on 1000 Genomes Project phase 3 data. In order to download the data, run the following in `~/graphs`:
+The benchmarks are based on 1000 Genomes Project phase 3 data. In order to download the data, run the following in `~/data`:
 
 ```
 #!/bin/bash
