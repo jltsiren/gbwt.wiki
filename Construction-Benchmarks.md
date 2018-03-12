@@ -6,8 +6,9 @@ One Amazon EC2 i3.8xlarge instance:
 * 244 gigabytes of memory
 * `/`: EBS General Purpose SSD (gp2), 160 GB
 * `/large_disk`: 4x 1.9 TB NVMe SSD in RAID 0
+* Ubuntu 16.04 with Linux kernel 4.4.0
+* GCC 5.4.0
 * A recent version of [VG](https://github.com/vgteam/vg)
-* GCC version 5.4.0
 
 ## Directory structure
 
