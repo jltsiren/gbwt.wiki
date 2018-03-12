@@ -7,6 +7,7 @@ One Amazon EC2 i3.8xlarge instance:
 * `/`: EBS General Purpose SSD (gp2), 160 GB
 * `/large_disk`: 4x 1.9 TB NVMe SSD in RAID 0
 * A recent version of [VG](https://github.com/vgteam/vg)
+* GCC version 5.4.0
 
 ## Directory structure
 
