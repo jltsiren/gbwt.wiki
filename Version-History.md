@@ -1,6 +1,7 @@
 ## Current version
 
 * New functionality: `GBWT::hasEdge()`, `GBWT::edges()`, `GBWT::find(node)`.
+* Read and write data in smaller blocks to avoid the issue with >2 GB reads in GCC on macOS.
 
 ## Releases
 
