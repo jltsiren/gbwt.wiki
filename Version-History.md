@@ -27,6 +27,9 @@
 
 ## Future work
 
+* Faster endmarker.
+  * The endmarker has very high outdegree. Decompressing it for every `prefix()` / `extract()` query is wasteful.
+  * We should cache the `CompressedRecord` of the endmarker.
 * Inverse suffix array functionality.
   * Get offset for a path in a given node.
 * Construction of compressed/dynamic GBWT from the other.
