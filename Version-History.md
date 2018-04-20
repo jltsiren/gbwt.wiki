@@ -2,7 +2,7 @@
 
 * New functionality: `GBWT::hasEdge()`, `GBWT::edges()`, `GBWT::find(node)`.
 * Read and write data in smaller blocks to avoid the issue with >2 GB reads in GCC on macOS.
-* Faster `GBWT::LF(from, i)`, `gbwt::prefix()`, `gbwt::locate()`, and `gbwt::extract()` queries.
+* Faster `GBWT::LF(from, i)`, `GBWT::prefix()`, `GBWT::locate()`, and `GBWT::extract()` queries.
 
 ## Releases
 
