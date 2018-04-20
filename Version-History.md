@@ -2,7 +2,7 @@
 
 * New functionality: `GBWT::hasEdge()`, `GBWT::edges()`, `GBWT::find(node)`.
 * Read and write data in smaller blocks to avoid the issue with >2 GB reads in GCC on macOS.
-* Faster `GBWT::LF(from, i)`, `gbwt::locate()`, and `gbwt::extract()` queries.
+* Faster `GBWT::LF(from, i)`, `gbwt::prefix()`, `gbwt::locate()`, and `gbwt::extract()` queries.
 
 ## Releases
 
@@ -28,10 +28,6 @@
 
 ## Future work
 
-* Faster endmarker.
-  * The endmarker has very high outdegree. Decompressing it for every `prefix()` / `extract()` query is wasteful.
-  * We should cache the `CompressedRecord` of the endmarker.
-  * Use binary search to get the outrank of the edge to a certain node. Note that this only works when the outgoing edges are sorted (so always in `CompressedRecord`).
 * Inverse suffix array functionality.
   * Get offset for a path in a given node.
 * Construction of compressed/dynamic GBWT from the other.
