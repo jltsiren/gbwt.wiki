@@ -28,6 +28,7 @@
 
 ## Future work
 
+* Use binary search in `DynamicGBWT::tryLocate()`.
 * Inverse suffix array functionality.
   * Get offset for a path in a given node.
 * Construction of compressed/dynamic GBWT from the other.
