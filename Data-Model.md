@@ -34,14 +34,6 @@ We split the BWT into **records**. Each record corresponds to a **node** *v* in 
 
 See [[File Formats]] for further details.
 
-## Queries
-
-As an FM-index, GBWT supports many kinds of queries. The following have been implemented so far:
-
-* **Extract** a path, given its **identifier** (`extract()`).
-* Find the **lexicographic range** of subpaths matching the **pattern string** (`find()`).
-* Determine the **identifier** of a path, given the **lexicographic rank** of a reverse prefix (`locate()`).
-
 ## References
 
 Richard Durbin: **Efficient haplotype matching and storage using the Positional Burrows-Wheeler Transform (PBWT)**.
