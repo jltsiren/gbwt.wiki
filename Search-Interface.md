@@ -2,6 +2,8 @@
 
 All queries use a **single thread**. They check that the query parameters are **valid**. The following functions are member functions of `GBWT` and `DynamicGBWT`. The structures are defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h) and [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h), respectively.
 
+See [[Query Interface]] for the definitions of **search states**.
+
 ## Searching
 
 These queries return a **search state**, which is empty if the parameters are invalid. A pattern **matches** a search state, if the **prefixes** in the range of record offsets **end** with the pattern. The iterators are assumed to be **input iterators**.
