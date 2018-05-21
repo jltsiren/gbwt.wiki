@@ -1,7 +1,6 @@
 ## Documentation
 
-* Data model: [[General|Data Model]]
-* [[File formats|File Formats]]
+* Data model: [[General|Data Model]] | [[File formats|File Formats]]
 * Interface:
   * [[Data types|Data Types]]
   * [[Identifiers|Identifiers]]
