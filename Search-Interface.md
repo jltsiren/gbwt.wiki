@@ -46,6 +46,37 @@ These queries **extend the search** from the given **search state**. `extend(fin
 * `begin`: Start of the pattern, inclusive.
 * `end`: End of the pattern, exclusive.
 
+## Bidirectional search
+
+Bidirectional search maintains the **search states** for **both orientations** of the pattern. It requires that both orientations of the paths have been indexed. This can be checked with `GBWT::bidirectional()`.
+
+These queries return a **bidirectional search state**, which is empty if the parameters are invalid.
+
+### Starting the search
+
+```
+BidirectionalState bdFind(node_type node) const
+```
+
+Returns the bidirectional search state for a **pattern** consisting of a single node `node`. This is similar to the unidirectional query `find(node)`.
+
+### Extending the search forward
+
+```
+BidirectionalState bdExtendForward(BidirectionalState state, node_type node) const
+```
+
+Assume that search state `state` corresponds to pattern P. This returns the bidirectional search state for the **concatenation** of P and `node`. This is similar to the unidirectional query `extend(state, node)`.
+
+### Extending the search backward
+
+```
+BidirectionalState bdExtendBackward(BidirectionalState state, node_type node) const
+```
+
+Assume that search state `state` corresponds to pattern P. This returns the bidirectional search state for the **concatenation** of `node` and P.
+
+
 ## Determining the matching paths
 
 These convert **positions** to **path identifiers**. On the average, it takes *d/2* steps of `LF()` to find a sampled identifier, where *d* is the sample interval.
