@@ -81,6 +81,14 @@ These operations are based on **positions** expressed as a combination of a **no
 * `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the **range of successors** in node `to`.
 * `range_type LF(SearchState state, node_type to) const`: As above.
 
+### Bidirectional LF-mapping
+
+```
+range_type bdLF(SearchState state, node_type to, size_type& reverse_offset) const
+```
+
+This function returns `LF(state, to)`. It also stores the number of occurrences of nodes **smaller than** `to` in the **query range** in `reverse_offset`. This is the starting offset of the new **reverse range** relative to the start of the old reverse range.
+
 ## Sequences
 
 These queries convert between **positions** and **path identifiers**. Errors are expressed with `invalid_edge()` and `invalid_sequence()`.
