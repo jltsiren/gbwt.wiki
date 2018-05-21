@@ -46,16 +46,14 @@ struct Path
 
 Some **construction methods** support inserting the sequences in **both orientations** (see [[Construction Interface]]). The `i`-th inserted sequence gets **path identifier** `Path::encode(i, false)` in forward orientation and `Path::encode(i, true)` in reverse orientation. (When using other construction methods, the `i`-th sequence gets identifier `i`.)
 
-The following example shows how the reverse sequence is generated:
+The reverse path traverses the **reverse orientations** of the nodes in **reverse order**. The following functions, declared in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h), reverse a path:
 
 ```
-std::vector<node_type> reverseComplement(const std::vector<node_type>& sequence)
-{
-  std::vector<node_type> reverse_complement;
-  for(auto iter = sequence.rbegin(); iter != sequence.rend(); ++iter)
-  {
-    reverse_complement.push_back(Node::reverse(*iter));
-  }
-  return reverse_complement;
-}
+void reversePath(std::vector<node_type>& path);
+void reversePath(const std::vector<node_type>& path, std::vector<node_type>& output);
+void reversePath(const std::vector<node_type>& path, text_type& output, size_type& tail);
 ```
+
+* The first form reverses `path` in-place.
+* The second form appends the reverse of `path` to `output`.
+* The third form writes the reverse of `path` to `output`, starting at offset `tail`, and updates `tail = tail + path.size()`. 
