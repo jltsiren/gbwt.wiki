@@ -4,6 +4,7 @@ This describes the **current version** of the GBWT file format. The default exte
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
+|2                  |v0.5        |A flag for bidirectional search in the header. Compatible with 1.|
 |1                  |v0.2        |The first proper version, effectively the same as 0.|
 |0                  |v0.1        | |
 
@@ -25,6 +26,16 @@ We split the BWT into **records**. Each record contains the part of the BWT corr
 The dynamic FM-index is used for **construction**.
 
 ```
+class DynamicGBWT
+{
+  GBWTHeader                 header;
+  std::vector<DynamicRecord> bwt;
+};
+```
+
+### Header
+
+```
 struct GBWTHeader
 {
   std::uint32_t tag;
@@ -37,10 +48,14 @@ struct GBWTHeader
 };
 ```
 
-* Currently `tag` must be `0x6B376B37`, `version` must be `0`, and `flags` must be `0`.
+* Currently `tag` must be `0x6B376B37` and `version` must be `2`.
+* The following flags are stored in the bitfield `flags`:
+  * `FLAG_BIDIRECTIONAL = 0x0001`: The index supports bidirectional search.
 * The index contains `sequences` sequences of total length `size`.
 * `offset` defines the maximal range of node identifiers with no records.
 * `alphabet_size` is the largest node identifier + 1.
+
+### Records
 
 ```
 struct DynamicRecord
@@ -55,17 +70,22 @@ struct DynamicRecord
 * `body_size` is the length of the BWT in this record.
 * `edge_type`, `run_type`, and `sample_type` are all pairs of 32-bit integers.
 
+## Compressed index
+
+The compressed index is used for **queries** and **serialization**. It is up to 10x smaller typically 2x to 4x slower than the dynamic index.
+
 ```
-class DynamicGBWT
+class GBWT
 {
-  GBWTHeader                 header;
-  std::vector<DynamicRecord> bwt;
+  GBWTHeader  header;
+  RecordArray bwt;
+  DASamples   da_samples;
 };
 ```
 
-## Compressed index
+### Records
 
-The compressed index is used for **queries** and **serialization**. It is up to 10x smaller typically 2x to 4. slower than the dynamic index. Each record is encoded as follows:
+Each record is encoded as follows:
 
 * **Incoming edges** are not stored. The information is recomputed when the dynamic index is loaded.
 * **Outgoing edges** are encoded using `ByteCode`. The encoding starts with the outdegree, followed by the pairs of integers for each edge.
@@ -80,6 +100,8 @@ The compressed index is used for **queries** and **serialization**. It is up to 
   * Some nodes have many samples, making linear search through them expensive.
   * Many nodes have samples, making the overhead from individual structures high.
 
+### Record array
+
 ```
 struct RecordArray
 {
@@ -93,6 +115,8 @@ struct RecordArray
 * The array contains `records` records.
 * `index` marks the start of each record with 1-bits, while `select` is used for finding the 1-bits.
 * `data` is a byte array containing the encoding.
+
+### Stored path identifiers
 
 ```
 struct DASamples
@@ -115,12 +139,3 @@ struct DASamples
 * `bwt_ranges` is a bitvector over the concatenated offset space of the records with samples. 1-bits mark the beginning of each record, and `bwt_select` is used for finding the 1-bits.
 * `sampled_offsets` is another bitvector over the concatenated offset spaces, marking the sampled offsets with 1-bits. `sample_rank` gives a rank among the samples.
 * `array` contains the sampled path identifiers.
-
-```
-class GBWT
-{
-  GBWTHeader  header;
-  RecordArray bwt;
-  DASamples   da_samples;
-};
-```
