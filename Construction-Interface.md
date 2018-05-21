@@ -8,6 +8,8 @@ Each batch must consist of **entire sequences**. If batch size is specified in n
 
 Some construction options support inserting sequences in **both orientations**. When using this option, the node identifiers are assumed to be **already encoded** with `Node::encode()`, so that the identifier of the reverse node can be determined with `Node::reverse()`. See [[Identifiers]] for further details.
 
+**Bidirectional search** requires that the index contains both orientations of each sequence. This information is maintained in the header of the index.
+
 The construction is **single-threaded**, though some construction methods do the actual construction in a background **worker thread**. The **memory usage** of construction is low enough that it is feasible to run multiple **construction jobs** (e.g. for multiple chromosomes) in parallel.
 
 If the construction encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
@@ -30,7 +32,7 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 * `-f`: Insert the sequences only in forward orientation. This is the default behavior.
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
 * `-o X`: Use `X` as the base name for output.
-* `-r`: Insert the sequences in both orientations.
+* `-r`: Insert the sequences in both orientations. This is required for bidirectional search.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
@@ -74,13 +76,14 @@ GBWT construction is based on creating an empty index with the **default constru
 If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly. These functions are **single-threaded**. They are also **space-efficient**, as they use the text directly as an input without additional buffering.
 
 ```
-void insert(const text_type& text)
-void insert(const text_type& text, size_type text_length)
-void insert(const std::vector<node_type>& text)
+void insert(const text_type& text, bool has_both_orientations = false)
+void insert(const text_type& text, size_type text_length, bool has_both_orientations = false)
+void insert(const std::vector<node_type>& text, bool has_both_orientations = false)
 ```
 
 * `text`: Batch of sequences.
 * `text_length`: Total length of the sequences including endmarkers.
+* `has_both_orientations`: Set to indicate that the batch contains both orientations of each sequence.
 
 In a common use case, we have a single `text_type` as a buffer. When the next sequence no longer fits into the buffer, the batch is inserted into the index and the buffer is cleared. Because resizing `text_type` always causes reallocation, it is more efficient to specify the total length of the sequences instead of resizing the buffer.
 
