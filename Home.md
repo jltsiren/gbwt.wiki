@@ -22,7 +22,7 @@ Everything is in namespace `gbwt`.
   * Includes [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h)
   * Includes [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h)
 * [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h): Search algorithms
-  * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
+  * Includes [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h)
 * [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h): File formats
   * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
 * [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h): Support structures
