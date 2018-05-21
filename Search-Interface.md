@@ -50,7 +50,7 @@ These queries **extend the search** from the given **search state**. `extend(fin
 
 ## Bidirectional search
 
-Bidirectional search maintains the **search states** for **both orientations** of the pattern. It requires that both orientations of the paths have been indexed. This can be checked with `GBWT::bidirectional()`.
+Bidirectional search maintains the **search states** for **both orientations** of the pattern. It requires that both orientations of the paths have been indexed. This can be checked with `GBWT::bidirectional()`. The queries do not check whether the index supports bidirectional search.
 
 These queries return a **bidirectional search state**, which is empty if the parameters are invalid.
 
