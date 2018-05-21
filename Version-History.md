@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Support for bidirectional search.
 
 ## Releases
 
