@@ -2,9 +2,11 @@
 
 All queries use a **single thread**. Unless otherwise noted, they are member functions of `GBWT` and `DynamicGBWT`. The structures are defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h) and [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h), respectively.
 
+The low-level query interface assumes that the parameter values are **valid**. The validity can be checked with `contains()` (see below).
+
 ### Search state
 
-Many **high-level queries** use search states, which represent a range of record offsets in a node. The state is defined in [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h).
+A **search state** combines a **node identifier** and a **range of offsets**. The state is defined in [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h).
 
 ```
 struct SearchState
@@ -22,91 +24,31 @@ struct SearchState
 * `size_type size() const`: The same as `Range::length(range)`.
 * `bool empty() const`: The same as `Range::empty(range)`.
 
-## High-level interface
+### Bidirectional search state
 
-The high-level queries check that the query parameters are **valid**.
-
-### Searching
-
-These queries return a **search state**, which is empty if the parameters are invalid. A pattern **matches** a search state, if the **prefixes** in the range of record offsets **end** with the pattern. The iterators are assumed to be **input iterators**.
+A **bidirectional state** combines the **search states** for a **pattern and its reverse**. It is defined in [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h).
 
 ```
-SearchState find(node_type node) const
-template<class Iterator> SearchState find(Iterator begin, Iterator end) const
+struct BidirectionalState
+{
+  SearchState forward, backward;
+
+  size_type size() const;
+  bool empty() const;
+
+  void flip();
+};
 ```
 
-This query returns the **search state** matching the **pattern**.
+* `forward`: The search state for the pattern.
+* `reverse`: The search state for the reverse pattern.
+* `size_type size() const`: The same as `forward.size()`, which is equal to `reverse.size()`.
+* `bool empty() const`: The same as `forward.empty()`, which is equal to `reverse.empty()`.
+* `void flip()`: Reverses the orientation of the pattern; swaps the forward and reverse states.
 
-* `node`: Node identifier.
-* `begin`: **Start** of the pattern, inclusive.
-* `end`: **End** of the pattern, exclusive.
+## Index statistics
 
-```
-SearchState prefix(node_type node) const
-template<class Iterator> SearchState prefix(Iterator begin, Iterator end) const
-```
-
-These queries return the **search state** for the prefixes of the indexed paths that are **equal to the pattern**.
-
-* `node`: Node identifier.
-* `begin`: Start of the pattern, inclusive.
-* `end`: End of the pattern, exclusive.
-
-```
-SearchState extend(SearchState state, node_type node) const
-template<class Iterator> SearchState extend(SearchState state, Iterator begin, Iterator end) const
-```
-
-These queries **extend the search** from the given **search state**. `extend(find(A), B)` is equivalent to searching for the **concatenation** with `find(A + B)`.
-
-* `state`: Search state where the search is started.
-* `node`: Node identifier.
-* `begin`: Start of the pattern, inclusive.
-* `end`: End of the pattern, exclusive.
-
-### Path identifiers
-
-These convert **positions** to **path identifiers**. On the average, it takes *d/2* steps of `LF()` to find a sampled identifier, where *d* is the sample interval.
-
-```
-size_type locate(node_type node, size_type i) const
-size_type locate(edge_type position) const
-```
-
-This query returns the **path identifier** for the given position. It **iterates** `LF()` until it finds a sample. If the position is invalid, the return value is `invalid_sequence()`.
-
-* `node`: Node identifier.
-* `i`: Record offset.
-* `position`: A combination of the above.
-
-```
-std::vector<size_type> locate(node_type node, range_type range) const
-std::vector<size_type> locate(SearchState state) const
-```
-
-This query returns the **set of path identifiers** for the given range of positions. It is much **faster** than calling `locate()` separately for each record offset. If the range of positions is invalid, the returned set will be empty.
-
-* `node`: Node identifier.
-* `range`: Range of record offsets.
-* `state`: A combination of the above.
-
-### Extracting paths
-
-```
-std::vector<node_type> extract(size_type sequence) const
-```
-
-This query returns the **path** with **path identifier** `sequence`. If the identifier is invalid, the returned path is **empty**.
-
-* `sequence`: Path identifier.
-
-## Low-level interface
-
-The low-level interface assumes that the parameter values are **valid**. The validity can be checked with `contains()`.
-
-### Index statistics
-
-Most of these are **fast inline functions**.
+These are **fast inline functions**, unless otherwise noted.
 
 * `size_type size() const`: **Total length** of the paths.
 * `bool empty() const`: Is the index **empty**?
@@ -115,8 +57,9 @@ Most of these are **fast inline functions**.
 * `size_type effective() const`: **Effective alphabet size**; largest record identifier + 1.
 * `size_type runs() const`: **Number of runs** in the BWT. Expensive.
 * `size_type samples() const`: **Number of sampled path identifiers** in the index. Expensive in `DynamicGBWT`.
+* `bool bidirectional() const`: Does the index support **bidirectional search**?
 
-### Nodes
+## Nodes
 
 * `bool contains(node_type node) const`: Is there **a record** for node `node`; is `node` in the effective alphabet?
 * `bool contains(edge_type position) const`: As above, but also checks that the **record offset** is valid.
@@ -127,7 +70,7 @@ Most of these are **fast inline functions**.
 * `node_type toNode(comp_type comp) const`: **Node identifier** for record `comp`.
 * `size_type nodeSize(node_type node) const`: **Record size** for node `node`; the number of occurrences of `node` in the BWT. Relatively expensive in `GBWT`.
 
-### Navigation and searching
+## Navigation and searching
 
 These operations are based on **positions** expressed as a combination of a **node identifier** and a **record offset**. They return either positions or offsets. Errors are expressed with `invalid_edge()`, `invalid_offset()`, or `Range::empty_range()`.
 
@@ -138,7 +81,7 @@ These operations are based on **positions** expressed as a combination of a **no
 * `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the **range of successors** in node `to`.
 * `range_type LF(SearchState state, node_type to) const`: As above.
 
-### Sequences
+## Sequences
 
 These queries convert between **positions** and **path identifiers**. Errors are expressed with `invalid_edge()` and `invalid_sequence()`.
 
