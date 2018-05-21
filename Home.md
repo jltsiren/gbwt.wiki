@@ -1,8 +1,13 @@
 ## Documentation
 
-* Data model: [[General|Data Model]] | [[Identifiers|Identifiers]]
+* Data model: [[General|Data Model]]
 * [[File formats|File Formats]]
-* Interface: [[Construction|Construction Interface]] | [[Queries|Query Interface]]
+* Interface:
+  * [[Data types|Data Types]]
+  * [[Identifiers|Identifiers]]
+  * [[Construction|Construction Interface]]
+  * [[Low-level queries|Query Interface]]
+  * [[Searching|Search Interface]]
 * [[Benchmarks|Construction Benchmarks]]
 * [[Version history|Version History]]
 
