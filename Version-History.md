@@ -1,6 +1,7 @@
 ## Current version
 
 * Support for bidirectional search.
+* Bug fixes for empty indexes.
 
 ## Releases
 
