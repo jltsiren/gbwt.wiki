@@ -2,6 +2,7 @@
 
 * Support for bidirectional search.
 * Bug fixes for empty indexes.
+* Use `vector_type` (32-bit integers) instead of `std::vector<node_type>` (64-bit integers).
 
 ## Releases
 
