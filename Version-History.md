@@ -34,6 +34,14 @@
 
 ## Future work
 
+### Planned for v0.6
+
+* The endmarker record of a bidirectional index requires a different encoding.
+  * The BWT contains an alternating sequence of initial and final nodes of a chromosome.
+  * We should run-length encode pairs of nodes, not individual nodes.
+
+### Other ideas
+
 * Use binary search in `DynamicGBWT::tryLocate()`.
 * Inverse suffix array functionality.
   * Get offset for a path in a given node.
