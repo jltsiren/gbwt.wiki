@@ -78,7 +78,7 @@ If you can generate the sequences **incrementally**, this options allows buildin
 ```
 void insert(const text_type& text, bool has_both_orientations = false)
 void insert(const text_type& text, size_type text_length, bool has_both_orientations = false)
-void insert(const std::vector<node_type>& text, bool has_both_orientations = false)
+void insert(const vector_type& text, bool has_both_orientations = false)
 ```
 
 * `text`: Batch of sequences.
@@ -195,12 +195,12 @@ This function can be used to **swap the index** stored in the `GBWTBuilder` with
 * `DynamicGBWT& another_index`: The index to swap the contents of `index` with.
 
 ```
-void insert(const std::vector<node_type>& sequence, bool both_orientations = false)
+void insert(const vector_type& sequence, bool both_orientations = false)
 ```
 
 **Insert** a single sequence into the buffer. The sequence must not contain **endmarkers**.
 
-* `std::vector<node_type>& sequence`: The sequence to be inserted.
+* `vector_type& sequence`: The sequence to be inserted.
 * `bool both_orientations`: Set to `true` to insert the sequence in both orientations.
 
 ```
