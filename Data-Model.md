@@ -22,9 +22,10 @@ There is [[a separate page|Identifiers]] for further discussion on node and path
 ```
 typedef sdsl::int_vector<0>        text_type;
 typedef sdsl::int_vector_buffer<0> text_buffer_type;
+typedef std::vector<short_type>    vector_type;
 ```
 
-The input is a concatenation of **0-terminated integer sequences**. It is stored as an SDSL integer vector: either **in memory** as `int_vector<0>` or **on disk** as `int_vector_buffer<0>`. In-memory construction also works with `std::vector<node_type>`.
+The input is a concatenation of **0-terminated integer sequences**. It is stored as an integer vector: either **in memory** as `int_vector<0>` or `vector<short_type>`, or **on disk** as `int_vector_buffer<0>`. Until v0.4, `std::vector<node_type>` was used instead of `vector_type`.
 
 GBWT construction is **incremental**. We insert a **batch** of sequences into a dynamic FM-index, **extending** each sequence in the batch simultaneously by one node.
 
