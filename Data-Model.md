@@ -27,6 +27,8 @@ typedef std::vector<short_type>    vector_type;
 
 The input is a concatenation of **0-terminated integer sequences**. It is stored as an integer vector: either **in memory** as `int_vector<0>` or `vector<short_type>`, or **on disk** as `int_vector_buffer<0>`. Until v0.4, `std::vector<node_type>` was used instead of `vector_type`.
 
+**Note:** Because `vector_type` uses 32-bit integers, it cannot be initialized from an initializer list of `node_type` values. Use `text_type` instead.
+
 GBWT construction is **incremental**. We insert a **batch** of sequences into a dynamic FM-index, **extending** each sequence in the batch simultaneously by one node.
 
 ## Encoding
