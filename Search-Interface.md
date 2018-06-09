@@ -112,7 +112,7 @@ This query returns the **set of path identifiers** for the given range of positi
 ## Extracting paths
 
 ```
-std::vector<node_type> extract(size_type sequence) const
+vector_type extract(size_type sequence) const
 ```
 
 This query returns the **path** with **path identifier** `sequence`. If the identifier is invalid, the returned path is **empty**.
