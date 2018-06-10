@@ -36,9 +36,8 @@
 
 ### Planned for v0.6
 
-* The endmarker record of a bidirectional index requires a different encoding.
-  * The BWT contains an alternating sequence of initial and final nodes of a chromosome.
-  * We should run-length encode pairs of nodes, not individual nodes.
+* Use two records for the endmarker in bidirectional indexes.
+  * With one endmarker, the BWT contains an alternating sequence of initial and final nodes of a chromosome.
 
 ### Other ideas
 
