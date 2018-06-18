@@ -7,6 +7,7 @@
   * [[Construction|Construction Interface]]
   * [[Low-level queries|Query Interface]]
   * [[Searching|Search Interface]]
+  * [[Haplotype generation|Haplotype Generation]]
 * [[Benchmarks|Construction Benchmarks]]
 * [[Version history|Version History]]
 
