@@ -54,17 +54,6 @@ The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (a
 
 **Example:** `merge_gbwt -o merged large small1 small2` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
 
-## Global settings
-
-The construction writes **status information** to `stderr`. There are four possible **verbosity levels**, which can be set using `Verbosity::set(size_type new_level)`:
-
-|Level                |Numerical|Description|
-|---------------------|:-------:|-----------|
-|`Verbosity::SILENT`  |        0|No status information|
-|`Verbosity::BASIC`   |        1|Basic progress information and statistics on the input and the final index|
-|`Verbosity::EXTENDED`|        2|Adds intermediate statistics for each batch|
-|`Verbosity::FULL`    |        3|Adds detailed information for each batch (default)|
-
 ## GBWT construction
 
 `DynamicGBWT` is defined in [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h).
