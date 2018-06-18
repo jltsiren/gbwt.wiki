@@ -2,6 +2,7 @@
 
 * Data model: [[General|Data Model]] | [[File formats|File Formats]]
 * Interface:
+  * [[Global settings|Global Settings]]
   * [[Data types|Data Types]]
   * [[Identifiers|Identifiers]]
   * [[Construction|Construction Interface]]
