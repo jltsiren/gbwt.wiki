@@ -8,7 +8,7 @@ One Amazon EC2 i3.8xlarge instance:
 * `/large_disk`: 4x 1.9 TB NVMe SSD in RAID 0
 * Ubuntu 16.04 with Linux kernel 4.4.0
 * GCC 5.4.0
-* A recent version of [VG](https://github.com/vgteam/vg)
+* A recent version of [VG](https://github.com/vgteam/vg) with GBWT v0.5
 
 ## Directory structure
 
