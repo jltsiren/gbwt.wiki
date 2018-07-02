@@ -92,12 +92,12 @@ This will take several hours. The `vg ids` command produces an empty node mappin
 
 ## GBWT construction
 
-We run 12 construction jobs in parallel, starting from the largest chromosomes. The last jobs will finish soon after chromosome 2. Memory usage is roughly 1 GB for each 10 Mbp. Run the following in `~/indexes` to build per-chromosome GBWT indexes.
+We run 14 construction jobs in parallel (formerly 12), starting from the largest chromosomes. The last job to finish is the one for chromosome 2. Run the following in `~/indexes` to build per-chromosome GBWT indexes.
 
 ```
 #!/bin/bash
 
-(echo X; seq 1 22; echo Y) | parallel -j 12 "./build_gbwt.sh {}"
+(echo X; seq 1 22; echo Y) | parallel -j 14 "./build_gbwt.sh {}"
 ```
 
 Script `build_gbwt.sh` contains the following:
@@ -111,6 +111,8 @@ DATA=~/data
 GRAPHS=~/graphs
 LOGS=~/logs
 BASENAME=chr${1}
+
+export TMPDIR=/large_disk/tmp
 
 LOGFILE=${LOGS}/gbwt_${BASENAME}.log
 rm -f $LOGFILE
@@ -127,6 +129,11 @@ echo >> $LOGFILE
 echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
+
+If we want to build chromosome-length haplotypes, we can add options `-P -o -B 100` to the `vg index` command:
+* `-P` transforms unphased genotypes into randomly phased ones.
+* `-o` skips overlapping alternate alleles when the overlap cannot be resolved.
+* `-B 100` saves memory by generating the haplotypes in batches of 100 samples (default 200).
 
 We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and less than 30 gigabytes of memory using a single thread.
 
