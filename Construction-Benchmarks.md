@@ -135,7 +135,7 @@ If we want to build chromosome-length haplotypes, we can add options `-P -o -B 1
 * `-o` skips overlapping alternate alleles when the overlap cannot be resolved.
 * `-B 100` saves memory by generating the haplotypes in batches of 100 samples (default 200).
 
-We can also merge the individual GBWT indexes into a single file. This takes around 10 minutes and less than 30 gigabytes of memory using a single thread.
+We then merge the individual GBWT indexes into a single file:
 
 ```
 #!/bin/bash
