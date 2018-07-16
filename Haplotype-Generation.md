@@ -124,7 +124,32 @@ VariantPaths buildVariantPaths(const vector_type& reference,
 
 This function builds the `VariantPaths` object from reference path `reference`, variant sites `sites`, and alternate alleles `alleles`.
 
-### Queries
+### Statistics
+
+Most member functions should only be used through `generateHaplotypes()`. The following functions return some **statistics**:
+
+* `size_type size() const`: **Reference length** in nodes.
+* `size_type paths() const`: The total number of **alternate alleles** for all sites.
+* `size_type sites() const`: Number of **variant sites**.
+* `size_type alleles(size_type site) const`: Number of **alternate alleles* at site `site`.
+* `size_type refStart(size_type site) const`: The **start** of site `site` (inclusive).
+* `size_type refEnd(size_type site) const`: The **end** of site `site` (exclusive).
+
+### Reference index
+
+The `VariantPaths` object also contains a simple **index** for the **first occurrences** of each node identifier on the **reference path**. The index can be used for determining the **reference intervals** for variant sites, given the paths for the reference alleles.
+
+```
+void indexReference()
+```
+
+Builds the index for the current **reference path**.
+
+```
+size_type firstOccurrence(node_type node)
+```
+
+Returns the **reference position** of the first occurrence of node identifier `node` or `invalid_position()` if there are no occurrences.
 
 ## Phasing information
 
