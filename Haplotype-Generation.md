@@ -131,7 +131,7 @@ Most member functions should only be used through `generateHaplotypes()`. The fo
 * `size_type size() const`: **Reference length** in nodes.
 * `size_type paths() const`: The total number of **alternate alleles** for all sites.
 * `size_type sites() const`: Number of **variant sites**.
-* `size_type alleles(size_type site) const`: Number of **alternate alleles* at site `site`.
+* `size_type alleles(size_type site) const`: Number of **alternate alleles** at site `site`.
 * `size_type refStart(size_type site) const`: The **start** of site `site` (inclusive).
 * `size_type refEnd(size_type site) const`: The **end** of site `site` (exclusive).
 
