@@ -49,9 +49,9 @@ struct Phasing
 * `phased`: Is the genotype **phased**?
 
 ```
-Phasing::Phasing(size_type allele);
-Phasing::Phasing(size_type first_allele, size_type second_allele, bool is_phased = true);
-Phasing(const std::string& genotype, bool was_diploid = true);
+Phasing::Phasing(size_type allele)
+Phasing::Phasing(size_type first_allele, size_type second_allele, bool is_phased = true)
+Phasing(const std::string& genotype, bool was_diploid = true)
 ```
 
 * The **first constructor** creates a phasing with allele identifier `allele` for a **haploid site**.
@@ -59,7 +59,7 @@ Phasing(const std::string& genotype, bool was_diploid = true);
 * The **third constructor** parses the VCF **genotype string** `genotype`. **Missing alleles** are interpreted as reference alleles. If the genotype string is **empty**, the constructor will create a phased genotype diploid or haploid reference allels, depending on `was_diploid`.
 
 ```
-void Phasing::forcePhased(std::function<bool()> rng);
+void Phasing::forcePhased(std::function<bool()> rng)
 ```
 
 This function replaces an unphased genotype with a **randomly phased genotype**. If the `Phasing` object does not represent an **unphased diploid genotype**, nothing happens. Otherwise `forcePhased()` makes the genotype phased and calls `rng()`. If `rng()` returns `true`, the allele identifiers for the first and the second phase are swapped.
@@ -67,6 +67,64 @@ This function replaces an unphased genotype with a **randomly phased genotype**.
 `Phasing` objects can be **compared** with operators `==` and `!=` and the **genotype string** can be written to any `std::ostream` object with operator `<<`.
 
 ## Variant paths
+
+`struct VariantPaths` is a structure that contains the **reference path**, the **variant sites**, and the paths for **alternate alleles**. While the user is expected to build the structure, they should only use it through `generateHaplotypes()` (see below).
+
+### Construction
+
+There are **three steps** in building a `VariantPaths` object:
+
+1. Create an **empty object**.
+2. Append the **reference nodes**.
+3. Add the **variant sites** and **alternate alleles** in sorted order. 
+
+```
+explicit VariantPaths(size_type reference_size = 0)
+```
+
+The only constructor builds an empty object. Specifying the **reference length** (in nodes) via `reference_size` is optional. Because the reference is stored as `vector_type` (as `std::vector`), knowing the length in advance will **save memory**.
+
+```
+void appendToReference(node_type node)
+```
+
+Append **node identifier** `node` to the reference.
+
+```
+void addSite(size_type ref_start, size_type ref_end)
+```
+
+Adds a new **variant site** corresponding to the **reference interval** from `ref_start` (inclusive) to `ref_end` (exclusive). Added sites receive **consecutive identifiers** starting from 0. The site is initially **empty**. Sites should be added in **sorted order** to avoid unresolvable overlaps.
+
+```
+void addAllele(const vector_type& path)
+```
+
+Add a new **alternate allele** with path `path` to the latest **variant site**. Added alleles receive **consecutive identifiers** starting from 1.
+
+**Example:**
+
+```
+VariantPaths buildVariantPaths(const vector_type& reference,
+                               const std::vector<range_type>& sites,
+                               const std::vector<std::vector<vector_type>>& alleles)
+{
+  VariantPaths variants(reference.size());
+  for(auto node : reference) { variants.appendToReference(node); }
+
+  for(size_type site = 0; site < sites.size(); site++)
+  {
+    variants.addSite(sites[site].first, sites[site].second);
+    for(const vector_type& allele : alleles[site]) { variants.addAllele(allele); }
+  }
+
+  return variants;
+}
+```
+
+This function builds the `VariantPaths` object from reference path `reference`, variant sites `sites`, and alternate alleles `alleles`.
+
+### Queries
 
 ## Phasing information
 
