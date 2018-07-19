@@ -224,3 +224,47 @@ Most member functions should only be used through `generateHaplotypes()`. The fo
 * `size_type bytes() const`: The size of the **temporary file** in bytes.
 
 ## Haplotype generation
+
+Given a `VariantPaths` object and a `PhasingInformation` object over the same **variant sites**, we can easily generate **haplotype paths** for the samples in the `PhasingInformation` object.
+
+```
+void generateHaplotypes(const VariantPaths& variants,
+                        PhasingInformation& phasings,
+                        std::function<bool(size_type)> process_sample,
+                        std::function<void(const Haplotype&)> output,
+                        std::function<bool(size_type, size_type)> report_overlap)
+```
+
+* `const VariantPaths& variants`: The `VariantPaths` object.
+* `PhasingInformation& phasings`: The `PhasingInformation` object.
+* `std::function<bool(size_type)> process_sample`: A function that tells whether the haplotype paths should be generated for the **sample** with the given identifier.
+* `std::function<void(const Haplotype&)> output`: A function that outputs the generated **haplotype paths**.
+* `std::function<bool(size_type, size_type)> report_overlap`: A function that reports an **unresolvable overlap** and tells whether the overlapping allele should be replaced with the **reference allele**.
+
+### Example
+
+```
+generateHaplotypes(variants, phasings,
+                   [&](size_type sample) -> bool
+                   {
+                     return (excluded_samples.find(sample) == excluded_samples.end());
+                   },
+                   [&](const Haplotype& haplotype)
+                   {
+                     std::cout << "Sample " << haplotype.sample
+                               << ", phase " << haplotype.phase
+                               << ", path " << haplotype.count << std::endl;
+                   },
+                   [&](size_type site, size_type allele) -> bool
+                   {
+                     std::cout << "Unresolvable overlap at site " << site
+                               << ", allele " << allele << std::endl;
+                     return false;
+                   });
+```
+
+This function call generates the haplotypes for `VariantPaths variants` and `PhasingInformation phasings`.
+
+* The first lambda tells to skip a sample, if its identifier is in set `excluded_samples`.
+* The second lambda prints some information about the generated haplotype but does not do anything with the path itself.
+* The third lambda prints some information about the unresolvable overlap. Then it tells to create a phase break instead of replacing the alternate allele with a reference allele.
