@@ -167,4 +167,53 @@ void checkOverlaps(const VariantPaths& variants, std::ostream& out, bool print_i
 
 ## Phasing information
 
+`struct PhasingInformation` stores **phasing information** in a **temporary file**. The file is usually similar in size to a `.vcf.gz` file containing the same information, but it is much faster to parse. Because the file is **run-length encoded**, files containing diploid and haploid genotypes (e.g. human chromosome X) may require more space.
+
+As with the `VariantPaths` structure, the user is expected to build the `PhasingInformation` structure. Afterwards it should only be used through `generateHaplotypes()` (see below).
+
+A `PhasingInformation` object can be **moved** but not copied. When the object is deleted, the temporary file will be **removed**.
+
+### Construction
+
+A `PhasingInformation` structure is built by first creating an **empty object** and then inserting the **phasings** for one site at a time.
+
+```
+PhasingInformation(size_type first_sample, size_type num_samples)
+```
+
+The only constructor builds an empty object with phasings for `num_samples` **samples**. The samples receive **identifiers** from `first_sample` to `first_sample + num_samples - 1` (inclusive).
+
+```
+void append(const std::vector<Phasing>& new_site)
+```
+
+This function adds a new **variant site** with phasings according to `new_site`. If `new_site.size() != size()` (see below), the function prints an error message and returns without adding a new site.
+
+```
+void close()
+```
+
+The `PhasingInformation` object contains a 1 MB **read buffer** for the temporary file. If the phasing information in a VCF file is written into a large number of `PhasingInformation` objects, each of them containing the phasings for a range of samples, the buffers may use a large amount of memory. This can be avoided by **closing** the `PhasingInformation` object.
+
+**Note:** New sites cannot be appended after the file has been closed.
+
+**Example:**
+
+```
+PhasingInformation buildPhasingInformation(const std::vector<std::vector<Phasing>>& phasing_information)
+{
+  PhasingInformation phasings(0, phasing_information.size());
+  for(const std::vector<Phasing>& site : phasing_information)
+  {
+    phasings.append(site);
+  }
+  phasings.close();
+  return phasings;
+}
+```
+
+This function builds the `PhasingInformation` object from the vector of vectors `phasing_information`.
+
+### Statistics
+
 ## Haplotype generation
