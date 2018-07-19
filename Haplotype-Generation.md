@@ -216,4 +216,11 @@ This function builds the `PhasingInformation` object from the vector of vectors 
 
 ### Statistics
 
+Most member functions should only be used through `generateHaplotypes()`. The following functions return some **statistics**:
+
+* `bool isOpen()`: Is the object **open**? New sites cannot be appended after the object has been closed.
+* `size_type size() const`: The number of **samples** in the object.
+* `size_type sites() const`: The number of **variant sites** in the object.
+* `size_type bytes() const`: The size of the **temporary file** in bytes.
+
 ## Haplotype generation
