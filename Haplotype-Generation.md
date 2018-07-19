@@ -151,6 +151,20 @@ size_type firstOccurrence(node_type node)
 
 Returns the **reference position** of the first occurrence of node identifier `node` or `invalid_position()` if there are no occurrences.
 
+### Overlapping variants
+
+Variant sites i and i+1 **overlap** if `refStart(i+1) < refEnd(i)`. If a haplotype has **alternate alleles** at both overlapping sites, it may be unclear how to generate the path for the haplotype. If the path we have already generated ends with a reference nodet or the path for the next allele starts with a reference node (both with the correct offset), we can try to **resolve** the overlap by removing reference nodes.
+
+The following function prints all combinations of **adjacent alleles** that may cause unresolvable overlaps:
+
+```
+void checkOverlaps(const VariantPaths& variants, std::ostream& out, bool print_ids = false)
+```
+
+* `const VariantPaths& variants`: The variant paths object.
+* `std::ostream& out`: Output stream.
+* `bool print_ids`: By default, the function prints the actual node identifiers. When `print_ids` is set to true, it transforms the identifiers by using `Node::id()`.
+
 ## Phasing information
 
 ## Haplotype generation
