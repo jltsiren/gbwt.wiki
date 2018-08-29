@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Option to change the path identifier sampling interval.
 
 ## Releases
 
@@ -51,7 +51,6 @@
   * Get offset for a path in a given node.
 * Construction of compressed/dynamic GBWT from the other.
 * Encode the destination of the first outgoing edge relative to the current node.
-* Construction parameters: sample interval, verbosity level.
 * Incremental construction without buffering: Make the `Sequence` objects public and extend each sequence by one node at a time.
   * This only works with forward orientation.
 * Memory-mapped compressed GBWT.
