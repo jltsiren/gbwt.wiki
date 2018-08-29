@@ -10,6 +10,8 @@ Some construction options support inserting sequences in **both orientations**. 
 
 **Bidirectional search** requires that the index contains both orientations of each sequence. This information is maintained in the header of the index.
 
+**Sample interval** is a time/space trade-off for `locate()` queries. Given sample interval N, we store the **path identifiers** at one out of N positions in each sequence. If the record does not contain a stored identifier for a given offset, we **iterate** LF-mapping until we find a stored identifier. Sample interval 0 means that we store the identifiers at the end of each sequence.
+
 The construction is **single-threaded**, though some construction methods do the actual construction in a background **worker thread**. The **memory usage** of construction is low enough that it is feasible to run multiple **construction jobs** (e.g. for multiple chromosomes) in parallel.
 
 If the construction encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
@@ -33,6 +35,7 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
 * `-o X`: Use `X` as the base name for output.
 * `-r`: Insert the sequences in both orientations. This is required for bidirectional search.
+* `-s N`: Use sample interval `N`. Default: 1024.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
@@ -51,6 +54,7 @@ The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (a
 * `-b N`: Use batch size of `N` sequences. If the batch size is 0, all sequences are inserted as a single batch. Default: 2000.
 * `-f`: Use the fast merging algorithm, assuming that the node ids in the input indexes do not overlap. Ignores `-b`.
 * `-o X`: Write the output to `X.gbwt`. Required.
+* `-s N`: Use sample interval `N` in the inserted sequences. Default: 1024.
 
 **Example:** `merge_gbwt -o merged large small1 small2` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
 
@@ -65,14 +69,15 @@ GBWT construction is based on creating an empty index with the **default constru
 If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly. These functions are **single-threaded**. They are also **space-efficient**, as they use the text directly as an input without additional buffering.
 
 ```
-void insert(const text_type& text, bool has_both_orientations = false)
-void insert(const text_type& text, size_type text_length, bool has_both_orientations = false)
-void insert(const vector_type& text, bool has_both_orientations = false)
+void insert(const text_type& text, bool has_both_orientations = false, size_type sample_interval = SAMPLE_INTERVAL)
+void insert(const text_type& text, size_type text_length, bool has_both_orientations = false, size_type sample_interval = SAMPLE_INTERVAL)
+void insert(const vector_type& text, bool has_both_orientations = false, size_type sample_interval = SAMPLE_INTERVAL)
 ```
 
 * `text`: Batch of sequences.
 * `text_length`: Total length of the sequences including endmarkers.
 * `has_both_orientations`: Set to indicate that the batch contains both orientations of each sequence.
+* `sample_interval`: Sample interval for the inserted sequences.
 
 In a common use case, we have a single `text_type` as a buffer. When the next sequence no longer fits into the buffer, the batch is inserted into the index and the buffer is cleared. Because resizing `text_type` always causes reallocation, it is more efficient to specify the total length of the sequences instead of resizing the buffer.
 
@@ -94,12 +99,13 @@ This builds GBWT for `source`, generating batches of 1000 sequences and insertin
 If the sequences are stored **on disk**, this option inserts them in multiple batches. The function is effectively **single-threaded**, though a it uses separate threads for reading the input and for building the index.
 
 ```
-void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE, bool both_orientations = false)
+void insert(text_buffer_type& text, size_type batch_size = INSERT_BATCH_SIZE, bool both_orientations = false, size_type sample_interval = SAMPLE_INTERVAL)
 ```
 
 * `text`: Sequences on disk.
 * `batch_size`: Batch size in number of nodes. Use 0 to insert all sequences as a single batch. Default: 100 million.
 * `both_orientations`: Set to `true` to index the sequences in both orientations.
+* `sample_interval`: Sample interval for the inserted sequences.
 
 **Example:**
 
@@ -116,11 +122,12 @@ This inserts the sequences from file `input_name` into an empty GBWT in batches 
 This option **extracts** the sequences from a compressed GBWT and inserts them into the index. It is around **2 times slower** than the other construction options. This function is **single-threaded**.
 
 ```
-void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE)
+void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE, size_type sample_interval = SAMPLE_INTERVAL)
 ```
 
 * `source`: Input GBWT.
 * `batch_size`: Batch size in number of sequences. Use 0 to insert all sequences as a single batch. Default: 2000.
+* `sample_interval`: Sample interval for the inserted sequences.
 
 **Example:**
 
@@ -167,13 +174,14 @@ The `build_gbwt` tool and the `insert(text_buffer_type& text, ...)` function are
 The **public interface** consists of the following member functions. The index itself can be accessed through the `index` member variable.
 
 ```
-GBWTBuilder(size_type node_width, size_type batch_size = DynamicGBWT::INSERT_BATCH_SIZE)
+GBWTBuilder(size_type node_width, size_type batch_size = DynamicGBWT::INSERT_BATCH_SIZE, size_type sample_interval = DynamicGBWT::SAMPLE_INTERVAL)
 ```
 
 The **constructor** creates a builder containing an empty index.
 
 * `size_type node_width`: Number of bits used to represent a node identifier.
 * `size_type batch_size`: Size of the input buffer and the construction buffer. Default: 100 million.
+* `size_type sample_interval`: Sample interval for the inserted sequences.
 
 ```
 void swapIndex(DynamicGBWT& another_index)
