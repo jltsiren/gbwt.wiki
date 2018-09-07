@@ -31,7 +31,7 @@ build_gbwt [options] input1 [input2 ...]
 This builds an index for **all input files** `output.gbwt`. If no output is specified, there is only one input file, and no existing index is loaded, `input1` is used as the base name for output.
 
 * `-b N`: Insert the sequences in batches of `N` million nodes. Use batch size 0 to insert all sequences in a single batch. Default: 100.
-* `-c`: Check for overlapping variants in generated haplotypes. Use with `-p`.
+* `-c`: Check for overlapping variants in generated haplotypes. Writes the output to stderr. Use with `-p`.
 * `-f`: Insert the sequences only in forward orientation. This is the default behavior.
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
 * `-o X`: Use `X` as the base name for output.
