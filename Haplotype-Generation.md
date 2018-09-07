@@ -190,11 +190,11 @@ void checkOverlaps(const VariantPaths& variants, std::ostream& out, bool print_i
 
 ## Phasing information
 
-`struct PhasingInformation` stores **phasing information** in a **temporary file**. The file is usually similar in size to a `.vcf.gz` file containing the same information, but it is much faster to parse. Because the file is **run-length encoded**, files containing diploid and haploid genotypes (e.g. human chromosome X) may require more space.
+`struct PhasingInformation` stores **phasing information** in a **temporary** of **permanent** file. The file is usually similar in size to a `.vcf.gz` file containing the same information, but it is much faster to parse. Because the file is **run-length encoded**, files containing diploid and haploid genotypes (e.g. human chromosome X) may require more space.
 
 As with the `VariantPaths` structure, the user is expected to build the `PhasingInformation` structure. Afterwards it should only be used through `generateHaplotypes()` (see below).
 
-A `PhasingInformation` object can be **moved** but not copied. When the object is deleted, the temporary file will be **removed**.
+A `PhasingInformation` object can be **moved** but not copied. When the object is deleted and the associated file is **temporary**, the file will be **removed**.
 
 ### Construction
 
@@ -204,7 +204,13 @@ A `PhasingInformation` structure is built by first creating an **empty object** 
 PhasingInformation(size_type first_sample, size_type num_samples)
 ```
 
-The only constructor builds an empty object with phasings for `num_samples` **samples**. The samples receive **identifiers** from `first_sample` to `first_sample + num_samples - 1` (inclusive).
+This constructor creates an empty object with phasings for `num_samples` **samples** in a **temporary file**. The samples receive **identifiers** from `first_sample` to `first_sample + num_samples - 1` (inclusive).
+
+```
+PhasingInformation(const std::string& base_name, size_type first_sample, size_type num_samples)
+```
+
+As above, but the object is backed by a **permanent file**. The name of the file is `[base_name]_[first_sample]_[num_samples]` (e.g. `parse_200_100`).
 
 ```
 void append(const std::vector<Phasing>& new_site)
@@ -242,16 +248,25 @@ This function builds the `PhasingInformation` object from the vector of vectors 
 Most member functions should only be used through `generateHaplotypes()`. The following functions return some **statistics**:
 
 * `bool isOpen()`: Is the object **open**? New sites cannot be appended after the object has been closed.
+* `const std::string& name() const`: The **name** of the file.
+* `bool isTemporary() const`: Is the file **temporary**.
 * `size_type size() const`: The number of **samples** in the object.
 * `size_type sites() const`: The number of **variant sites** in the object.
 * `size_type bytes() const`: The size of the **temporary file** in bytes.
 
 ## Haplotype generation
 
-Given a `VariantPaths` object and a `PhasingInformation` object over the same **variant sites**, we can easily generate **haplotype paths** for the samples in the `PhasingInformation` object.
+Given a `VariantPaths` object and a `PhasingInformation` object over the same **variant sites**, we can easily generate **haplotype paths** for the samples in the `PhasingInformation` object. There are two versions of the haplotype generation function.
 
 ```
 void generateHaplotypes(const VariantPaths& variants,
+                        PhasingInformation& phasings,
+                        std::function<bool(size_type)> process_sample,
+                        std::function<void(const Haplotype&)> output,
+                        std::function<bool(size_type, size_type)> report_overlap)
+
+void generateHaplotypes(const VariantPaths& variants,
+                        const std::set<std::string>& phasing_files,
                         PhasingInformation& phasings,
                         std::function<bool(size_type)> process_sample,
                         std::function<void(const Haplotype&)> output,
@@ -260,6 +275,7 @@ void generateHaplotypes(const VariantPaths& variants,
 
 * `const VariantPaths& variants`: The `VariantPaths` object.
 * `PhasingInformation& phasings`: The `PhasingInformation` object.
+* `const std::set<std::string>& phasing_files`: A set of names of **phasing information** files. Haplotypes will be generated if the file is both in the set and in the `VariantPaths` structure. An **empty set** indicates that all files in the structure should be used.
 * `std::function<bool(size_type)> process_sample`: A function that tells whether the haplotype paths should be generated for the **sample** with the given identifier.
 * `std::function<void(const Haplotype&)> output`: A function that outputs the generated **haplotype paths**.
 * `std::function<bool(size_type, size_type)> report_overlap`: A function that reports an **unresolvable overlap** and tells whether the overlapping allele should be replaced with the **reference allele**.
@@ -290,4 +306,4 @@ This function call generates the haplotypes for `VariantPaths variants` and `Pha
 
 * The first lambda tells to skip a sample, if its identifier is in set `excluded_samples`.
 * The second lambda prints some information about the generated haplotype but does not do anything with the path itself.
-* The third lambda prints some information about the unresolvable overlap. Then it tells to create a phase break instead of replacing the alternate allele with a reference allele.
+* The third lambda prints some information about the unresolvable overlap. Then it tells to create a phase break instead of replacing the alternate allele with the reference allele.
