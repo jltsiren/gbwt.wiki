@@ -31,11 +31,14 @@ build_gbwt [options] input1 [input2 ...]
 This builds an index for **all input files** `output.gbwt`. If no output is specified, there is only one input file, and no existing index is loaded, `input1` is used as the base name for output.
 
 * `-b N`: Insert the sequences in batches of `N` million nodes. Use batch size 0 to insert all sequences in a single batch. Default: 100.
+* `-c`: Check for overlapping variants in generated haplotypes. Use with `-p`.
 * `-f`: Insert the sequences only in forward orientation. This is the default behavior.
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
 * `-o X`: Use `X` as the base name for output.
+* `-p`: The inputs are parsed VCF files. See [[Haplotype Generation]].
+* `-P X`: Only use phasing information from file `X`. May repeat. Use with `-p`.
 * `-r`: Insert the sequences in both orientations. This is required for bidirectional search.
-* `-s N`: Use sample interval `N`. Default: 1024.
+* `-s N`: Use sample interval `N`. Default: 1024. Use 0 for no samples.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
