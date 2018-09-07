@@ -267,7 +267,6 @@ void generateHaplotypes(const VariantPaths& variants,
 
 void generateHaplotypes(const VariantPaths& variants,
                         const std::set<std::string>& phasing_files,
-                        PhasingInformation& phasings,
                         std::function<bool(size_type)> process_sample,
                         std::function<void(const Haplotype&)> output,
                         std::function<bool(size_type, size_type)> report_overlap)
