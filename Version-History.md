@@ -1,6 +1,7 @@
 ## Current version
 
 * Option to change the path identifier sampling interval.
+* Save the temporary structures from haplotype generation and use them as input for `build_gbwt`.
 
 ## Releases
 
