@@ -6,6 +6,8 @@ The **reference** is a **node sequence** (a path). Each **variant site** corresp
 
 The intervals for adjacent sites may **overlap**. If a haplotype has the **reference allele** at one of the overlapping sites, the **alternate allele** takes priority. If **both sites** have alternate alleles, it may still be possible to **resolve** the overlap by **removing** reference nodes from the end of the generated path and by **skipping** reference nodes at the start of the second alternate allele. If an overlap cannot be resolved, the second site can be **ignored** or it can cause a **phase break**. In the latter case, the current haplotype ends after the first site and a **new haplotype** starts from the second site.
 
+By default, **phasing information** is stored in **temporary files** that are deleted when the program exits. There is an option to make the files **permanent**.
+
 ## Basic structures
 
 ### Haplotype
@@ -68,21 +70,25 @@ This function replaces an unphased genotype with a **randomly phased genotype**.
 
 ## Variant paths
 
-`struct VariantPaths` is a structure that contains the **reference path**, the **variant sites**, and the paths for **alternate alleles**. While the user is expected to build the structure, they should only use it through `generateHaplotypes()` (see below).
+`class VariantPaths` is a structure that contains the **reference path**, the **variant sites**, and the paths for **alternate alleles**. While the user is expected to build the structure, they should only use it through `generateHaplotypes()` (see below).
+
+`VariantPaths` can be used as a **temporary** in-memory structure for generating haplotypes. It can also be **serialized** and loaded using the **SDSL interface**. A serialized structure contains the names of the associated **phasing information** files. The reference index is not serialized.
 
 ### Construction
 
-There are **three steps** in building a `VariantPaths` object:
+There are **four steps** in building a `VariantPaths` object:
 
 1. Create an **empty object**.
 2. Append the **reference nodes**.
-3. Add the **variant sites** and **alternate alleles** in sorted order. 
+3. Add the **variant sites** and **alternate alleles** in sorted order.
+4. (Optional) Add **phasing information** files in the order the haplotypes should appear in the index.
 
 ```
-explicit VariantPaths(size_type reference_size = 0)
+explicit VariantPaths()
+explicit VariantPaths(size_type reference_size)
 ```
 
-The only constructor builds an empty object. Specifying the **reference length** (in nodes) via `reference_size` is optional. Because the reference is stored as `vector_type` (as `std::vector`), knowing the length in advance will **save memory**.
+The constructor builds an empty object. Specifying the **reference length** (in nodes) via `reference_size` is optional. Because the reference is stored as `vector_type` (as `std::vector`), knowing the length in advance will **save memory**.
 
 ```
 void appendToReference(node_type node)
@@ -134,6 +140,23 @@ Most member functions should only be used through `generateHaplotypes()`. The fo
 * `size_type alleles(size_type site) const`: Number of **alternate alleles** at site `site`.
 * `size_type refStart(size_type site) const`: The **start** of site `site` (inclusive).
 * `size_type refEnd(size_type site) const`: The **end** of site `site` (exclusive).
+
+### Phasing information files
+
+If the structure is going to be **serialized** and used for GBWT construction with the `build_gbwt` tool, it should contain the names of the associated **permanent phasing information** files.
+
+```
+void addFile(const std::string& filename, size_type sample_offset, size_type sample_count)
+```
+
+Adds a new **phasing information** file with name `filename`. The samples in the file start from `first_sample`, and the file contains the phasings for `sample_count` samples.
+
+The following functions return information about the files:
+
+* `size_type files() const`: Number of **files**.
+* `const std::string& name(size_type file) const`: **Name** of file `file`.
+* `size_type offset(size_type file) const`: The **first sample** in file `file`.
+* `size_type count(size_type file) const`: Number of **samples** in file `file`.
 
 ### Reference index
 
