@@ -2,6 +2,7 @@
 
 * Option to change the path identifier sampling interval.
 * Save the temporary structures from haplotype generation and use them as input for `build_gbwt`.
+* Bug fix: Initialize incoming edges correctly when loading `DynamicGBWT` if alphabet offset is non-zero.
 
 ## Releases
 
