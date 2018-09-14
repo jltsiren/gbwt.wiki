@@ -43,11 +43,15 @@
 
 ### Planned for v0.6
 
-* Use two records for the endmarker in bidirectional indexes.
-  * With one endmarker, the BWT contains an alternating sequence of initial and final nodes of a chromosome.
+* Fully decompress the endmarker into an array of (node, offset) pairs.
 
 ### Other ideas
 
+* GBWT merging using the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm.
+  * Determine if the rank array can be run-length encoded or if it is better to use the interleaving bitvector.
+  * Distributed construction and fast merging of single-chromosome GBWTs for a large number of samples.
+* Use two records for the endmarker in bidirectional indexes.
+  * With one endmarker, the BWT contains an alternating sequence of initial and final nodes of a chromosome.
 * Use binary search in `DynamicGBWT::tryLocate()`.
 * Inverse suffix array functionality.
   * Get offset for a path in a given node.
