@@ -45,7 +45,7 @@
 
 ### Planned for v0.6
 
-* Fully decompress the endmarker into an array of (node, offset) pairs.
+* ...
 
 ### Other ideas
 
