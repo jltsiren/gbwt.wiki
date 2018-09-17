@@ -49,6 +49,7 @@
 
 * GBWT merging using the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm.
   * Determine if the rank array can be run-length encoded or if it is better to use the interleaving bitvector.
+  * If batch size is sufficiently small, a gap-encoded rank array could be the best choice.
   * Distributed construction and fast merging of single-chromosome GBWTs for a large number of samples.
 * Use two records for the endmarker in bidirectional indexes.
   * With one endmarker, the BWT contains an alternating sequence of initial and final nodes of a chromosome.
