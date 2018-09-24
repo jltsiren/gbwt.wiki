@@ -47,10 +47,6 @@
 
 ## Future work
 
-### Planned for v0.6
-
-* ...
-
 ### Other ideas
 
 * GBWT merging using the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm.
