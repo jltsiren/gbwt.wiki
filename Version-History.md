@@ -1,12 +1,16 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v0.6 (2018-09-24)
+
 * Option to change the path identifier sampling interval.
 * Save the temporary structures from haplotype generation and use them as input for `build_gbwt`.
 * Decompress the endmarker of compressed GBWT for faster `extract()` queries in indexes with millions of paths.
 * Bug fix: Initialize incoming edges correctly when loading `DynamicGBWT` if alphabet offset is non-zero.
 * Support for Clang.
-
-## Releases
 
 ### v0.5 (2018-07-20)
 
