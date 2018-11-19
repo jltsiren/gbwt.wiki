@@ -81,6 +81,11 @@ These operations are based on **positions** expressed as a combination of a **no
 * `range_type LF(node_type from, range_type range, node_type to) const`: Start from range `range` of offsets in node `from` and get the **range of successors** in node `to`.
 * `range_type LF(SearchState state, node_type to) const`: As above.
 
+`DynamicGBWT` also supports **full LF-mapping** that works regardless of whether the implied edge exists.
+
+* `size_type fullLF(node_type from, size_type i, node_type to) const`: As `LF()` with the same parameters. If there is **no edge** from `from` to `to`, the return value is the number of paths from any node `v` to `to`, where `v` is smaller than `from`.
+* `size_type fullLF(edge_type position, node_type to) const`: As above.
+
 ### Bidirectional LF-mapping
 
 ```
