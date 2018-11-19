@@ -113,8 +113,12 @@ This query returns the **set of path identifiers** for the given range of positi
 
 ```
 vector_type extract(size_type sequence) const
+vector_type extract(edge_type position) const
+vector_type extract(edge_type position, size_type max_length) const
 ```
 
-This query returns the **path** with **path identifier** `sequence`. If the identifier is invalid, the returned path is **empty**.
+These queries return the **path**, a **suffix**, or a **substring**, respectively. If the query parameters are **invalid**, the returned path is **empty**.
 
 * `sequence`: Path identifier.
+* `position`: A combination of a node indentifier and a record offset.
+* `max_length`: Maximum length of the returned substring.
