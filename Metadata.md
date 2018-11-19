@@ -12,6 +12,17 @@ The metadata is updated when two or more indexes are **merged**. If one of the i
 
 ## Interface
 
-Both `GBWT` and `DynamicGBWT` implement the metadata interface.
+Both `GBWT` and `DynamicGBWT` implement the following metadata interface:
+
+* `bool hasMetadata() const`: Does the index **contain** metadata?
+* `void addMetadata()`: **Adds** a metadata record to the index.
+* `void clearMetadata()`: **Removes** all metadata from the index.
+* `Metadata metadata`: The **metadata record**.
+
+The metadata record itself has the following interface:
+
+* `size_type samples() const`: **Number of samples** in the index.
+* `size_type haplotypes() const`: **Number of haplotypes** in the index.
+* `size_type haplotypes() const`: **Number of contigs in the graph.
 
 ## Metadata tool
