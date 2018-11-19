@@ -1,6 +1,7 @@
 ## Current version
 
 * Optional metadata in the GBWT index.
+* New functionality: `GBWT::extract(position)`, `GBWT::extract(position, max_length)`, `DynamicGBWT::fullLF()`.
 
 ## Releases
 
