@@ -94,6 +94,8 @@ struct Metadata
 
 The compressed index is used for **queries** and **serialization**. It is up to 10x smaller typically 2x to 4x slower than the dynamic index.
 
+Note that the serialized index can be loaded as either `GBWT` or `DynamicGBWT`.
+
 ```
 class GBWT
 {
