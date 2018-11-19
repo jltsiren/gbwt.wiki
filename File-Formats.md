@@ -4,8 +4,9 @@ This describes the **current version** of the GBWT file format. The default exte
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
-|2                  |v0.5        |A flag for bidirectional search in the header. Compatible with 1.|
-|1                  |v0.2        |The first proper version, effectively the same as 0.|
+|3                  |v0.7        |Optional metadata in the index. Compatible with versions 1 and 2.|
+|2                  |v0.5        |A flag for bidirectional search in the header. Compatible with version 1.|
+|1                  |v0.2        |The first proper version, effectively the same as version 0.|
 |0                  |v0.1        | |
 
 ## Records
@@ -30,6 +31,7 @@ class DynamicGBWT
 {
   GBWTHeader                 header;
   std::vector<DynamicRecord> bwt;
+  Metadata                   metadata;
 };
 ```
 
@@ -48,9 +50,10 @@ struct GBWTHeader
 };
 ```
 
-* Currently `tag` must be `0x6B376B37` and `version` must be `2`.
+* Currently `tag` must be `0x6B376B37` and `version` must be `3`.
 * The following flags are stored in the bitfield `flags`:
   * `FLAG_BIDIRECTIONAL = 0x0001`: The index supports bidirectional search.
+  * `FLAG_METADATA = 0x0002`: The index contains metadata.
 * The index contains `sequences` sequences of total length `size`.
 * `offset` defines the maximal range of node identifiers with no records.
 * `alphabet_size` is the largest node identifier + 1.
@@ -70,6 +73,23 @@ struct DynamicRecord
 * `body_size` is the length of the BWT in this record.
 * `edge_type`, `run_type`, and `sample_type` are all pairs of 32-bit integers.
 
+### Metadata
+
+```
+struct Metadata
+{
+  std::uint32_t tag;
+  std::uint32_t version;
+  std::uint64_t sample_count;
+  std::uint64_t haplotype_count;
+  std::uint64_t contig_count;
+  std::uint64_t flags;
+};
+```
+* Currently `tag` must be `0x6B375E7A` and `version` must be `0`.
+* Bitfield `flags` must be `0`.
+* The index contains `haplotype_count` haplotypes of `sample_count` samples over `contig_count` contigs.
+
 ## Compressed index
 
 The compressed index is used for **queries** and **serialization**. It is up to 10x smaller typically 2x to 4x slower than the dynamic index.
@@ -80,6 +100,7 @@ class GBWT
   GBWTHeader  header;
   RecordArray bwt;
   DASamples   da_samples;
+  Metadata    metadata;
 };
 ```
 
