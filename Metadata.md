@@ -8,7 +8,7 @@ Starting from v0.7, a GBWT index can store optional **metadata**. At the moment,
 
 Metadata can be set by using the `metadata` tool. There is no **interface** for setting the metadata, though one can change the metadata fields directly.
 
-The metadata is updated when two or more indexes are **merged**. If one of the indexes is missing metadata, the merged index will not have metadata either. **Inserting** new sequences into the index does not update the metadata.
+The metadata is updated when two or more indexes are **merged**. The **insertion** and **parallel** algorithms (see Merging) assume that the merged indexes contain different samples and haplotypes over the same contigs, while the **fast** algorithm assumes same samples and haplotypes over different contigs. If one of the indexes is missing metadata, the merged index will not have metadata either. **Inserting** new sequences into the index does not update the metadata.
 
 ## Interface
 
