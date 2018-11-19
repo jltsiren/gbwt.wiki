@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Optional metadata in the GBWT index.
 
 ## Releases
 
