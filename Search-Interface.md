@@ -117,7 +117,7 @@ vector_type extract(edge_type position) const
 vector_type extract(edge_type position, size_type max_length) const
 ```
 
-These queries return the **path**, a **suffix**, or a **substring**, respectively. If the query parameters are **invalid**, the returned path is **empty**.
+These queries return the **path**, a **suffix**, and a **substring**, respectively. If the query parameters are **invalid**, the returned path is **empty**.
 
 * `sequence`: Path identifier.
 * `position`: A combination of a node indentifier and a record offset.
