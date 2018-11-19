@@ -120,5 +120,5 @@ vector_type extract(edge_type position, size_type max_length) const
 These queries return the **path**, a **suffix**, and a **substring**, respectively. If the query parameters are **invalid**, the returned path is **empty**.
 
 * `sequence`: Path identifier.
-* `position`: A combination of a node indentifier and a record offset.
+* `position`: Starting position of the extaction as a combination of a node indentifier and a record offset.
 * `max_length`: Maximum length of the returned substring.
