@@ -9,6 +9,7 @@
   * [[Low-level queries|Query Interface]]
   * [[Searching|Search Interface]]
   * [[Haplotype generation|Haplotype Generation]]
+  * [[Metadata|Metadata]]
 * [[Benchmarks|Construction Benchmarks]]
 * [[Version history|Version History]]
 
