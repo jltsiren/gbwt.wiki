@@ -23,6 +23,17 @@ The metadata record itself has the following interface:
 
 * `size_type samples() const`: **Number of samples** in the index.
 * `size_type haplotypes() const`: **Number of haplotypes** in the index.
-* `size_type haplotypes() const`: **Number of contigs in the graph.
+* `size_type contigs() const`: **Number of contigs in the graph.
 
 ## Metadata tool
+
+Metadata can be set and cleared using the `metadata` tool. The tool **reads** the index from a file, makes all the requested metadata **updates** and prints basic **information** on the index. If the metadata was updated, the index will be **written** back to the original file.
+
+```
+metadata [options] basename
+```
+
+* `-c N`: Set the number of contigs to `N`.
+* `-h N`: Set the number of haplotypes to `N`.
+* `-r`: Remove all metadata.
+* `-s N`: Set the number of samples to `N`.
