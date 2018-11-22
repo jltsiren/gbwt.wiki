@@ -1,9 +1,14 @@
 ## Current version
 
-* Optional metadata in the GBWT index.
-* New functionality: `GBWT::extract(position)`, `GBWT::extract(position, max_length)`, `DynamicGBWT::fullLF()`.
+* ...
 
 ## Releases
+
+### v0.7 (2018-11-21)
+
+* Parallel merging algorithm for quickly merging multiple GBWTs over the same chromosome. It can reduce the index construction time for large datasets by a factor of 2 to 3.
+* Optional metadata in the GBWT index.
+* New functionality: `GBWT::extract(position)`, `GBWT::extract(position, max_length)`, `DynamicGBWT::fullLF()`.
 
 ### v0.6 (2018-09-24)
 
@@ -54,10 +59,6 @@
 
 ### Other ideas
 
-* GBWT merging using the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm.
-  * Determine if the rank array can be run-length encoded or if it is better to use the interleaving bitvector.
-  * If batch size is sufficiently small, a gap-encoded rank array could be the best choice.
-  * Distributed construction and fast merging of single-chromosome GBWTs for a large number of samples.
 * Use two records for the endmarker in bidirectional indexes.
   * With one endmarker, the BWT contains an alternating sequence of initial and final nodes of a chromosome.
 * Use binary search in `DynamicGBWT::tryLocate()`.
