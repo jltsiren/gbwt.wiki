@@ -127,7 +127,7 @@ The **merging parameters** are stored in `struct MergeParameters`, which is defi
 * `void setPosBufferSize(size_type megabytes)`: Set the **position buffer** size to `megabytes` MB. Default 64, minimum 1, maximum 16384.
 * `void setThreadBufferSize(size_type megabytes)`: Set the **thread buffer** size to `megabytes` MB. Default 256, minimum 1, maximum 16384.
 * `void setMergeBuffers(size_type n)`: Set the number of **merge buffers** to `n`. Default 6, minimum 1, maximum 16.
-* `void setChunkSize(size_type n)`: Set the **chunk size** used in the search phase to `n`: Default 1, minimum 1.
+* `void setChunkSize(size_type n)`: Set the **chunk size** used in the search phase to `n`. Default 1, minimum 1.
 
 **Example:**
 
