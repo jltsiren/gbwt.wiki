@@ -10,11 +10,19 @@ See also: [[Direct construction|Construction Interface]]
 
 The basic merging algorithm **extracts** the sequences from a compressed GBWT and **inserts** them into a dynamic GBWT. It is around **2 times slower** than direct construction. This algorithm is **single-threaded**.
 
+This algorithm is mostly useful for merging small GBWTs when the original sequences are no longer available.
+
 ### Fast algorithm
 
-When the **node ids do not overlap** (e.g. the indexes are for different chromosomes), the record for a particular node will be identical in the merged GBWT and the source GBWT containing that node. We can then merge the GBWTs quickly by **interleaving** the records. This algorithm is **single-threaded**.
+When the **node ids do not overlap** between the GBWTs, the record for a particular node will be identical in the merged GBWT and the source GBWT containing that node. We can then merge the GBWTs quickly by **interleaving** the records. This algorithm is **single-threaded**.
+
+The fast algorithm is inteded for merging the GBWTs for different **chromosomes** of the same genome. By building the chromosome-specific indexes in **parallel** and merging them into a whole-genome GBWT, we can significantly reduce the wall-clock time required for index construction.
 
 ### Parallel algorithm
+
+This is an adaptation of the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm for GBWT. The insertion algorithm **searches** for the new sequences in the current index, determines the **lexicographic rank** of each prefix of each sequence in the index, and **updates** the index immediately. In contrast, the parallel algorithm **stores** the lexicographic ranks, **sorts** them to form the **rank array**, and uses the rank array to **interleave** the GBWTs.
+
+In the **search phase**, a number of **search threads** extract the new sequences from a dynamic GBWT and search for them in the current index (also a dynamic GBWT). The sequences are assigned **dynamically** to the search threads. If the sequences are **short** or their length varies, it may be useful to increase the **chunk size** to assign multiple sequences at once to each thread. Each thread stores the **positions** (lexicographic ranks) it encounters in its **position buffer**. When the position buffer gets full, it is sorted, **gap-encoded** and merged with the similarly compressed **thread buffer**. When the thread buffer gets full, the search thread tries to insert it into the global **merge buffers**. There are M merge buffers, with buffer i containing 2^i merged thread buffers. If the merge buffers are also full, the search thread merges them and writes the 2^M merged thread buffers into a temporary file (see [[global settings|Global Settings]]).
 
 **Multi-threaded**.
 
@@ -100,6 +108,10 @@ GBWT merged(inputs);
 ```
 
 This reads the GBWT indexes for the base names specified in the command line arguments and merges them into a single index.
+
+### Parallel algorithm
+
+Parallel...
 
 ## References
 
