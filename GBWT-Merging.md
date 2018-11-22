@@ -1,6 +1,6 @@
 ## General
 
-General...
+General... (input / current index)
 
 If the merging encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
 
@@ -8,7 +8,7 @@ See also: [[Direct construction|Construction Interface]]
 
 ### Insertion algorithm
 
-The basic merging algorithm **extracts** the sequences from a compressed GBWT and **inserts** them into a dynamic GBWT. It is around **2 times slower** than direct construction. This algorithm is **single-threaded**.
+The basic merging algorithm **extracts** the sequences from the compressed input GBWT and **inserts** them into the current dynamic GBWT. It is around **2 times slower** than direct construction. This algorithm is **single-threaded**.
 
 This algorithm is mostly useful for merging small GBWTs when the original sequences are no longer available.
 
@@ -20,13 +20,13 @@ The fast algorithm is inteded for merging the GBWTs for different **chromosomes*
 
 ### Parallel algorithm
 
-This is an adaptation of the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm for GBWT. The insertion algorithm **searches** for the new sequences in the current index, determines the **lexicographic rank** of each prefix of each sequence in the index, and **updates** the index immediately. In contrast, the parallel algorithm **stores** the lexicographic ranks, **sorts** them to form the **rank array**, and uses the rank array to **interleave** the GBWTs.
+This is an adaptation of the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm for GBWT. The insertion algorithm **searches** for the input sequences in the current index, determines the **lexicographic rank** of each prefix of each sequence in the index, and **updates** the index immediately. In contrast, the parallel algorithm **stores** the lexicographic ranks, **sorts** them to form the **rank array**, and uses the rank array to **interleave** the GBWTs.
 
-In the **search phase**, a number of **search threads** extract the new sequences from a dynamic GBWT and search for them in the current index (also a dynamic GBWT). The sequences are assigned **dynamically** to the search threads. If the sequences are **short** or their length varies, it may be useful to increase the **chunk size** to assign multiple sequences at once to each thread. Each thread stores the **positions** (lexicographic ranks) it encounters in its **position buffer**. When the position buffer gets full, it is sorted, **gap-encoded** and merged with the similarly compressed **thread buffer**. When the thread buffer gets full, the search thread tries to insert it into the global **merge buffers**. There are M merge buffers, with buffer i containing 2^i merged thread buffers. If the merge buffers are also full, the search thread merges them and writes the 2^M merged thread buffers into a **temporary file** (see [[global settings|Global Settings]]).
+In the **search phase**, a number of **search threads** extract the new sequences from the dynamic input GBWT and search for them in the current dynamic GBWT. The sequences are assigned **dynamically** to the search threads. If the sequences are **short** or their length varies, it may be useful to increase the **chunk size** to assign multiple sequences at once to each thread. Each thread stores the **positions** (lexicographic ranks) it encounters in its **position buffer**. When the position buffer gets full, it is sorted, **gap-encoded** and merged with the similarly compressed **thread buffer**. When the thread buffer gets full, the search thread tries to insert it into the global **merge buffers**. There are M merge buffers, with buffer i containing 2^i merged thread buffers. If the merge buffers are also full, the search thread merges them and writes the 2^M merged thread buffers into a **temporary file** (see [[global settings|Global Settings]]).
 
 The **merge phase** takes the **rank array** stored in the temporary files, merges it, and uses it to **interleave** the two dynamic GBWTs. There is a separate **reader thread** for reading, decompressing, and buffering each file. A **merge thread** reads the streams from each reader thread, merges them, and buffers the results. The **main read** reads the streamed rank array from the merge thread and uses it to interleave the GBWTs.
 
-This algorithm is intended for merging GBWTs over the **same chromosome**. Separate jobs build GBWTs for **batches** of e.g. 2500 samples, and the resulting partial indexes are **merged** using the parallel algorithm. Because the direct construction algorithm is essentially **sequential**, the parallel merging algorithm can speed up index construction by a factor of 2 to 3.
+This algorithm is intended for merging GBWTs over the **same chromosome**. Separate jobs build GBWTs for **batches** of e.g. 2500 samples in parallel, and the resulting partial indexes are **merged** using the parallel algorithm. Because the direct construction algorithm is essentially **sequential**, the parallel merging algorithm can speed up index construction by a factor of 2 to 3.
 
 ## Merging tool
 
@@ -82,7 +82,7 @@ DynamicGBWT input1;
 sdsl::load_from_file(input1, input1_name);
 GBWT input2;
 sdsl::load_from_file(input2, input2_name);
-input1.insert(input2);
+input1.merge(input2);
 ```
 
 This reads the index from file `input1_name` as a dynamic GBWT `input1` and the index from file `input2_name` as a compressed GBWT `input2`. Then it inserts the sequences from `input2` into `input1`.
@@ -113,7 +113,35 @@ This reads the GBWT indexes for the base names specified in the command line arg
 
 ### Parallel algorithm
 
-Parallel...
+The parallel algorithm is a **member function** of `DynamicGBWT`.
+
+```
+void merge(const DynamicGBWT& source, const MergeParameters& parameters)
+```
+
+* `source`: Input GBWT.
+* `parameters`: Merging parameters.
+
+The **merging parameters** are stored in `struct MergeParameters`, which is defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h). Its **default constructor** creates a structure with the **default parameters**. The **member functions** silently adjust the parameters if they are outside the acceptable range.
+
+* `void setPosBufferSize(size_type megabytes)`: Set the **position buffer** size to `megabytes` MB. Default 64, minimum 1, maximum 16384.
+* `void setThreadBufferSize(size_type megabytes)`: Set the **thread buffer** size to `megabytes` MB. Default 256, minimum 1, maximum 16384.
+* `void setMergeBuffers(size_type n)`: Set the number of **merge buffers** to `n`. Default 6, minimum 1, maximum 16.
+* `void setChunkSize(size_type n)`: Set the **chunk size** used in the search phase to `n`: Default 1, minimum 1.
+
+**Example:**
+
+```
+MergeParameters parameters;
+parameters.setChunkSize(16);
+DynamicGBWT input1;
+sdsl::load_from_file(input1, input1_name);
+DynamicGBWT input2;
+sdsl::load_from_file(input2, input2_name);
+input1.merge(input2, parameters);
+```
+
+This reads the index from file `input1_name` to `input1` and the index from file `input2_name` to `input2`. Then it merges the indexes using chunk size 16 but otherwise default parameters.
 
 ## References
 
