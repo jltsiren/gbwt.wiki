@@ -1,8 +1,8 @@
 ## General
 
-General... (input / current index)
+GBWT indexes can be **merged** using various algorithms. Merging is primarily useful when dealing with **large datasets**. Because the direct construction algorithm is **sequential**, we can save **wall clock time** by building multiple indexes in **parallel** and merging them into a single index.
 
-If the merging encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
+In the following, we merge the **current index** with the **input index**. The input index is assumed to be the **smaller** one. If the merging encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
 
 See also: [[Direct construction|Construction Interface]]
 
