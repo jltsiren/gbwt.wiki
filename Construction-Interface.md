@@ -18,9 +18,7 @@ If the construction encounters an unrecoverable error, it terminates the program
 
 See also: [[Data model|Data Model]] | [[Merging|GBWT Merging]]
 
-## Construction tools
-
-### Construction
+## Construction tool
 
 The main construction tool is `build_gbwt`. It is effectively **single-threaded**, though it uses separate threads for reading the input and for building the index.
 
@@ -44,22 +42,6 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
 
 **Example:** `build_gbwt -r -i index -o output input` reads the sequences from `input`, inserts them in both orientations into `index.gbwt`, and writes the result to `output.gbwt`.
-
-### Merging
-
-Existing indexes can be merged with `merge_gbwt`. This tool is **single-threaded**.
-
-```
-merge_gbwt [options] -o output input1 input2 [input3 ...]
-```
-The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (and further inputs) to it, and writes the merged index to `output.gbwt`. For best performance, `input1` should be the **largest input**.
-
-* `-b N`: Use batch size of `N` sequences. If the batch size is 0, all sequences are inserted as a single batch. Default: 2000.
-* `-f`: Use the fast merging algorithm, assuming that the node ids in the input indexes do not overlap. Ignores `-b`.
-* `-o X`: Write the output to `X.gbwt`. Required.
-* `-s N`: Use sample interval `N` in the inserted sequences. Default: 1024.
-
-**Example:** `merge_gbwt -o merged large small1 small2` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
 
 ## GBWT construction
 
@@ -119,54 +101,6 @@ gbwt.insert(text, 200 * MILLION);
 ```
 
 This inserts the sequences from file `input_name` into an empty GBWT in batches of 200 million nodes.
-
-### Merging
-
-This option **extracts** the sequences from a compressed GBWT and inserts them into the index. It is around **2 times slower** than the other construction options. This function is **single-threaded**.
-
-```
-void merge(const GBWT& source, size_type batch_size = MERGE_BATCH_SIZE, size_type sample_interval = SAMPLE_INTERVAL)
-```
-
-* `source`: Input GBWT.
-* `batch_size`: Batch size in number of sequences. Use 0 to insert all sequences as a single batch. Default: 2000.
-* `sample_interval`: Sample interval for the inserted sequences.
-
-**Example:**
-
-```
-DynamicGBWT input1;
-sdsl::load_from_file(input1, input1_name);
-GBWT input2;
-sdsl::load_from_file(input2, input2_name);
-input1.insert(input2);
-```
-
-This reads the index from file `input1_name` as a dynamic GBWT `input1` and the index from file `input2_name` as a compressed GBWT `input2`. Then it inserts the sequences from `input2` into `input1`.
-
-### Fast merging
-
-When the **node ids do not overlap** (e.g. the indexes are for different chromosomes), the record for a particular node will be identical in the merged GBWT and the source GBWT containing that node. We can then **merge the GBWTs** quickly by interleaving the records. This constructor is **single-threaded**.
-
-```
-GBWT(const std::vector<GBWT>& sources)
-```
-
-* `sources`: Input GBWTs in the order the sequences will be inserted.
-
-**Example:**
-
-```
-std::vector<GBWT> inputs(argc - 1);
-for(int i = 1; i < argc; i++)
-{
-  std::string input_name = argv[i];
-  sdsl::load_from_file(inputs[i - 1], input_name + GBWT::EXTENSION);
-}
-GBWT merged(inputs);
-```
-
-This reads the GBWT indexes for the base names specified in the command line arguments and merges them into a single index.
 
 ## Buffered construction
 
