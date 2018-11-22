@@ -5,7 +5,7 @@
   * [[Global settings|Global Settings]]
   * [[Data types|Data Types]]
   * [[Identifiers|Identifiers]]
-  * [[Construction|Construction Interface]]
+  * Construction: [[Direct construction|Construction Interface]] | [[Merging|GBWT Merging]]
   * [[Low-level queries|Query Interface]]
   * [[Searching|Search Interface]]
   * [[Haplotype generation|Haplotype Generation]]
