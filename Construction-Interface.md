@@ -16,7 +16,7 @@ The construction is **single-threaded**, though some construction methods do the
 
 If the construction encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
 
-See [[the data model|Data Model]] for input specifications.
+See also: [[Data model|Data Model]] | [[Merging|GBWT Merging]]
 
 ## Construction tools
 
