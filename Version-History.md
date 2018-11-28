@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* An algorithm for removing sequences from `DynamicGBWT`.
 
 ## Releases
 
