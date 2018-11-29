@@ -1,6 +1,7 @@
 ## Current version
 
 * An algorithm for removing sequences from `DynamicGBWT`.
+* Multiple parallel merge jobs in BWT-merge.
 
 ## Releases
 
