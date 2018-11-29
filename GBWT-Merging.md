@@ -24,7 +24,7 @@ This is an adaptation of the [BWT-merge](https://github.com/jltsiren/bwt-merge) 
 
 In the **search phase**, a number of **search threads** extract the new sequences from the dynamic input GBWT and search for them in the current dynamic GBWT. The sequences are assigned **dynamically** to the search threads. If the sequences are **short** or their length varies, it may be useful to increase the **chunk size** to assign multiple sequences at once to each thread. Each thread stores the **positions** (lexicographic ranks) it encounters in its **position buffer**. When the position buffer gets full, it is sorted, **gap-encoded** and merged with the similarly compressed **thread buffer**. When the thread buffer gets full, the search thread tries to insert it into the global **merge buffers**. There are M merge buffers, with buffer i containing 2^i merged thread buffers. If the merge buffers are also full, the search thread merges them and writes the 2^M merged thread buffers into a **temporary file** (see [[global settings|Global Settings]]).
 
-The **merge phase** takes the **rank array** stored in the temporary files, merges it, and uses it to **interleave** the two dynamic GBWTs. There is a separate **reader thread** for reading, decompressing, and buffering each file. A **merge thread** reads the streams from each reader thread, merges them, and buffers the results. The **main read** reads the streamed rank array from the merge thread and uses it to interleave the GBWTs.
+The **merge phase** takes the **rank array** stored in the temporary files, merges it, and uses it to **interleave** the two dynamic GBWTs. There is a separate **reader thread** for reading, decompressing, and buffering each file. A **merge thread** reads the streams from each reader thread, merges them, and buffers the results. The **main read** reads the streamed rank array from the merge thread and uses it to interleave the GBWTs. The GBWT can be **partitioned** between multiple **merge jobs**, where each job has a separate rank array for interleaving the corresponding partition.
 
 This algorithm is intended for merging GBWTs over the **same chromosome**. Separate jobs build GBWTs for **batches** of e.g. 2500 samples in parallel, and the resulting partial indexes are **merged** using the parallel algorithm. Because the direct construction algorithm is essentially **sequential**, the parallel merging algorithm can speed up index construction by a factor of 2 to 3.
 
@@ -55,6 +55,7 @@ The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (a
 ## Parallel algorithm
 
 * `-C N`: Parallelize the search in chunks of `N` sequences per thread. Default: 1.
+* `-J N`: Run `N` parallel merge jobs. Default: 4.
 * `-M N`: Use `N` global merge buffers (merge 2^`N` thread buffers before writing to disk). Default: 6.
 * `-P N`: Set the size of thread-specific (uncompressed) position buffers to `N` megabytes. Default: 64.
 * `-S N`: Use `N` search threads. Default: number of logical CPU cores.
@@ -128,6 +129,7 @@ The **merging parameters** are stored in `struct MergeParameters`, which is defi
 * `void setThreadBufferSize(size_type megabytes)`: Set the **thread buffer** size to `megabytes` MB. Default 256, minimum 1, maximum 16384.
 * `void setMergeBuffers(size_type n)`: Set the number of **merge buffers** to `n`. Default 6, minimum 1, maximum 16.
 * `void setChunkSize(size_type n)`: Set the **chunk size** used in the search phase to `n`. Default 1, minimum 1.
+* `void setMergeJobs(size_type n)`: Set the number of **merge jobs** in the merge phase to `n`. Default 4, minimum 1, maximum 16.
 
 **Example:**
 
