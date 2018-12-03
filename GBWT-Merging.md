@@ -28,6 +28,8 @@ The **merge phase** takes the **rank array** stored in the temporary files, merg
 
 This algorithm is intended for merging GBWTs over the **same chromosome**. Separate jobs build GBWTs for **batches** of e.g. 2500 samples in parallel, and the resulting partial indexes are **merged** using the parallel algorithm. Because the direct construction algorithm is essentially **sequential**, the parallel merging algorithm can speed up index construction by a factor of 2 to 3.
 
+The **default parameters** assume a system with **32 CPU cores**, at least **128 GB** memory, and a fast SSD for the temporary files. With J **merge jobs**, the rank array is stored in a number of 12/J GB files. Increasing (decreasing) the number of **merge buffers** by one doubles (halves) the size of the individual files, while the memory usage increases significantly (decreases moderately). **Thread buffer** size has a linear effect on memory usage and the size of the individual files. The number of **search threads** has an almost linear effect on memory usage.
+
 ## Merging tool
 
 Existing indexes can be merged with `merge_gbwt`.
