@@ -2,6 +2,7 @@
 
 * An algorithm for removing sequences from `DynamicGBWT`.
 * Multiple parallel merge jobs in BWT-merge.
+* `build_gbwt` improvements: Accept file lists, write metadata when building from VCF parse.
 
 ## Releases
 
