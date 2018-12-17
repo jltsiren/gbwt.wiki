@@ -31,7 +31,9 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 * `-b N`: Insert the sequences in batches of `N` million nodes. Use batch size 0 to insert all sequences in a single batch. Default: 100.
 * `-c`: Check for overlapping variants in generated haplotypes. Writes the output to stderr. Use with `-p`.
 * `-f`: Insert the sequences only in forward orientation. This is the default behavior.
+* `-F X`: Read a list of file names from file `X`, one file per line. Use these as input files. May repeat. Specifying input files is unnecessary with this option.
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
+* `-L X`: Read a list of file names from file `X`, one file per line. Use these as phasing files. May repeat. Use with `-p`.
 * `-o X`: Use `X` as the base name for output.
 * `-p`: The inputs are parsed VCF files. See [[Haplotype Generation]].
 * `-P X`: Only use phasing information from file `X`. May repeat. Use with `-p`.
