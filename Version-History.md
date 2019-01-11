@@ -1,10 +1,14 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v0.8 (2019-01-11)
+
 * An algorithm for removing sequences from `DynamicGBWT`.
 * Multiple parallel merge jobs in BWT-merge.
 * `build_gbwt` improvements: Accept file lists, write metadata when building from VCF parse.
-
-## Releases
 
 ### v0.7 (2018-11-21)
 
