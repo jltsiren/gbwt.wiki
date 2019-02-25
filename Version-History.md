@@ -1,6 +1,6 @@
 ## Current version
 
-* New functionality: `GBWT::firstNode()`.
+* New functionality: `GBWT::firstNode()`, `GBWT::empty(node)`.
 
 ## Releases
 
