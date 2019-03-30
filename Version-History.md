@@ -1,5 +1,6 @@
 ## Current version
 
+* Extended metadata: path / sample / contig names.
 * New functionality: `GBWT::firstNode()`, `GBWT::empty(node)`.
 
 ## Releases
