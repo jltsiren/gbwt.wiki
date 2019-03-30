@@ -69,7 +69,9 @@ Both `GBWT` and `DynamicGBWT` implement the following metadata interface:
 * `void clearMetadata()`: **Removes** all metadata from the index.
 * `Metadata metadata`: The **metadata record**.
 
-The metadata record itself has the following interface, defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h):
+The metadata record itself has an interface defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h).
+
+### Basic statistics
 
 * `size_type samples() const`: **Number of samples** in the index.
 * `size_type haplotypes() const`: **Number of haplotypes** in the index.
@@ -77,6 +79,35 @@ The metadata record itself has the following interface, defined in [support.h](h
 * `void setSamples(size_type n)`: Set the number of samples to `n`.
 * `void setHaplotypes(size_type n)`: Set the number of haplotypes to `n`.
 * `void setContigs(size_type n)`: Set the number of contigs to `n`.
+
+### Path names
+
+* `bool hasPathNames() const`: Does the metadata contain **path names**?
+* `size_type paths() const`: **Number of paths** in the metadata.
+* `const PathName& path(size_type i) const`: **Name** of the path with identifier `i`.
+* `std::vector<size_type> findPaths(size_type sample_id, size_type contig_id) const`: Sorted list of **path identifiers** for sample `sample_id` and contig `contig_id`.
+* `std::vector<size_type> pathsForSample(size_type sample_id) const`: Sorted list of **path identifiers** for sample `sample_id`.
+* `std::vector<size_type> pathsForContig(size_type contig_id) const`: Sorted list of **path identifiers** for contig `contig_id`.
+* `void addPath(const PathName& path)`: **Append** an new path name.
+* `void clearPathNames()`: **Remove** path names from the metadata.
+
+In a **bidirectional index**, metadata **path identifier** `i` corresponds to GBWT path identifiers `Path::encode(i, false)` and `Path::encode(i, true)`.
+
+### Sample names
+
+* `bool hasSampleNames() const`: Does the metadata contain **sample names**?
+* `std::string sample(size_type i)`: **Name** of the sample with identifier `i`, or an empty string if there is no such sample.
+* `size_type sample(const std::string& name) const`: **Identifier** of the sample with name `name`, or `samples()` if there is no such sample.
+* `void setSamples(const std::vector<std::string>& names)`: Use the provided list of strings as **sample names** and update sample count accordingly.
+* `void clearSampleNames()`: **Remove** sample names from the metadata.
+
+### Contig names
+
+* `bool hasContigNames() const`: Does the metadata contain **contig names**?
+* `std::string contig(size_type i)`: **Name** of the contig with identifier `i`, or an empty string if there is no such contig.
+* `size_type contig(const std::string& name) const`: **Identifier** of the contig with name `name`, or `contigs()` if there is no such Contig.
+* `void setContigs(const std::vector<std::string>& names)`: Use the provided list of strings as **contig names** and update contig count accordingly.
+* `void clearContigNames()`: **Remove** contig names from the metadata.
 
 ## Metadata tool
 
