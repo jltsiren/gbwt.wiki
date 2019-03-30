@@ -105,19 +105,22 @@ In a **bidirectional index**, metadata **path identifier** `i` corresponds to GB
 
 * `bool hasContigNames() const`: Does the metadata contain **contig names**?
 * `std::string contig(size_type i)`: **Name** of the contig with identifier `i`, or an empty string if there is no such contig.
-* `size_type contig(const std::string& name) const`: **Identifier** of the contig with name `name`, or `contigs()` if there is no such Contig.
+* `size_type contig(const std::string& name) const`: **Identifier** of the contig with name `name`, or `contigs()` if there is no such contig.
 * `void setContigs(const std::vector<std::string>& names)`: Use the provided list of strings as **contig names** and update contig count accordingly.
 * `void clearContigNames()`: **Remove** contig names from the metadata.
 
 ## Metadata tool
 
-Metadata can be set and cleared using the `metadata` tool. The tool **reads** the index from a file, makes all the requested metadata **updates** and prints basic **information** on the index. If the metadata was updated, the index will be **written** back to the original file.
+The `metadata` tool can be used to view metadata and make some changes to it. The tool **reads** the index from a file, makes all the requested metadata **updates** and prints basic **information** on the index. If the metadata was updated, the index will be **written** back to the original file.
 
 ```
 metadata [options] basename
 ```
 
-* `-c N`: Set the number of contigs to `N`.
-* `-h N`: Set the number of haplotypes to `N`.
-* `-r`: Remove all metadata.
 * `-s N`: Set the number of samples to `N`.
+* `-h N`: Set the number of haplotypes to `N`.
+* `-c N`: Set the number of contigs to `N`.
+* `-P`: Remove all path names.
+* `-S`: Remove all sample names.
+* `-C`: Remove all contig names.
+* `-r`: Remove all metadata.
