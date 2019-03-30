@@ -15,7 +15,7 @@ The **header** contains summary statistics about the paths: the number of **samp
 
 ### Index construction
 
-Starting from v0.8, the `build_gbwt` tool automatically creates metadata when the index is built from a **VCF parse**. The construction **counts** the number of distinct **samples** and **haplotypes**. Each **input file** is assumed to represent a different **contig**. When loading an **existing index**, metadata is only written if the index already contains it. In this case, the tool assumes that we are inserting **new samples** over the existing contigs.
+The `build_gbwt` tool automatically creates metadata when the index is built from a **VCF parse**. The construction **counts** the number of distinct **samples** and **haplotypes**. Each **input file** is assumed to represent a different **contig**. When loading an **existing index**, metadata is only written if the index already contains it. In this case, the tool assumes that we are inserting **new samples** over the existing contigs.
 
 ### Metadata merging
 
