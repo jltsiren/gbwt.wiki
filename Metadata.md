@@ -1,14 +1,35 @@
 ## General
 
-Starting from v0.7, a GBWT index can store optional **metadata**. At the moment, the metadata is limited to a few numerical values:
+**Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase**, and a running **count** for the same sample/contig/phase combination. Each sample and contig may also have a **unique** string as its **name**.
 
-* The number of **samples** in the index.
-* The number of **haplotypes** in the index.
-* The number of **contigs** in the graph.
+### Version history
 
-The metadata is updated when two or more indexes are **merged**. The **insertion** and **parallel** algorithms (see Merging) assume that the merged indexes contain **different samples** and haplotypes over the same contigs, while the **fast** algorithm assumes same samples and haplotypes over **different contigs**. If one of the indexes is missing metadata, the merged index will not have metadata either. **Inserting** new sequences into the index does not update the metadata.
+|Metadata format version|GBWT version|Changes|
+|:---------------------:|:----------:|:------|
+|1                      |v0.9        |Path/sample/contig names. Compatible with version 0.|
+|0                      |v0.7        | |
+
+### Samples, haplotypes, and contigs
+
+The **header** contains summary statistics about the paths: the number of **samples**, **haplotypes**, and **contigs**. Valid sample identifiers are `0` to `sample_count - 1`, while the valid contig identifiers are `0` to `contig_count - 1`. The number of haplotypes represents the total number of start-to-end paths embedded in the graph.
+
+### Index construction
 
 Starting from v0.8, the `build_gbwt` tool automatically creates metadata when the index is built from a **VCF parse**. The construction **counts** the number of distinct **samples** and **haplotypes**. Each **input file** is assumed to represent a different **contig**. When loading an **existing index**, metadata is only written if the index already contains it. In this case, the tool assumes that we are inserting **new samples** over the existing contigs.
+
+### Metadata merging
+
+**Merging** GBWT indexes (see [[GBWT Merging|GBWT Merging]]) also merges the metadata, if both indexes contain it. Otherwise the merged index will not have any metadata. There are three merging approaches:
+
+**Merge by names:** If both indexes contain sample/contig names, the names from the **input index** that do not exist in the **current index** are appended to names in the **current index**.
+
+**New samples/contigs:** The samples/contigs from the **input index** are appended to the names in the **current index**.
+
+**Same samples/contigs:** Both indexes are assumed to contain the same samples/contigs. If one of them contains names, they will be used in the merged index.
+
+By default, samples and contigs will be **merged by names**. Otherwise the **insertion algorithm** and the **parallel algorithm** will assume new samples for the same contigs, while the **fast algorithm** will assume new contigs for the same samples. In any case, **path names** from the **input index** will be appended to the names in the **current index**.
+
+Merging also updates the **haplotype count**. If the samples are **merged by name** and the index contains **path names**, the number of haplotypes will be counted from the path names. If there are no path names, the new number of haplotypes will be **estimated** from the old sample and haplotype counts. When merging indexes with **same samples**, the haplotype count remains unchanged. When there are **new samples** the new haplotype count is the sum of the old counts.
 
 ## Interface
 
