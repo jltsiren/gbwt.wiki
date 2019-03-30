@@ -1,6 +1,6 @@
 ## General
 
-**Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase**, and a running **count** for the same sample/contig/phase combination. Each sample and contig may also have a **unique** string as its **name**.
+**Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase number**, and a running **count** for the same sample/contig/phase combination. Each sample and contig may also have a **unique** string as its **name**.
 
 ### Version history
 
@@ -21,15 +21,44 @@ Starting from v0.8, the `build_gbwt` tool automatically creates metadata when th
 
 **Merging** GBWT indexes (see [[GBWT Merging|GBWT Merging]]) also merges the metadata, if both indexes contain it. Otherwise the merged index will not have any metadata. There are three merging approaches:
 
-**Merge by names:** If both indexes contain sample/contig names, the names from the **input index** that do not exist in the **current index** are appended to names in the **current index**.
-
-**New samples/contigs:** The samples/contigs from the **input index** are appended to the names in the **current index**.
-
-**Same samples/contigs:** Both indexes are assumed to contain the same samples/contigs. If one of them contains names, they will be used in the merged index.
+* **Merge by names:** If both indexes contain sample/contig names, the names from the **input index** that do not exist in the **current index** are appended to names in the **current index**.
+* **New samples/contigs:** The samples/contigs from the **input index** are appended to the names in the **current index**.
+* **Same samples/contigs:** Both indexes are assumed to contain the same samples/contigs. If one of them contains names, they will be used in the merged index.
 
 By default, samples and contigs will be **merged by names**. Otherwise the **insertion algorithm** and the **parallel algorithm** will assume new samples for the same contigs, while the **fast algorithm** will assume new contigs for the same samples. In any case, **path names** from the **input index** will be appended to the names in the **current index**.
 
 Merging also updates the **haplotype count**. If the samples are **merged by name** and the index contains **path names**, the number of haplotypes will be counted from the path names. If there are no path names, the new number of haplotypes will be **estimated** from the old sample and haplotype counts. When merging indexes with **same samples**, the haplotype count remains unchanged. When there are **new samples** the new haplotype count is the sum of the old counts.
+
+## Data formats
+
+See also [[File Formats|File Formats]].
+
+### Path names
+
+```
+struct PathName
+{
+  size_type sample;
+  size_type contig;
+  size_type phase;
+  size_type count;
+};
+```
+
+A **path name** is a combination of **sample identifier**, **contig identifier**, **phase number**, and **running count**. Each sample/phase combination represents a **haplotype**.
+
+### Dictionaries
+
+```
+struct Dictionary
+{
+  sdsl::int_vector<0> offsets;
+  sdsl::int_vector<0> sorted_ids;
+  std::vector<char> data;
+};
+```
+
+A **dictionary** stores the mapping between **names** and **identifiers**. The names are concatenated in `data`, and the name with identifier `i` is stored between iterators `data.begin() + offsets[i]` and `data.begin() + offsets[i + 1]`. Array `sorted_ids` stores the identifiers in the **lexicographic order** of names.
 
 ## Interface
 
