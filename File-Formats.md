@@ -4,6 +4,7 @@ This describes the **current version** of the GBWT file format. The default exte
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
+|4                  |v0.9        |Metadata version 1 with path/sample/contig names. Compatible with versions 1 to 3.|
 |3                  |v0.7        |Optional metadata in the index. Compatible with versions 1 and 2.|
 |2                  |v0.5        |A flag for bidirectional search in the header. Compatible with version 1.|
 |1                  |v0.2        |The first proper version, effectively the same as version 0.|
@@ -50,7 +51,7 @@ struct GBWTHeader
 };
 ```
 
-* Currently `tag` must be `0x6B376B37` and `version` must be `3`.
+* Currently `tag` must be `0x6B376B37` and `version` must be `4`.
 * The following flags are stored in the bitfield `flags`:
   * `FLAG_BIDIRECTIONAL = 0x0001`: The index supports bidirectional search.
   * `FLAG_METADATA = 0x0002`: The index contains metadata.
@@ -84,11 +85,19 @@ struct Metadata
   std::uint64_t haplotype_count;
   std::uint64_t contig_count;
   std::uint64_t flags;
+
+  std::vector<PathName> path_names;
+  Dictionary            sample_names;
+  Dictionary            contig_names;
 };
 ```
-* Currently `tag` must be `0x6B375E7A` and `version` must be `0`.
-* Bitfield `flags` must be `0`.
+* Currently `tag` must be `0x6B375E7A` and `version` must be `1`.
+* The following flags are stored in the bitfield `flags`:
+  * `FLAG_PATH_NAMES = 0x0001`: The metadata contains path names.
+  * `FLAG_SAMPLE_NAMES = 0x0002`: The metadata contains sample names.
+  * `FLAG_CONTIG_NAMES = 0x0004`: The metadata contains contig names.
 * The index contains `haplotype_count` haplotypes of `sample_count` samples over `contig_count` contigs.
+* See [[Metadata|Metadata]] for further details.
 
 ## Compressed index
 
