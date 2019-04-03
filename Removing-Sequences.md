@@ -21,6 +21,10 @@ The program reads `base_name.gbwt`, **removes** the sequences with **identifiers
 * `-c N`: Use chunks of `N` sequences per search thread.
 * `-o X`: Write the output to `X.gbwt`.
 * `-r`: Remove the range of sequences `seq1` to `seq2` (inclusive). Requries exactly two sequence arguments.
+* `-S`: Remove all sequences for the sample name `seq1`. Requires metadata with sample and path names.
+* `-C`: Remove all sequences for the contig name `seq1`. Requires metadata with contig and path names.
+
+If the index contains metadata with **path names**, sequences can only be removed by sample/contig names.
 
 **Example:** `remove_seq -r -o output input 11 20` Reads `input.gbwt`, removes sequences 11 to 20, and writes the result to `output.gbwt`.
 
