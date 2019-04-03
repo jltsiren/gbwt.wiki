@@ -69,7 +69,7 @@ Both `GBWT` and `DynamicGBWT` implement the following metadata interface:
 * `void clearMetadata()`: **Removes** all metadata from the index.
 * `Metadata metadata`: The **metadata record**.
 
-The metadata record itself has an interface defined in [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h).
+The metadata record itself has an interface defined in [metadata.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h).
 
 ### Basic statistics
 
@@ -109,12 +109,17 @@ In a **bidirectional index**, metadata **path identifier** `i` corresponds to GB
 * `void setContigs(const std::vector<std::string>& names)`: Use the provided list of strings as **contig names** and update contig count accordingly.
 * `void clearContigNames()`: **Remove** contig names from the metadata.
 
+### Remove metadata
+
+* `std::vector<size_type> removeSample(size_type sample_id)`: Removes all metadata for **sample identifier** `sample_id`. Returns the list of removed **path identifiers**.
+* `std::vector<size_type> removeContig(size_type contig_id)`: Removes all metadata for **contig identifier** `contig_id`. Returns the list of removed **path identifiers**.
+
 ## Metadata tool
 
-The `metadata` tool can be used to view metadata and make some changes to it. The tool **reads** the index from a file, makes all the requested metadata **updates** and prints basic **information** on the index. If the metadata was updated, the index will be **written** back to the original file.
+The `metadata_tool` tool can be used to view metadata and make some changes to it. The tool **reads** the index from a file, makes all the requested metadata **updates** and prints basic **information** on the index. If the metadata was updated, the index will be **written** back to the original file.
 
 ```
-metadata [options] basename
+metadata_tool [options] basename
 ```
 
 * `-s N`: Set the number of samples to `N`.
