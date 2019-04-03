@@ -1,6 +1,8 @@
 ## Current version
 
 * Extended metadata: path / sample / contig names.
+* Renamed `metadata` to `metadata_tool`.
+* Remove sequences by sample / contig name in `remove_seq`.
 * New functionality: `GBWT::firstNode()`, `GBWT::empty(node)`.
 
 ## Releases
