@@ -22,13 +22,15 @@ Everything is in namespace `gbwt`.
 * [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h): Query interface
   * Includes [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h)
   * Includes [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h)
-  * Includes [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h)
+  * Includes [metadata.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h)
 * [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h): Search algorithms
   * Includes [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h)
 * [variants.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/variants.h): Support structures for haplotype generation
   * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
 * [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h): File formats
   * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
+* [metadata.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h): GBWT metadata
+  * Includes [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h)
 * [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h): Support structures
   * Includes [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h)
 * [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h): Definitions and utility methods
