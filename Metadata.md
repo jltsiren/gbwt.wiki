@@ -125,6 +125,7 @@ In a **bidirectional index**, metadata **path identifier** `i` corresponds to GB
 * `std::string sample(size_type i)`: **Name** of the sample with identifier `i`, or an empty string if there is no such sample.
 * `size_type sample(const std::string& name) const`: **Identifier** of the sample with name `name`, or `samples()` if there is no such sample.
 * `void setSamples(const std::vector<std::string>& names)`: Use the provided list of strings as **sample names** and update sample count accordingly.
+* `void addSamples(const std::vector<std::string>& names)`: **Append** the provided list of strings to the current **sample names** and update sample count accordingly.
 * `void clearSampleNames()`: **Remove** sample names from the metadata.
 
 ### Contig names
@@ -133,6 +134,7 @@ In a **bidirectional index**, metadata **path identifier** `i` corresponds to GB
 * `std::string contig(size_type i)`: **Name** of the contig with identifier `i`, or an empty string if there is no such contig.
 * `size_type contig(const std::string& name) const`: **Identifier** of the contig with name `name`, or `contigs()` if there is no such contig.
 * `void setContigs(const std::vector<std::string>& names)`: Use the provided list of strings as **contig names** and update contig count accordingly.
+* `void addContigs(const std::vector<std::string>& names)`: **Append** the provided list of strings to the current **contig names** and update contig count accordingly.
 * `void clearContigNames()`: **Remove** contig names from the metadata.
 
 ### Remove metadata
