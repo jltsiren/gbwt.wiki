@@ -38,19 +38,19 @@ See also [[File Formats|File Formats]].
 ```
 struct PathName
 {
-  size_type sample;
-  size_type contig;
-  size_type phase;
-  size_type count;
+  path_name_type sample;
+  path_name_type contig;
+  path_name_type phase;
+  path_name_type count;
 };
 ```
 
-A **path name** is a combination of **sample identifier**, **contig identifier**, **phase number**, and **running count**. Each sample/phase combination represents a **haplotype**.
+A **path name** is a combination of **sample identifier**, **contig identifier**, **phase number**, and **running count**. Type `path_name_type` is either `short_type` or `size_type`, depending on whether `GBWT_SAVE_MEMORY` has been defined (see [[Data Types]]). Each sample/phase combination represents a **haplotype**.
 
 ### Dictionaries
 
 ```
-struct Dictionary
+class Dictionary
 {
   sdsl::int_vector<0> offsets;
   sdsl::int_vector<0> sorted_ids;
@@ -59,6 +59,32 @@ struct Dictionary
 ```
 
 A **dictionary** stores the mapping between **names** and **identifiers**. The names are concatenated in `data`, and the name with identifier `i` is stored between iterators `data.begin() + offsets[i]` and `data.begin() + offsets[i + 1]`. Array `sorted_ids` stores the identifiers in the **lexicographic order** of names.
+
+### Metadata record
+
+```
+class Metadata
+{
+  std::uint32_t tag;
+  std::uint32_t version;
+  std::uint64_t sample_count;
+  std::uint64_t haplotype_count;
+  std::uint64_t contig_count;
+  std::uint64_t flags;
+
+  std::vector<PathName> path_names;
+  Dictionary            sample_names;
+  Dictionary            contig_names;
+};
+```
+
+* Currently `tag` must be `0x6B375E7A` and `version` must be `1`.
+* The following flags are stored in the bitfield `flags`:
+  * `FLAG_PATH_NAMES = 0x0001`: The metadata contains path names.
+  * `FLAG_SAMPLE_NAMES = 0x0002`: The metadata contains sample names.
+  * `FLAG_CONTIG_NAMES = 0x0004`: The metadata contains contig names.
+* There are there are `sample_count` samples with `haplotype_count` haplotypes over `contig_count` contigs.
+* `path_names`, `sample_names`, and `contig_names` contain the corresponding names.
 
 ## Interface
 
@@ -69,7 +95,7 @@ Both `GBWT` and `DynamicGBWT` implement the following metadata interface:
 * `void clearMetadata()`: **Removes** all metadata from the index.
 * `Metadata metadata`: The **metadata record**.
 
-The metadata record itself has an interface defined in [metadata.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h).
+The metadata record itself has an interface defined in [metadata.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h) as `class Metadata`.
 
 ### Basic statistics
 
