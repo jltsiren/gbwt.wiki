@@ -1,13 +1,17 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v0.9 (2019-04-12)
+
 * Extended metadata with path, sample, and contig names.
 * Sample names and contig name in VCF parse.
 * Create full metadata when building GBWT from a VCF parse using `build_gbwt`.
 * Renamed `metadata` to `metadata_tool`.
 * Remove sequences by sample / contig name in `remove_seq`.
 * New functionality: `GBWT::firstNode()`, `GBWT::empty(node)`.
-
-## Releases
 
 ### v0.8 (2019-01-11)
 
