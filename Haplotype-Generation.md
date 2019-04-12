@@ -75,6 +75,18 @@ This function replaces an unphased genotype with a **randomly phased genotype**.
 
 `Phasing` objects can be **compared** with operators `==` and `!=` and the **genotype string** can be written to any `std::ostream` object with operator `<<`.
 
+```
+size_type Phasing::encode(size_type max_allele) const
+```
+
+This function encodes the `Phasing` object as an **integer**. It assumes that `max_allele` is at least as large as `first` and `second`. The encoding is:
+
+```
+type + 3 * first + (max_allele + 1) * 3 * second
+```
+
+Where `type` is `0` for a haploid sample, `1` for an unphased diploid sample, and `2` for a phased diploid sample.
+
 ## Variant paths
 
 `class VariantPaths` is a structure that contains the **reference path**, the **variant sites**, and the paths for **alternate alleles** for a single **VCF contig**. While the user is expected to build the structure, they should only use it through `generateHaplotypes()` (see below).
@@ -238,6 +250,16 @@ void checkOverlaps(const VariantPaths& variants, std::ostream& out, bool print_i
 As with the `VariantPaths` structure, the user is expected to build the `PhasingInformation` structure. Afterwards it should only be used through `generateHaplotypes()` (see below).
 
 A `PhasingInformation` object can be **moved** but not copied. When the object is deleted and the associated file is **temporary**, the file will be **removed**.
+
+### File format
+
+Each phasing information **file** is `sdsl::int_vector<8>` containing the concatenated representations of each variant site. For each site the file contains the following information:
+
+* The largest **allele identifier** encoded using `ByteCode`.
+* Run-length encoded **phasing information** for all samples using `Run`.
+  * Each sample is encoded as an **integer** using `Phasing::encode()`.
+
+See [[File Formats]] for further information on `ByteCode` and `Run`.
 
 ### Construction
 
