@@ -2,6 +2,8 @@
 
 These data types and utility methods are defined in [utils.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/utils.h).
 
+By default, the header defines `GBWT_SAVE_MEMORY` in order to **save memory**. This makes certain data types use **32-bit integers** instead of 64-bit integers.
+
 ## Integer types
 
 ```
