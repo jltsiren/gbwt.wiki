@@ -8,6 +8,13 @@ The intervals for adjacent sites may **overlap**. If a haplotype has the **refer
 
 By default, **phasing information** is stored in **temporary files** that are deleted when the program exits. There is an option to make the files **permanent**.
 
+### Version history
+
+|Variant Paths version|GBWT version|Changes|
+|:-------------------:|:----------:|:------|
+|1                    |v0.9        |Proper header, sample names, contig name.|
+|0                    |v0.5        | |
+
 ## Basic structures
 
 ### Haplotype
@@ -70,9 +77,45 @@ This function replaces an unphased genotype with a **randomly phased genotype**.
 
 ## Variant paths
 
-`class VariantPaths` is a structure that contains the **reference path**, the **variant sites**, and the paths for **alternate alleles**. While the user is expected to build the structure, they should only use it through `generateHaplotypes()` (see below).
+`class VariantPaths` is a structure that contains the **reference path**, the **variant sites**, and the paths for **alternate alleles** for a single **VCF contig**. While the user is expected to build the structure, they should only use it through `generateHaplotypes()` (see below).
 
 `VariantPaths` can be used as a **temporary** in-memory structure for generating haplotypes. It can also be **serialized** and loaded using the **SDSL interface**. A serialized structure contains the names of the associated **phasing information** files. The reference index is not serialized.
+
+### File format
+
+```
+class VariantPaths
+{
+  std::uint32_t tag;
+  std::uint32_t version;
+  std::uint64_t flags;
+
+  vector_type              reference;
+  std::vector<size_type>   ref_starts, ref_ends;
+  vector_type              alt_paths;
+  std::vector<size_type>   path_starts, site_starts;
+
+  std::vector<std::string> phasing_files;
+  std::vector<size_type>   file_offsets, file_counts;
+
+  std::vector<std::string> sample_names;
+  std::string              contig_name;
+};
+```
+
+* Currently `tag` must be `0x6B37AA81` and `version` must be `1`.
+* The following flags are stored in the bitfield `flags`:
+  * `FLAG_SAMPLE_NAMES = 0x0001`: The file contains sample names.
+  * `FLAG_CONTIG_NAME = 0x0002`: The file contains contig name.
+* `reference` is the reference path. Its name can be stored in `contig_name`.
+* `ref_starts` and `ref_ends` contain the starting and ending points of variants sites in sorted order (see Construction below).
+* `alt_paths` contains the concatenated paths for all alternate alleles.
+* `path_starts` contains the starting position of each path in `alt_paths` and includes a sentinel at the end.
+* `site_starts` contains the starting position of each site in `path_starts` and includes a sentinel at the end.
+* `phasing_files` is the list of phasing file names for this contig.
+* `file_offsets` stores the identifier of the first sample in each phasing file.
+* `file_counts` stores the number of samples in each phasing file.
+* `sample_names` is an optional list of sample names. Sample identifier `i` corresponds to name `sample_names[i]`.
 
 ### Construction
 
