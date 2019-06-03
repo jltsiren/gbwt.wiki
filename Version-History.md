@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Always consider homozygous calls phased.
 
 ## Releases
 
