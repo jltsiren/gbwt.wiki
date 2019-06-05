@@ -1,6 +1,6 @@
 ## Current version
 
-* Always consider homozygous calls phased.
+* Option to force the phasing of homozygous variants (default on).
 
 ## Releases
 
