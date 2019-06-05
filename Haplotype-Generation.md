@@ -60,12 +60,12 @@ struct Phasing
 ```
 Phasing::Phasing(size_type allele)
 Phasing::Phasing(size_type first_allele, size_type second_allele, bool is_phased = true)
-Phasing(const std::string& genotype, bool was_diploid = true)
+Phasing(const std::string& genotype, bool was_diploid = true, bool phase_homozygous = true)
 ```
 
 * The **first constructor** creates a phasing with allele identifier `allele` for a **haploid site**.
 * The **second constructor** creates a phasing for a **diploid site** with allele `first_allele` for the first phase and `second_allele` for the second phase. The site is either phased or unphased, depending on `is_phased`.
-* The **third constructor** parses the VCF **genotype string** `genotype`. **Missing alleles** are interpreted as reference alleles. If the genotype string is **empty**, the constructor will create a phased genotype diploid or haploid reference allels, depending on `was_diploid`.
+* The **third constructor** parses the VCF **genotype string** `genotype`. **Missing alleles** are interpreted as reference alleles. If the genotype string is **empty**, the constructor will create a phased genotype diploid or haploid reference allels, depending on `was_diploid`. If `phase_homozygous` is set, homozygous variants are always phased.
 
 ```
 void Phasing::forcePhased(std::function<bool()> rng)
