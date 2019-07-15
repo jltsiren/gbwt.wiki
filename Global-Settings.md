@@ -11,7 +11,7 @@ The construction writes **status information** to `stderr`. There are four possi
 
 ## Temporary files
 
-By default, temporary files are written to the current **working directory**, but the directory can be changed with TempFile::setDirectory(const std::string& directory).
+By default, temporary files are written to the current **working directory**, but the directory can be changed with `TempFile::setDirectory(const std::string& directory)`.
 
 GBWT **deletes** the temporary files under normal circumstances. If the program **crashes** (e.g. due to invalid data or running out of memory) without calling `std::exit()`, some files may remain.
 
