@@ -26,7 +26,7 @@ struct SearchState
 
 ### Bidirectional search state
 
-A **bidirectional state** combines the **search states** for a **pattern** and its **reverse complement**. It is defined in [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h).
+A **bidirectional state** combines the **search states** for a **pattern** and its **reverse**. (The reverse path corresponds to the reverse complement of the DNA sequence.) It is defined in [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h).
 
 ```
 struct BidirectionalState
@@ -41,7 +41,7 @@ struct BidirectionalState
 ```
 
 * `forward`: The search state for the pattern.
-* `backward`: The search state for the reverse complement of the pattern.
+* `backward`: The search state for the reverse of the pattern.
 * `size_type size() const`: The same as `forward.size()`, which is equal to `reverse.size()`.
 * `bool empty() const`: The same as `forward.empty()`, which is equal to `reverse.empty()`.
 * `void flip()`: Reverses the orientation of the pattern; swaps the forward and reverse states.
