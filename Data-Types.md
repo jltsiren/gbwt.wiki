@@ -54,6 +54,6 @@ typedef std::pair<rank_type, size_type> run_type;
 typedef std::pair<size_type, size_type> sample_type;
 ```
 
-* `edge_type`: Node identifier and record offset.
+* `edge_type`: Node identifier and either record offset or path count.
 * `run_type`: Edge rank and run length.
 * `sample_type`: Record offset and path identifier.
