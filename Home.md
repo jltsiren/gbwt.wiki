@@ -6,7 +6,7 @@
   * [[Data types|Data Types]]
   * [[Node / path identifiers|Identifiers]]
   * Construction: [[Direct construction|Construction Interface]] | [[Merging|GBWT Merging]] | [[Removing sequences|Removing Sequences]]
-  * Queries: [[Low-level queries|Query Interface]] | [[Searching|Search Interface]]
+  * Queries: [[Low-level queries|Query Interface]] | [[Searching|Search Interface]] | [[Cached GBWT|Cached GBWT]]
   * [[Haplotype generation|Haplotype Generation]]
   * [[Metadata|Metadata]]
 * [[Benchmarks|Construction Benchmarks]]
