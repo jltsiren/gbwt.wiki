@@ -17,7 +17,40 @@ class CachedGBWT
 };
 ```
 
+* The cached GBWT index is `index`.
+* Hash table `cache_index` maps node identifiers to cache offsets.
+* Array `cached_records` contains the cached records.
+
 `CachedGBWT` supports the same [[query interface|Query Interface]] and [[search interface|Search Interface]] as `GBWT` and `DynamicGBWT`.
 
-### 
+### Construction
 
+```
+explicit CachedGBWT(const GBWT& gbwt_index, bool single_record = false);
+```
+
+The **constructor** creates a cache for GBWT index `gbwt_index`. When `single_record` is set, the cache only allocates enough space for caching a **single record**. Otherwise the **initial allocation** will provide space for `INITIAL_CAPACITY` records.
+
+### Cache interface
+
+The following functions operate on the **cache itself**:
+
+* `size_type cacheSize() const`: **Number of records** in the cache.
+* `size_type cacheCapacity() const`: **Hash table size**. When the **load factor** reaches `MAX_LOAD_FACTOR`, it will initiate **rehashing**.
+* `void clearCache() const`: **Clear** the cache.
+
+Inserting new records to the cache may **invalidate references** to the cached records. Hence the records are accessed through **cache offsets** instead. The following functions operate on cache offsets:
+
+* `size_type findRecord(node_type node) const`: Return the **cache offset** of node `node`. Cache the record, if it is not already in the cache.
+* `size_type outdegree(size_type cache_offset) const`: Return the **outdegree** of the node with cache offset `cache_offset`.
+* `node_type successor(size_type cache_offset, size_type i) const`: Return the identifier of the `i`th **successor** of the node with cache offset `cache_offset`. The successors are 0-based.
+
+The following **search operations** also have cached variants:
+
+```
+SearchState cachedExtend(SearchState state, size_type cache_offset, size_type i) const
+BidirectionalState cachedExtendForward(BidirectionalState state, size_type cache_offset, size_type i) const
+BidirectionalState cachedExtendBackward(BidirectionalState state, size_type cache_offset, size_type i) const
+```
+
+They correspond to `extend(state, node)`, `bdExtendForward(state, node)`, and `bdExtendBackward(state, node)`, respectively. They **extend** the search to the `i`th **successor** of the node with cache offset `cache_offset`. This node is assumed to be `state.node`, `state.forward.node`, and `state.backward.node`, respectively.
