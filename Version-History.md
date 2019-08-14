@@ -69,10 +69,6 @@
 
 ## Future work
 
-### Planned for v0.8
-
-* More extensive metadata: haplotype coverage, contig coverage, sample/contig names, sequence names in terms of samples, phases, and contigs.
-
 ### Other ideas
 
 * Use two records for the endmarker in bidirectional indexes.
