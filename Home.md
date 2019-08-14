@@ -18,6 +18,8 @@ Everything is in namespace `gbwt`.
 
 * [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h): Construction interface
   * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
+* [cached_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/cached_gbwt.h): Cached query interface
+  * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
 * [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h): Query interface
   * Includes [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h)
   * Includes [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h)
