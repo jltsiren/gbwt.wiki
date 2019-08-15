@@ -37,7 +37,13 @@ We split the BWT into **records**. Each record corresponds to a **node** *v* in 
 
 See [[File Formats]] for further details.
 
-## References
+## Citing GBWT
+
+Jouni Sirén, Erik Garrison, Adam M. Novak, Benedict Paten, and Richard Durbin: **Haplotype-aware graph indexes**. Proc. WABI 2018, LIPIcs 113, pp. 4:1-4:13, Helsinki, Finland, August 20-22, 2018. DOI: [10.4230/LIPIcs.WABI.2018.4](https://doi.org/10.4230/LIPIcs.WABI.2018.4)
+
+Extended version accepted to Bioinformatics.
+
+## Other references
 
 Richard Durbin: **Efficient haplotype matching and storage using the Positional Burrows-Wheeler Transform (PBWT)**.
 Bioinformatics 30(9):1266-1272, 2014.
