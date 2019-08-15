@@ -37,7 +37,7 @@ The following functions operate on the **cache itself**:
 
 * `size_type cacheSize() const`: **Number of records** in the cache.
 * `size_type cacheCapacity() const`: **Hash table size**. When the **load factor** reaches `MAX_LOAD_FACTOR`, it will initiate **rehashing**.
-* `void clearCache() const`: **Clear** the cache.
+* `void clearCache()`: **Clear** the cache.
 
 Inserting new records to the cache may **invalidate references** to the cached records. Hence the records are accessed through **cache offsets** instead. The following functions operate on cache offsets:
 
