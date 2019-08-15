@@ -11,7 +11,7 @@ Caching is useful for workloads that **repeatedly access** the same subset of no
 ```
 class CachedGBWT
 {
-  const GBWT& index;
+  const GBWT* index;
   mutable std::vector<edge_type>        cache_index;
   mutable std::vector<CompressedRecord> cached_records;
 };
