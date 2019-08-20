@@ -51,6 +51,13 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 
 GBWT construction is based on creating an empty index with the **default constructor** `DynamicGBWT()` and then **inserting** sequences into it with one or more `DynamicGBWT::insert()` calls. There are also ways to **merge** existing GBWTs.
 
+After the GBWT index has been built, the `DynamicGBWT` object can be **serialized** or **converted** to `GBWT`. The conversion can be done using with a constructor or assignment:
+
+```
+GBWT(const DynamicGBWT& source)
+GBWT& operator=(const DynamicGBWT& source)
+```
+
 ### Single batch
 
 If you can generate the sequences **incrementally**, this options allows building the GBWT without storing the sequences explicitly. These functions are **single-threaded**. They are also **space-efficient**, as they use the text directly as an input without additional buffering.
