@@ -14,7 +14,7 @@
 
 ## Public interface
 
-Everything is in namespace `gbwt`.
+Everything is in namespace `gbwt`. Use linker option `-lgbwt` to link against the GBWT library.
 
 * [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h): Construction interface
   * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
