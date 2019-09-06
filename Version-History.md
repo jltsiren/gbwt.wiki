@@ -4,7 +4,7 @@
 
 ## Releases
 
-### v1.0 (2019-08-06)
+### v1.0 (2019-09-06)
 
 * Option to force the phasing of homozygous variants (default on).
 * `CachedGBWT`: A caching layer for workloads that repeatedly access the same subset of nodes.
