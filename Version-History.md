@@ -1,6 +1,6 @@
 ## Current version
 
-* ...1
+* ...
 
 ## Releases
 
