@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Ignore metadata from empty GBWTs during merging.
 
 ## Releases
 
