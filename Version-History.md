@@ -1,6 +1,7 @@
 ## Current version
 
 * Ignore metadata from empty GBWTs during merging.
+* Construction from paths with a large number of starting nodes is faster.
 
 ## Releases
 
