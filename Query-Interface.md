@@ -55,7 +55,7 @@ These are **fast inline functions**, unless otherwise noted.
 * `size_type sequences() const`: **Number of paths** (sequences) in the index.
 * `size_type sigma() const`: **Alphabet size**; largest node identifier + 1.
 * `size_type effective() const`: **Effective alphabet size**; largest record identifier + 1.
-* `size_type runs() const`: **Number of runs** in the BWT. Expensive.
+* `std::pair<size_type, size_type> runs() const`: **Number of runs** in the BWT. The first value is the number of **concrete** runs in the encoding, while the second value is the number of **logical** runs. (Each endmarker is a separate logical run.) Expensive.
 * `size_type samples() const`: **Number of sampled path identifiers** in the index. Expensive in `DynamicGBWT`.
 * `bool bidirectional() const`: Does the index support **bidirectional search**?
 
