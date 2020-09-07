@@ -2,12 +2,23 @@
 
 **Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase number**, and a running **count** for the same sample/contig/phase combination. Each sample and contig may also have a **unique** string as its **name**.
 
+### Data model
+
+* **Samples** and **contigs** are **semantically meaningful** fields. Selecting paths by sample or contig should yield meaningful results.
+* **Contigs** should correspond to **non-overlapping** objects such as reference contigs/paths or graph components.
+* **Phase number** can be used for differentiating **fully overlapping** paths for the same sample and contig. The field is typically used for haplotypes in diploid/polyploid samples.
+* **Haplotype count** should be equal to the number of distinct **(sample, phase) pairs**.
+* The **count** field can be used for **non-overlapping** or **potentially overlapping** paths with the same sample and contig.
+* If there are multiple **phase numbers** in use, selecting paths by **sample**, **contig**, and **phase** should yield meaningful results. For example, this could retrieve path fragments that can be ordered by the count field.
+
 ### Version history
 
 |Metadata format version|GBWT version|Changes|
 |:---------------------:|:----------:|:------|
 |1                      |v0.9        |Path/sample/contig names. Compatible with version 0.|
 |0                      |v0.7        | |
+
+## Technical information
 
 ### Samples, haplotypes, and contigs
 
