@@ -62,7 +62,8 @@ The r-index uses the following variants of the `find()` / `extend()` queries (se
 ```
 SearchState find(node_type node, size_type& first) const
 template<class Iterator> SearchState find(Iterator begin, Iterator end, size_type& first) const
-SearchState extend(SearchState state, node_type node, size_type& first) const;
+
+SearchState extend(SearchState state, node_type node, size_type& first) const
 template<class Iterator> SearchState extend(SearchState state, Iterator begin, Iterator end, size_type& first) const
 ```
 
@@ -76,6 +77,16 @@ The r-index version `locate()` can optionally take the **first occurrence** as a
 std::vector<size_type> locate(SearchState state, size_type first = NO_POSITION) const
 std::vector<size_type> locate(node_type node, range_type range, size_type first = NO_POSITION) const
 ```
+
+**Example:**
+
+```
+size_type first;
+SearchState state = r_index.find(pattern.begin(), pattern.end(), first);
+std::vector<size_type> result = r_index.locate(state, first);
+```
+
+This searches for `vector_type pattern` in `FastLocate r_index` and stores the **identifiers** of the paths containing it in `result`.
 
 ### Low-level interface
 
