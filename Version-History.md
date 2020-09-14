@@ -1,10 +1,14 @@
 ## Current version
 
-* Ignore metadata from empty GBWTs during merging.
-* Construction from paths with a large number of starting nodes is faster.
-* `FastLocate`: Optional fast `locate()` structure based on the r-index.
+* ...
 
 ## Releases
+
+### v1.1 (2020-09-14)
+
+* `FastLocate`: Optional fast `locate()` structure based on the r-index.
+* Ignore metadata from empty GBWTs during merging.
+* Construction from paths with a many different starting nodes is faster.
 
 ### v1.0 (2019-09-06)
 
