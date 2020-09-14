@@ -90,6 +90,26 @@ This searches for `vector_type pattern` in `FastLocate r_index` and stores the *
 
 ### Low-level interface
 
+A **suffix array value** (`offset`) encodes both a **path identifier** (`seq_id`) and a **sequence offset** `seq_offset` in `size_type`. As a result, the product of the number of sequences and the length of the longest sequence must fit in 64 bits.
+
+```
+size_type pack(size_type seq_id, size_type seq_offset) const
+size_type seqId(size_type offset) const
+size_type seqOffset(size_type offset) const
+std::pair<size_type, size_type> unpack(size_type offset) const
+```
+
+* `pack()`: **Encode** path identifier and sequence offset as a **suffix array value**.
+* `seqId()`: **Extract** the **path identifier**.
+* `seqOffset()`: **Extract** the **sequence offset**.
+* `unpack()`: **Decode** the **path identifier** and the **sequence offset** (in this order).
+
+```
+size_type locateNext(size_type prev) const
+```
+
+Given the **value** `prev` at unknown **suffix array** offset `i`, return the **next value** at suffix array offset `i + 1`.
+
 ## File format
 
 ### Versions
