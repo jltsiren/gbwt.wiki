@@ -7,7 +7,7 @@ The implementation is based on the original r-index described in:
 Travis Gagie, Gonzalo Navarro, and Nicola Prezza: **Fully Functional Suffix Trees and Optimal Text Searching in BWT-Runs Bounded Space**.
 Journal of the ACM, 2020. DOI: [10.1145/3375890](https://doi.org/10.1145/3375890)
 
-The r-index stores one **suffix array sample** at the start and end of each **logical run** in the BWT. (A logical run is either a maximal run of actual nodes or a single occurrence of the endmarker node in the BWT.) In contrast, the default `locate()` structure stores **document array samples** at fixed intervals. Because the r-index is based on global properties of the sequences, it must be **rebuilt** whenever the GBWT changes.
+The r-index stores one **suffix array sample** at the start and end of each **logical run** in the BWT. (A logical run is either a maximal run of actual nodes or a single occurrence of the endmarker node in the BWT.) In contrast, the default `locate()` structure stores the **path identifiers** (samples the **document array**) at fixed intervals. Because the r-index is based on global properties of the sequences, it must be **rebuilt** whenever the GBWT changes.
 
 In a typical case, the r-index uses **3-4 times more space** than the BWT itself and much more than the default `locate()` structure with sample rate 1024. In a 1000GP GBWT, it can report roughly **1.5 million occurrences/second**. In contrast, the default structure can report ~10 thousand individual occurrences/second or ~100 thousand occurrences/second when reporting ranges of occurrences.
 
