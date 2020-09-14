@@ -104,6 +104,8 @@ std::pair<size_type, size_type> unpack(size_type offset) const
 * `seqOffset()`: **Extract** the **sequence offset**.
 * `unpack()`: **Decode** the **path identifier** and the **sequence offset** (in this order).
 
+The following function is the backbone of the r-index:
+
 ```
 size_type locateNext(size_type prev) const
 ```
