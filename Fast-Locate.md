@@ -149,6 +149,7 @@ struct FastLocate::Header
   std::uint64_t max_length;
   std::uint64_t flags;
 };
+```
 
 * `tag`: Must be `0x6B3741D8`.
 * `version`: R-index version. Must be `1`.
