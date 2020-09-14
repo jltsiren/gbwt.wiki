@@ -96,7 +96,7 @@ This searches for `vector_type pattern` in `FastLocate r_index` and stores the *
 
 ### Low-level interface
 
-A **suffix array value** (`offset`) encodes both a **path identifier** (`seq_id`) and a **sequence offset** `seq_offset` in `size_type`. As a result, the product of the number of sequences and the length of the longest sequence must fit in 64 bits.
+A **suffix array value** (`offset`) encodes both a **path identifier** (`seq_id`) and a **sequence offset** (`seq_offset`) in `size_type`. As a result, the product of the number of sequences and the length of the longest sequence must fit in 64 bits.
 
 ```
 size_type pack(size_type seq_id, size_type seq_offset) const
