@@ -9,7 +9,7 @@ Journal of the ACM, 2020. DOI: [10.1145/3375890](https://doi.org/10.1145/3375890
 
 The r-index stores one **suffix array sample** at the start and end of each **logical run** in the BWT. In contrast, the default `locate()` structure stores **document array samples** at fixed intervals. Because the r-index is based on global properties of the sequences, it must be **rebuilt** whenever the GBWT changes.
 
-In a typical case, the r-index uses **3-4 times more space** than the BWT itself and much more than the default `locate()` structure with sample rate 1024. In a 1000GP GBWT, it can report roughly 1.5 million occurrences/second. In contrast, the default structure can report ~10 thousand individual hits/second or ~100 thousand hits/second when reporting ranges of hits.
+In a typical case, the r-index uses **3-4 times more space** than the BWT itself and much more than the default `locate()` structure with sample rate 1024. In a 1000GP GBWT, it can report roughly **1.5 million occurrences/second**. In contrast, the default structure can report ~10 thousand individual occurrences/second or ~100 thousand occurrences/second when reporting ranges of occurrences.
 
 ## Construction
 
