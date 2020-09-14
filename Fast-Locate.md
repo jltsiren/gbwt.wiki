@@ -1,13 +1,13 @@
 ## General
 
-The **r-index** is a fast `locate()` structure that can be used to augment the **compressed GBWT**. It is defined in [fast_locate.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h).
+The **r-index** is a fast `locate()` structure that can be used to augment the **compressed GBWT**. It is defined as class `FastLocate` in [fast_locate.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h).
 
 The implementation is based on the original r-index described in:
 
 Travis Gagie, Gonzalo Navarro, and Nicola Prezza: **Fully Functional Suffix Trees and Optimal Text Searching in BWT-Runs Bounded Space**.
 Journal of the ACM, 2020. DOI: [10.1145/3375890](https://doi.org/10.1145/3375890)
 
-The r-index stores one **suffix array sample** at the start and end of each **logical run** in the BWT. In contrast, the default `locate()` structure stores **document array samples** at fixed intervals. Because the r-index is based on global properties of the sequences, it must be **rebuilt** whenever the GBWT changes.
+The r-index stores one **suffix array sample** at the start and end of each **logical run** in the BWT. (A logical run is either a maximal run of actual nodes or a single occurrence of the endmarker node in the BWT.) In contrast, the default `locate()` structure stores **document array samples** at fixed intervals. Because the r-index is based on global properties of the sequences, it must be **rebuilt** whenever the GBWT changes.
 
 In a typical case, the r-index uses **3-4 times more space** than the BWT itself and much more than the default `locate()` structure with sample rate 1024. In a 1000GP GBWT, it can report roughly **1.5 million occurrences/second**. In contrast, the default structure can report ~10 thousand individual occurrences/second or ~100 thousand occurrences/second when reporting ranges of occurrences.
 
@@ -15,10 +15,38 @@ In a typical case, the r-index uses **3-4 times more space** than the BWT itself
 
 ### Interface
 
-### Construction tool
+```
+explicit FastLocate(const GBWT& source)
+```
 
-## Operations
+The construction is very straightforward. It extracts all sequences from the GBWT using multiple **OMP threads** and stores the suffix array samples at the start/end of each logical run. After the extraction has finished, the construction **sorts and compresses** the samples.
 
 ### Serialization and loading
 
-### Queries
+Like other GBWT structures, the r-index uses the **SDSL interface** for serialization and loading.
+
+```
+size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
+void load(std::istream& in)
+```
+
+The r-index cannot be used without the GBWT. After the index has been loaded, the GBWT must be set explicitly.
+
+```
+void setGBWT(const GBWT& source)
+```
+
+### Construction tool
+
+## Queries
+
+### High-level interface
+
+### Low-level interface
+
+## File format
+
+### Versions
+
+### Contents
+
