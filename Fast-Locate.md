@@ -21,6 +21,8 @@ explicit FastLocate(const GBWT& source)
 
 The construction is very straightforward. It extracts all sequences from the GBWT using multiple **OMP threads** and stores the suffix array samples at the start/end of each logical run. After the extraction has finished, the construction **sorts and compresses** the samples.
 
+By default, the construction writes some statistics to `stderr`. This can be adjusted with the **verbosity settings**.
+
 ### Serialization and loading
 
 Like other GBWT structures, the r-index uses the **SDSL interface** for serialization and loading.
@@ -37,6 +39,17 @@ void setGBWT(const GBWT& source)
 ```
 
 ### Construction tool
+
+`build_ri` is a simple tool for building the r-index.
+
+```
+build_ri [options] base_name
+```
+
+The tool reads `base_name.gbwt`, builds the r-index, and writes it to `base_name.ri`.
+
+* `-t N`: Use `N` parallel extraction threads.
+* `-v`: Verify the r-index. This requires the original sequences in file `base_name`.
 
 ## Queries
 
