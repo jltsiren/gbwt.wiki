@@ -57,6 +57,24 @@ The r-index is a structure that **enumerates the suffixes** of the sequences in 
 
 ### High-level interface
 
+```
+SearchState find(node_type node, size_type& first) const
+
+template<class Iterator>
+SearchState find(Iterator begin, Iterator end, size_type& first) const;
+
+SearchState extend(SearchState state, node_type node, size_type& first) const;
+
+template<class Iterator>
+SearchState extend(SearchState state, Iterator begin, Iterator end, size_type& first) const;
+```
+
+```
+std::vector<size_type> locate(SearchState state, size_type first = NO_POSITION) const
+
+std::vector<size_type> locate(node_type node, range_type range, size_type first = NO_POSITION) const
+```
+
 ### Low-level interface
 
 ## File format
