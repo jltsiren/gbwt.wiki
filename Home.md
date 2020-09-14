@@ -7,6 +7,7 @@
   * [[Node / path identifiers|Identifiers]]
   * Construction: [[Direct construction|Construction Interface]] | [[Merging|GBWT Merging]] | [[Removing sequences|Removing Sequences]]
   * Queries: [[Low-level queries|Query Interface]] | [[Searching|Search Interface]] | [[Cached GBWT|Cached GBWT]]
+  * [[R-index locate structure|Fast Locate]]
   * [[Haplotype generation|Haplotype Generation]]
   * [[Metadata|Metadata]]
 * [[Benchmarks|Construction Benchmarks]]
@@ -19,6 +20,8 @@ Everything is in namespace `gbwt`. Use linker option `-lgbwt` to link against th
 * [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h): Construction interface
   * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
 * [cached_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/cached_gbwt.h): Cached query interface
+  * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
+* [fast_locate.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h): R-index locate structure
   * Includes [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h)
 * [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h): Query interface
   * Includes [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h)
