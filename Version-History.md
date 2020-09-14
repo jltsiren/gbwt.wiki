@@ -2,7 +2,7 @@
 
 * Ignore metadata from empty GBWTs during merging.
 * Construction from paths with a large number of starting nodes is faster.
-* Optional fast `locate()` structure based on the r-index.
+* `FastLocate`: Optional fast `locate()` structure based on the r-index.
 
 ## Releases
 
