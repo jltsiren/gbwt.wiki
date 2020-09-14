@@ -11,6 +11,12 @@ The r-index stores one **suffix array sample** at the start and end of each **lo
 
 In a typical case, the r-index uses **3-4 times more space** than the BWT itself and much more than the default `locate()` structure with sample rate 1024. In a 1000GP GBWT, it can report roughly **1.5 million occurrences/second**. In contrast, the default structure can report ~10 thousand individual occurrences/second or ~100 thousand occurrences/second when reporting ranges of occurrences.
 
+### Versions
+
+|R-index version|GBWT version|Changes|
+|:-------------:|:----------:|:------|
+|1              |v1.1        |First version.|
+
 ## Construction
 
 ### Interface
@@ -113,8 +119,3 @@ size_type locateNext(size_type prev) const
 Given the **value** `prev` at unknown **suffix array** offset `i`, return the **next value** at suffix array offset `i + 1`.
 
 ## File format
-
-### Versions
-
-### Contents
-
