@@ -132,3 +132,9 @@ class FastLocate
   sdsl::int_vector<0> comp_to_run;
 };
 ```
+
+* `header`: R-index **header** (see below).
+* `samples`: The suffix array value at the **start** of each logical run in the BWT. In **lexicographic order**.
+* `last`: The suffix array value at the **end** of each logical run in the BWT. In **text order**, with the values marked with 1-bits.
+* `last_to_run`: The **run identifier** for each marked position in `last`.
+* `comp_to_run`: The cumulative **number of logical runs** before each record in the BWT.
