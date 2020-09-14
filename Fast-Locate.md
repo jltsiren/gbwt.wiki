@@ -55,23 +55,25 @@ The tool reads `base_name.gbwt`, builds the r-index, and writes it to `base_name
 
 The r-index is a structure that **enumerates the suffixes** of the sequences in lexicographic order. Because the GBWT is an FM-index of the **reverse sequences**, the implementation actually enumerates the **reverse prefixes**. For best results, use the r-index version of `find()` that returns the **first occurrence** in the range in addition to the range itself. The occurrence can then be given as a **seed** to a `locate()` query. If no seed is given, the `locate()` query uses the start of the **first run** overlapping with the range as a seed. This may cause significant slowdown if the runs are long but the range is short.
 
-### High-level interface
+### Searching
+
+The r-index uses the following variants of the `find()` / `extend()` queries (see [[Search Interface|Search Interface]]).
 
 ```
 SearchState find(node_type node, size_type& first) const
-
-template<class Iterator>
-SearchState find(Iterator begin, Iterator end, size_type& first) const;
-
+template<class Iterator> SearchState find(Iterator begin, Iterator end, size_type& first) const
 SearchState extend(SearchState state, node_type node, size_type& first) const;
-
-template<class Iterator>
-SearchState extend(SearchState state, Iterator begin, Iterator end, size_type& first) const;
+template<class Iterator> SearchState extend(SearchState state, Iterator begin, Iterator end, size_type& first) const
 ```
+
+If the search is **successful** (the returned state is non-empty), `first` will contain the **first occurrence** in the range.
+
+### Locating the occurrences
+
+The r-index version `locate()` can optionally take the **first occurrence** as a seed. If no seed is given, the query will be slower. See also [[Search Interface|Search Interface]].
 
 ```
 std::vector<size_type> locate(SearchState state, size_type first = NO_POSITION) const
-
 std::vector<size_type> locate(node_type node, range_type range, size_type first = NO_POSITION) const
 ```
 
