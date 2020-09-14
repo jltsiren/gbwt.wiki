@@ -138,3 +138,19 @@ class FastLocate
 * `last`: The suffix array value at the **end** of each logical run in the BWT. In **text order**, with the values marked with 1-bits.
 * `last_to_run`: The **run identifier** for each marked position in `last`.
 * `comp_to_run`: The cumulative **number of logical runs** before each record in the BWT.
+
+### Header
+
+```
+struct FastLocate::Header
+{
+  std::uint32_t tag;
+  std::uint32_t version;
+  std::uint64_t max_length;
+  std::uint64_t flags;
+};
+
+* `tag`: Must be `0x6B3741D8`.
+* `version`: R-index version. Must be `1`.
+* `max_length`: Length of the longest sequence in the index. Used for `pack()` / `unpack()`.
+* `flags`: Must be `0`.
