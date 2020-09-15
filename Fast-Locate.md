@@ -59,7 +59,9 @@ The tool reads `base_name.gbwt`, builds the r-index, and writes it to `base_name
 
 ## Queries
 
-The r-index is a structure that **enumerates the suffixes** of the sequences in lexicographic order. Because the GBWT is an FM-index of the **reverse sequences**, the implementation actually enumerates the **reverse prefixes**. For best results, use the r-index version of `find()` that returns the **first occurrence** in the range in addition to the range itself. The occurrence can then be given as a **seed** to a `locate()` query. If no seed is given, the `locate()` query uses the start of the **first run** overlapping with the range as a seed. This may cause significant slowdown if the runs are long but the range is short.
+The r-index is a structure that **enumerates the suffixes** of the sequences in lexicographic order. Because the GBWT is an FM-index of the **reverse sequences**, the implementation actually enumerates the **reverse prefixes**.
+
+For best results, use the r-index version of `find()` that returns the **first occurrence** in the range in addition to the range itself. The occurrence can then be given as a **seed** to a `locate()` query. If no seed is given, the `locate()` query uses the start of the **first run** overlapping with the range as a seed. This may cause significant slowdown if the runs are long but the range is short. In such cases, it may be better to **repeat the search** for the final pattern using the r-index `find()`.
 
 ### Searching
 
