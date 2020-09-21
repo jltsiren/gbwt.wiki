@@ -1,6 +1,6 @@
 ## Current version
 
-* Direct `GBWT` to `DynamicGBWT` construction.
+* Direct `GBWT` to `DynamicGBWT` conversion.
 
 ## Releases
 
