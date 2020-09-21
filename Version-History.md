@@ -1,6 +1,7 @@
 ## Current version
 
 * Direct `GBWT` to `DynamicGBWT` conversion.
+* Temporary files are now thread-safe.
 
 ## Releases
 
