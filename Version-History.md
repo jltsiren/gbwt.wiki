@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Direct `GBWT` to `DynamicGBWT` construction.
 
 ## Releases
 
