@@ -6,7 +6,7 @@ The **reference** is a **node sequence** (a path). Each **variant site** corresp
 
 The intervals for adjacent sites may **overlap**. If a haplotype has the **reference allele** at one of the overlapping sites, the **alternate allele** takes priority. If **both sites** have alternate alleles, it may still be possible to **resolve** the overlap by **removing** reference nodes from the end of the generated path and by **skipping** reference nodes at the start of the second alternate allele. If an overlap cannot be resolved, the second site can be **ignored** or it can cause a **phase break**. In the latter case, the current haplotype ends after the first site and a **new haplotype** starts from the second site.
 
-By default, **phasing information** is stored in **temporary files** that are deleted when the program exits. There is an option to make the files **permanent**.
+By default, **phasing information** is stored in **temporary files** that are deleted when the object is deleted. The files can also be created as **permanent files**, and they can be turned into **persistent files** that are deleted when the program exits.
 
 ### Version history
 
@@ -318,6 +318,10 @@ Most member functions should only be used through `generateHaplotypes()`. The fo
 * `size_type size() const`: The number of **samples** in the object.
 * `size_type sites() const`: The number of **variant sites** in the object.
 * `size_type bytes() const`: The size of the **temporary file** in bytes.
+
+### Persistent files
+
+If the object is backed by a **temporary file**, the file can be made **persistent** by calling `makePersistent()`. The call has no effect if the object is backed by a permanent file.
 
 ## Haplotype generation
 
