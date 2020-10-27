@@ -2,6 +2,7 @@
 
 * Direct `GBWT` to `DynamicGBWT` conversion.
 * Temporary files are now thread-safe.
+* An option to use persistent phasing files for haplotype generation. These files persist when the associated object is deleted, but they are still deleted when the program exits.
 
 ## Releases
 
