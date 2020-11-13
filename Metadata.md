@@ -125,7 +125,8 @@ The metadata record itself has an interface defined in [metadata.h](https://gith
 * `std::vector<size_type> findPaths(size_type sample_id, size_type contig_id) const`: Sorted list of **path identifiers** for sample `sample_id` and contig `contig_id`.
 * `std::vector<size_type> pathsForSample(size_type sample_id) const`: Sorted list of **path identifiers** for sample `sample_id`.
 * `std::vector<size_type> pathsForContig(size_type contig_id) const`: Sorted list of **path identifiers** for contig `contig_id`.
-* `void addPath(const PathName& path)`: **Append** an new path name.
+* `void addPath(const PathName& path)`: **Append** a new path name.
+* `void addPath(size_type sample, size_type contig, size_type phase, size_type count)`: **Append** a new path name.
 * `void clearPathNames()`: **Remove** path names from the metadata.
 
 In a **bidirectional index**, metadata **path identifier** `i` corresponds to GBWT path identifiers `Path::encode(i, false)` and `Path::encode(i, true)`.
