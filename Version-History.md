@@ -4,6 +4,7 @@
 * Temporary files are now thread-safe.
 * An option to use persistent phasing files for haplotype generation. These files persist when the associated object is deleted, but they are still deleted when the program exits.
 * The fast GBWT merging algorithm now works with overlapping node id ranges as long as the non-empty records do not overlap.
+* `metadata_tool` now prints metadata or removes it completely.
 
 ## Releases
 
