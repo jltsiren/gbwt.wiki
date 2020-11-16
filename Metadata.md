@@ -156,16 +156,13 @@ In a **bidirectional index**, metadata **path identifier** `i` corresponds to GB
 
 ## Metadata tool
 
-The `metadata_tool` tool can be used to view metadata and make some changes to it. The tool **reads** the index from a file, makes all the requested metadata **updates** and prints basic **information** on the index. If the metadata was updated, the index will be **written** back to the original file.
+The `metadata_tool` tool can be used to view and remove metadata. By default, the tool prints the **basic metadata**.
 
 ```
 metadata_tool [options] basename
 ```
 
-* `-s N`: Set the number of samples to `N`.
-* `-h N`: Set the number of haplotypes to `N`.
-* `-c N`: Set the number of contigs to `N`.
-* `-P`: Remove all path names.
-* `-S`: Remove all sample names.
-* `-C`: Remove all contig names.
-* `-r`: Remove all metadata.
+* `-s`: Print all sample names.
+* `-c`: Print all contig names.
+* `-p`: Print all path names.
+* `-r`: Remove all metadata and overwrite the original index.
