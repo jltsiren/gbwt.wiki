@@ -34,8 +34,8 @@ By default, the construction writes some statistics to `stderr`. This can be adj
 Like other GBWT structures, the r-index uses the **SDSL interface** for serialization and loading.
 
 ```
-size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
-void load(std::istream& in)
+size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const;
+void load(std::istream& in);
 ```
 
 The r-index cannot be used without the GBWT. After the index has been loaded, the GBWT must be set explicitly.
@@ -68,11 +68,11 @@ For best results, use the r-index version of `find()` that returns the **first o
 The r-index uses the following variants of the `find()` / `extend()` queries (see [[Search Interface|Search Interface]]).
 
 ```
-SearchState find(node_type node, size_type& first) const
-template<class Iterator> SearchState find(Iterator begin, Iterator end, size_type& first) const
+SearchState find(node_type node, size_type& first) const;
+template<class Iterator> SearchState find(Iterator begin, Iterator end, size_type& first) const;
 
-SearchState extend(SearchState state, node_type node, size_type& first) const
-template<class Iterator> SearchState extend(SearchState state, Iterator begin, Iterator end, size_type& first) const
+SearchState extend(SearchState state, node_type node, size_type& first) const;
+template<class Iterator> SearchState extend(SearchState state, Iterator begin, Iterator end, size_type& first) const;
 ```
 
 If the search is **successful** (the returned state is non-empty), `first` will contain the **first occurrence** in the range.
@@ -82,8 +82,8 @@ If the search is **successful** (the returned state is non-empty), `first` will 
 The r-index version `locate()` can optionally take the **first occurrence** as a seed. If no seed is given, the query will be slower. See also [[Search Interface|Search Interface]].
 
 ```
-std::vector<size_type> locate(SearchState state, size_type first = NO_POSITION) const
-std::vector<size_type> locate(node_type node, range_type range, size_type first = NO_POSITION) const
+std::vector<size_type> locate(SearchState state, size_type first = NO_POSITION) const;
+std::vector<size_type> locate(node_type node, range_type range, size_type first = NO_POSITION) const;
 ```
 
 **Example:**
@@ -101,10 +101,10 @@ This searches for `vector_type pattern` in `FastLocate r_index` and stores the *
 A **suffix array value** (`offset`) encodes both a **path identifier** (`seq_id`) and a **sequence offset** (`seq_offset`) in `size_type`. As a result, the product of the number of sequences and the length of the longest sequence must fit in 64 bits.
 
 ```
-size_type pack(size_type seq_id, size_type seq_offset) const
-size_type seqId(size_type offset) const
-size_type seqOffset(size_type offset) const
-std::pair<size_type, size_type> unpack(size_type offset) const
+size_type pack(size_type seq_id, size_type seq_offset) const;
+size_type seqId(size_type offset) const;
+size_type seqOffset(size_type offset) const;
+std::pair<size_type, size_type> unpack(size_type offset) const;
 ```
 
 * `pack()`: **Encode** path identifier and sequence offset as a **suffix array value**.
