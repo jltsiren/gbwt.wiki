@@ -4,7 +4,7 @@ GBWT is built by inserting sequences in **batches** to a dynamic FM-index (`Dyna
 
 **Batch size** provides a time/space trade-off. Large batches require more **memory**, as the sequences must be loaded into memory. On the other hand, if the sequences are **aligned** (to some extent), the number of **records** modified in each step remains small, and the algorithm is faster.
 
-Each batch must consist of **entire sequences**. If batch size is specified in number of nodes and the last sequence is not fully contained in the batch, the actual batch size will be **smaller than specified**.
+Each batch must consist of **entire sequences**. If batch size is specified in number of nodes and the last sequence is not fully contained in the batch, the actual batch size will be **smaller than specified**. For best performance, each batch should consist of at least `DynamicGBWT::MIN_SEQUENCES_PER_BATCH` similar sequences.
 
 Some construction options support inserting sequences in **both orientations**. When using this option, the node identifiers are assumed to be **already encoded** with `Node::encode()`, so that the identifier of the reverse node can be determined with `Node::reverse()`. See [[Identifiers]] for further details.
 
