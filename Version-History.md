@@ -1,13 +1,17 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v1.2 (2021-01-22)
+
+* Uses C++14 and the vgteam fork of SDSL.
 * Direct `GBWT` to `DynamicGBWT` conversion.
 * Temporary files are now thread-safe.
 * An option to use persistent phasing files for haplotype generation. These files persist when the associated object is deleted, but they are still deleted when the program exits.
 * The fast GBWT merging algorithm now works with overlapping node id ranges as long as the non-empty records do not overlap.
 * `metadata_tool` now prints metadata or removes it completely.
-* Uses the vgteam fork of SDSL.
-
-## Releases
 
 ### v1.1 (2020-09-14)
 
