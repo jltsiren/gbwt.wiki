@@ -92,13 +92,8 @@
 
 ### Other ideas
 
-* Use two records for the endmarker in bidirectional indexes.
-  * With one endmarker, the BWT contains an alternating sequence of initial and final nodes of a chromosome.
 * Use binary search in `DynamicGBWT::tryLocate()`.
 * Inverse suffix array functionality.
   * Get offset for a path in a given node.
-* Compressed to dynamic GBWT conversion.
 * Encode the destination of the first outgoing edge relative to the current node.
-* Incremental construction without buffering: Make the `Sequence` objects public and extend each sequence by one node at a time.
-  * This only works with forward orientation.
 * Memory-mapped compressed GBWT.
