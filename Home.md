@@ -12,6 +12,7 @@
   * [[Metadata|Metadata]]
 * [[Benchmarks|Construction Benchmarks]]
 * [[Version history|Version History]]
+* [[Ideas that have not been implemented|Other Ideas]]
 
 ## Public interface
 
