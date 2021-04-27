@@ -154,6 +154,20 @@ In a **bidirectional index**, metadata **path identifier** `i` corresponds to GB
 * `std::vector<size_type> removeSample(size_type sample_id)`: Removes all metadata for **sample identifier** `sample_id`. Returns the list of removed **path identifiers**.
 * `std::vector<size_type> removeContig(size_type contig_id)`: Removes all metadata for **contig identifier** `contig_id`. Returns the list of removed **path identifiers**.
 
+When a sample / contig is removed, old sample / contig / path ids may be invalidated. Hence samples and contigs should be removed **one at a time**:
+
+```
+void removeSamples(DynamicGBWT& index, const std::vector<std::string>& sample_names)
+{
+  for(const std::string& name : sample_names)
+  {
+    size_type sample_id = index.metadata.sample(name);
+    std::vector<size_type> paths = index.metadata.removeSample(sample_id);
+    index.remove(paths);
+  }
+}
+```
+
 ## Metadata tool
 
 The `metadata_tool` tool can be used to view and remove metadata. By default, the tool prints the **basic metadata**.
