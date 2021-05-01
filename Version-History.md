@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Supports 64-bit ARM.
 
 ## Releases
 
