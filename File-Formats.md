@@ -1,9 +1,10 @@
 ## General
 
-This describes the **current version** of the GBWT file format. The default extension is `.gbwt`.
+This describes the **current version** of the GBWT file format using SDSL data structures. The file format using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md) is documented [on a separate page](https://github.com/jltsiren/gbwt/blob/master/SERIALIZATION.md). The default extension is `.gbwt`.
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
+|5                  |v1.3        |Support for serialization using Simple-SDS structures. Metadata version 2. Compatible with versions 1 to 4.|
 |4                  |v0.9        |Metadata version 1 with path/sample/contig names. Compatible with versions 1 to 3.|
 |3                  |v0.7        |Optional metadata in the index. Compatible with versions 1 and 2.|
 |2                  |v0.5        |A flag for bidirectional search in the header. Compatible with version 1.|
@@ -55,6 +56,7 @@ struct GBWTHeader
 * The following flags are stored in the bitfield `flags`:
   * `FLAG_BIDIRECTIONAL = 0x0001`: The index supports bidirectional search.
   * `FLAG_METADATA = 0x0002`: The index contains metadata.
+  * `FLAG_SIMPLE_SDS = 0x0004`: The index is serialized using simple-sds structures.
 * The index contains `sequences` sequences of total length `size`.
 * `offset` defines the maximal range of node identifiers with no records.
 * `alphabet_size` is the largest node identifier + 1.
