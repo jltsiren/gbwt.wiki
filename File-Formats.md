@@ -33,9 +33,10 @@ The dynamic FM-index is used for **construction**.
 ```
 class DynamicGBWT
 {
-  GBWTHeader                 header;
-  std::vector<DynamicRecord> bwt;
-  Metadata                   metadata;
+  GBWTHeader                         header;
+  std::map<std::string, std::string> tags;
+  std::vector<DynamicRecord>         bwt;
+  Metadata                           metadata;
 };
 ```
 
@@ -88,10 +89,11 @@ Note that the serialized index can be loaded as either `GBWT` or `DynamicGBWT`.
 ```
 class GBWT
 {
-  GBWTHeader  header;
-  RecordArray bwt;
-  DASamples   da_samples;
-  Metadata    metadata;
+  GBWTHeader                         header;
+  std::map<std::string, std::string> tags;
+  RecordArray                        bwt;
+  DASamples                          da_samples;
+  Metadata                           metadata;
 };
 ```
 
@@ -218,6 +220,22 @@ A **path name** is a combination of **sample identifier**, **contig identifier**
 ## Support structures
 
 ### String array
+
+```
+class StringArray
+{
+  sdsl::int_vector<0> index;
+  std::vector<char>   strings;
+};
+```
+
+A **string array** stores multiple concatenated strings in a single array. This reduces the overhead from memory allocations and enables fast serialization and loading. The string with identifier `i` is stored between offsets `index[i]` and `index[i + 1]` of vector `strings`.
+
+### Tags
+
+**Tags** are **key-value pairs** can be used for arbitrary **annotations**. They are serialized as `StringArray`, where strings with an even identifier are keys and the following strings are the corresponding values. The keys are **case-insensitive**.
+
+Key `source` indicates the library used for serializing the GBWT. This library corresponds to value `jltsiren/gbwt`.
 
 ### Dictionary
 
