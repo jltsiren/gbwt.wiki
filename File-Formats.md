@@ -154,6 +154,22 @@ struct DASamples
 
 ## Metadata
 
+```
+class Metadata
+{
+  MetadataHeader        header;
+  std::vector<PathName> path_names;
+  Dictionary            sample_names;
+  Dictionary            contig_names;
+};
+```
+
+* `path_names` is either absent or contains a unique name for each path.
+* `sample_names` is either absent or contains a unique name for each sample.
+* `contig_names` is either absent or contains a unique name for each contig.
+
+The name structures are present if and only if the corresponding flag is set in the header.
+
 See also: [[Metadata|Metadata]].
 
 ### Version history
@@ -164,9 +180,10 @@ See also: [[Metadata|Metadata]].
 |1                      |v0.9        |Path/sample/contig names. Compatible with version 0.|
 |0                      |v0.7        | |
 
+### Metadata header
 
 ```
-struct Metadata
+struct MetadataHeader
 {
   std::uint32_t tag;
   std::uint32_t version;
@@ -174,17 +191,42 @@ struct Metadata
   std::uint64_t haplotype_count;
   std::uint64_t contig_count;
   std::uint64_t flags;
-
-  std::vector<PathName> path_names;
-  Dictionary            sample_names;
-  Dictionary            contig_names;
 };
 ```
-* Currently `tag` must be `0x6B375E7A` and `version` must be `1`.
+
+* Currently `tag` must be `0x6B375E7A` and `version` must be `2`.
 * The following flags are stored in the bitfield `flags`:
   * `FLAG_PATH_NAMES = 0x0001`: The metadata contains path names.
   * `FLAG_SAMPLE_NAMES = 0x0002`: The metadata contains sample names.
   * `FLAG_CONTIG_NAMES = 0x0004`: The metadata contains contig names.
-* The index contains `haplotype_count` haplotypes of `sample_count` samples over `contig_count` contigs.
-* See [[Metadata|Metadata]] for further details.
+* There are there are `sample_count` samples with `haplotype_count` haplotypes over `contig_count` contigs.
 
+### Path names
+
+```
+struct PathName
+{
+  path_name_type sample;
+  path_name_type contig;
+  path_name_type phase;
+  path_name_type count;
+};
+```
+
+A **path name** is a combination of **sample identifier**, **contig identifier**, **phase number**, and **running count**. Type `path_name_type` is either `short_type` or `size_type`, depending on whether `GBWT_SAVE_MEMORY` has been defined (see [[Data Types]]). Each sample/phase combination represents a **haplotype**.
+
+## Support structures
+
+### String array
+
+### Dictionary
+
+```
+class Dictionary
+{
+  StringArray         strings;
+  sdsl::int_vector<0> sorted_ids;
+};
+```
+
+A **dictionary** stores the mapping between **names** and **identifiers**. The names are stored in `strings`. Array `sorted_ids` stores the identifiers in the **lexicographic order** of names.
