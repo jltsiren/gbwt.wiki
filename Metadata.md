@@ -117,3 +117,4 @@ metadata_tool [options] basename
 * `-p`: Print all path names.
 * `-t`: Print all tags.
 * `-r`: Remove all metadata and overwrite the original index.
+* `-O`: Output SDSL format instead of simple-sds format.
