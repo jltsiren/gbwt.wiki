@@ -4,6 +4,8 @@ GBWT indexes can be **merged** using various algorithms. Merging is primarily us
 
 In the following, we merge the **current index** with the **input index**. The input index is assumed to be the **smaller** one. If the merging encounters an unrecoverable error, it terminates the program with `std::exit(EXIT_FAILURE)`.
 
+Merging indexes also merges the **metadata** but discards the **tags**.
+
 See also: [[Direct construction|Construction Interface]]
 
 ### Insertion algorithm
@@ -40,6 +42,7 @@ merge_gbwt [options] -o output input1 input2 [input3 ...]
 The program reads `input1.gbwt`, **inserts the sequences** from `input2.gbwt` (and further inputs) to it, and writes the merged index to `output.gbwt`. For best performance, `input1` should be the **largest input**.
 
 * `-o X`: Write the output to `X.gbwt`. Required.
+* `-O`: Output SDSL format instead of simple-sds format.
 
 **Example:** `merge_gbwt -o merged large small1 small2` inserts the sequences from `small1.gbwt` and `small2.gbwt` to `large.gbwt` and writes the merged index to `merged.gbwt`.
 
