@@ -11,14 +11,6 @@
 * The **count** field can be used for **non-overlapping** or **potentially overlapping** paths with the same sample and contig.
 * If there are multiple **phase numbers** in use, selecting paths by **sample**, **contig**, and **phase** should yield meaningful results. For example, this could retrieve path fragments that can be ordered by the count field.
 
-### Version history
-
-|Metadata format version|GBWT version|Changes|
-|:---------------------:|:----------:|:------|
-|2                      |v1.3        |Serialization using simple-sds data structures. Compatible with versions 0 to 1.|
-|1                      |v0.9        |Path/sample/contig names. Compatible with version 0.|
-|0                      |v0.7        | |
-
 ## Technical information
 
 ### Samples, haplotypes, and contigs
@@ -40,63 +32,6 @@ The `build_gbwt` tool automatically creates metadata when the index is built fro
 By default, samples and contigs will be **merged by names**. Otherwise the **insertion algorithm** and the **parallel algorithm** will assume new samples for the same contigs, while the **fast algorithm** will assume new contigs for the same samples. In any case, **path names** from the **input index** will be appended to the names in the **current index**.
 
 Merging also updates the **haplotype count**. If the samples are **merged by name** and the index contains **path names**, the number of haplotypes will be counted from the path names. If there are no path names, the new number of haplotypes will be **estimated** from the old sample and haplotype counts. When merging indexes with **same samples**, the haplotype count remains unchanged. When there are **new samples** the new haplotype count is the sum of the old counts.
-
-## Data formats
-
-See also [[File Formats|File Formats]].
-
-### Path names
-
-```
-struct PathName
-{
-  path_name_type sample;
-  path_name_type contig;
-  path_name_type phase;
-  path_name_type count;
-};
-```
-
-A **path name** is a combination of **sample identifier**, **contig identifier**, **phase number**, and **running count**. Type `path_name_type` is either `short_type` or `size_type`, depending on whether `GBWT_SAVE_MEMORY` has been defined (see [[Data Types]]). Each sample/phase combination represents a **haplotype**.
-
-### Dictionaries
-
-```
-class Dictionary
-{
-  sdsl::int_vector<0> offsets;
-  sdsl::int_vector<0> sorted_ids;
-  std::vector<char> data;
-};
-```
-
-A **dictionary** stores the mapping between **names** and **identifiers**. The names are concatenated in `data`, and the name with identifier `i` is stored between iterators `data.begin() + offsets[i]` and `data.begin() + offsets[i + 1]`. Array `sorted_ids` stores the identifiers in the **lexicographic order** of names.
-
-### Metadata record
-
-```
-class Metadata
-{
-  std::uint32_t tag;
-  std::uint32_t version;
-  std::uint64_t sample_count;
-  std::uint64_t haplotype_count;
-  std::uint64_t contig_count;
-  std::uint64_t flags;
-
-  std::vector<PathName> path_names;
-  Dictionary            sample_names;
-  Dictionary            contig_names;
-};
-```
-
-* Currently `tag` must be `0x6B375E7A` and `version` must be `1`.
-* The following flags are stored in the bitfield `flags`:
-  * `FLAG_PATH_NAMES = 0x0001`: The metadata contains path names.
-  * `FLAG_SAMPLE_NAMES = 0x0002`: The metadata contains sample names.
-  * `FLAG_CONTIG_NAMES = 0x0004`: The metadata contains contig names.
-* There are there are `sample_count` samples with `haplotype_count` haplotypes over `contig_count` contigs.
-* `path_names`, `sample_names`, and `contig_names` contain the corresponding names.
 
 ## Interface
 
