@@ -1,6 +1,6 @@
 ## General
 
-This describes the **current version** of the GBWT file format using SDSL data structures. The file format using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md) is documented [on a separate page](https://github.com/jltsiren/gbwt/blob/master/SERIALIZATION.md). All tools output the simple-sds format by default, with an option for using the SDSL format.
+This describes the **current version** of the GBWT file format based on the in-memory SDSL data structures. The file format using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md) is documented [on a separate page](https://github.com/jltsiren/gbwt/blob/master/SERIALIZATION.md). All tools output the simple-sds format by default, with an option for using the SDSL format.
 
 The default extension is `.gbwt`.
 
@@ -78,30 +78,6 @@ struct DynamicRecord
 * `body_size` is the length of the BWT in this record.
 * `edge_type`, `run_type`, and `sample_type` are all pairs of 32-bit integers.
 
-### Metadata
-
-```
-struct Metadata
-{
-  std::uint32_t tag;
-  std::uint32_t version;
-  std::uint64_t sample_count;
-  std::uint64_t haplotype_count;
-  std::uint64_t contig_count;
-  std::uint64_t flags;
-
-  std::vector<PathName> path_names;
-  Dictionary            sample_names;
-  Dictionary            contig_names;
-};
-```
-* Currently `tag` must be `0x6B375E7A` and `version` must be `1`.
-* The following flags are stored in the bitfield `flags`:
-  * `FLAG_PATH_NAMES = 0x0001`: The metadata contains path names.
-  * `FLAG_SAMPLE_NAMES = 0x0002`: The metadata contains sample names.
-  * `FLAG_CONTIG_NAMES = 0x0004`: The metadata contains contig names.
-* The index contains `haplotype_count` haplotypes of `sample_count` samples over `contig_count` contigs.
-* See [[Metadata|Metadata]] for further details.
 
 ## Compressed index
 
@@ -175,3 +151,40 @@ struct DASamples
 * `bwt_ranges` is a bitvector over the concatenated offset space of the records with samples. 1-bits mark the beginning of each record, and `bwt_select` is used for finding the 1-bits.
 * `sampled_offsets` is another bitvector over the concatenated offset spaces, marking the sampled offsets with 1-bits. `sample_rank` gives a rank among the samples.
 * `array` contains the sampled path identifiers.
+
+## Metadata
+
+See also: [[Metadata|Metadata]].
+
+### Version history
+
+|Metadata format version|GBWT version|Changes|
+|:---------------------:|:----------:|:------|
+|2                      |v1.3        |Serialization using simple-sds data structures. Compatible with versions 0 to 1.|
+|1                      |v0.9        |Path/sample/contig names. Compatible with version 0.|
+|0                      |v0.7        | |
+
+
+```
+struct Metadata
+{
+  std::uint32_t tag;
+  std::uint32_t version;
+  std::uint64_t sample_count;
+  std::uint64_t haplotype_count;
+  std::uint64_t contig_count;
+  std::uint64_t flags;
+
+  std::vector<PathName> path_names;
+  Dictionary            sample_names;
+  Dictionary            contig_names;
+};
+```
+* Currently `tag` must be `0x6B375E7A` and `version` must be `1`.
+* The following flags are stored in the bitfield `flags`:
+  * `FLAG_PATH_NAMES = 0x0001`: The metadata contains path names.
+  * `FLAG_SAMPLE_NAMES = 0x0002`: The metadata contains sample names.
+  * `FLAG_CONTIG_NAMES = 0x0004`: The metadata contains contig names.
+* The index contains `haplotype_count` haplotypes of `sample_count` samples over `contig_count` contigs.
+* See [[Metadata|Metadata]] for further details.
+
