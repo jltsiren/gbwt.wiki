@@ -39,6 +39,7 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 * `-p`: The inputs are parsed VCF files. See [[Haplotype Generation]].
 * `-P X`: Only use phasing information from file `X`. May repeat. Use with `-p`.
 * `-r`: Insert the sequences in both orientations. This is required for bidirectional search.
+* `-R`: Resample the sequence ids in the loaded index (implies `-l`).
 * `-s N`: Use sample interval `N`. Default: 1024. Use 0 for no samples.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
