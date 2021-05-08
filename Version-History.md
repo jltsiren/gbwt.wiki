@@ -1,6 +1,9 @@
 ## Current version
 
 * Supports 64-bit ARM.
+* Serialization using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md).
+* Serialization and loading use exceptions to handle failures.
+* Requires version 2.3 of the vgteam fork of SDSL.
 
 ## Releases
 
