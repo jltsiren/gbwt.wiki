@@ -1,6 +1,8 @@
 ## General
 
-This describes the **current version** of the GBWT file format using SDSL data structures. The file format using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md) is documented [on a separate page](https://github.com/jltsiren/gbwt/blob/master/SERIALIZATION.md). The default extension is `.gbwt`.
+This describes the **current version** of the GBWT file format using SDSL data structures. The file format using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md) is documented [on a separate page](https://github.com/jltsiren/gbwt/blob/master/SERIALIZATION.md). All tools output the simple-sds format by default, with an option for using the SDSL format.
+
+The default extension is `.gbwt`.
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
