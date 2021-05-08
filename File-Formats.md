@@ -55,7 +55,7 @@ struct GBWTHeader
 };
 ```
 
-* Currently `tag` must be `0x6B376B37` and `version` must be `4`.
+* Currently `tag` must be `0x6B376B37` and `version` must be `5`.
 * The following flags are stored in the bitfield `flags`:
   * `FLAG_BIDIRECTIONAL = 0x0001`: The index supports bidirectional search.
   * `FLAG_METADATA = 0x0002`: The index contains metadata.
@@ -78,7 +78,6 @@ struct DynamicRecord
 
 * `body_size` is the length of the BWT in this record.
 * `edge_type`, `run_type`, and `sample_type` are all pairs of 32-bit integers.
-
 
 ## Compressed index
 
