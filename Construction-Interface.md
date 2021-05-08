@@ -168,13 +168,25 @@ builder.swapIndex(existing_index);
 
 This example first creates a `GBWTBuilder`, using the width of the largest node identifier `max_id` in reverse orientation as `node_width`. It then swaps the index with an existing index and inserts all sequences from `sequences` in both orientations. Finally it finishes the construction and swaps the contents of the index back to `existing_index`.
 
+## Resampling
+
+Both compressed and dynamic GBWT indexes can be **resampled** with a new **sample interval**. Resampling traverses all indexed paths using **multiple threads** and replaces the existing document array samples with new ones.
+
+```
+void resample(size_type sample_interval)
+```
+
+* `sample_interval`: New sample interval. `0` means that only the final position on each path should be sampled.
+
 ## Serialization
 
-GBWT can use both **SDSL** and **simple-sds** serialization interfaces. When loading serialized indexes, both interfaces automatically detect and handle indexes serialized using the other interface.
+GBWT can use both **SDSL** and **simple-sds** serialization interfaces. When loading serialized indexes, both interfaces **automatically detect** and handle indexes serialized using the other interface.
 
-Serialization depends on iostream exceptions for handling I/O failures. `sdsl::simple_sds::InvalidData` is thrown if the loaded data fails sanity checks.
+Serialization depends on **iostream exceptions** for handling I/O errors. `sdsl::simple_sds::InvalidData` is thrown if the loaded data fails **sanity checks**.
 
 ### Simple-SDS format
+
+The simple-sds format is an **interchange format** between GBWT implementations. The serialized file is usually slightly smaller than the compressed in-memory representation. If the loaded index does not contain document array samples, it is automatically **resampled** with the default sample interval.
 
 ```
 void simple_sds_serialize(std::ostream& out) const
@@ -191,6 +203,8 @@ void simple_sds_load(std::istream& in)
 The `serialize_to()` / `load_from()` functions enable iostream exceptions.
 
 ### SDSL format
+
+The SDSL format matches the **in-memory representation** closely.
 
 ```
 size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
