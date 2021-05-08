@@ -20,6 +20,7 @@ The program reads `base_name.gbwt`, **removes** the sequences with **identifiers
 
 * `-c N`: Use chunks of `N` sequences per search thread.
 * `-o X`: Write the output to `X.gbwt`.
+* `-O`: Output SDSL format instead of simple-sds format.
 * `-r`: Remove the range of sequences `seq1` to `seq2` (inclusive). Requries exactly two sequence arguments.
 * `-S`: Remove all sequences for the sample name `seq1`. Requires metadata with sample and path names.
 * `-C`: Remove all sequences for the contig name `seq1`. Requires metadata with contig and path names.
