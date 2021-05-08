@@ -35,6 +35,7 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 * `-i X`: Insert the sequences to an existing index `X.gbwt`.
 * `-L X`: Read a list of file names from file `X`, one file per line. Use these as phasing files. May repeat. Use with `-p`.
 * `-o X`: Use `X` as the base name for output.
+* `-O`: Output SDSL format instead of simple-sds format.
 * `-p`: The inputs are parsed VCF files. See [[Haplotype Generation]].
 * `-P X`: Only use phasing information from file `X`. May repeat. Use with `-p`.
 * `-r`: Insert the sequences in both orientations. This is required for bidirectional search.
@@ -169,7 +170,27 @@ This example first creates a `GBWTBuilder`, using the width of the largest node 
 
 ## Serialization
 
-GBWT uses the **SDSL interface** for serializing and loading structures.
+GBWT can use both **SDSL** and **simple-sds** serialization interfaces. When loading serialized indexes, both interfaces automatically detect and handle indexes serialized using the other interface.
+
+Serialization depends on iostream exceptions for handling I/O failures. `sdsl::simple_sds::InvalidData` is thrown if the loaded data fails sanity checks.
+
+### Simple-SDS format
+
+```
+void simple_sds_serialize(std::ostream& out) const
+void simple_sds_load(std::istream& in)
+```
+
+* `out`: Any output stream.
+* `in`: Any input stream.
+
+**Example:** `sdsl::simple_sds::serialize_to(index, filename);` writes `index` to `filename`.
+
+**Example:** `GBWT index; sdsl::simple_sds::load_from(index, filename);` loads `index` from `filename`.
+
+The `serialize_to()` / `load_from()` functions enable iostream exceptions.
+
+### SDSL format
 
 ```
 size_type serialize(std::ostream& out, sdsl::structure_tree_node* v = nullptr, std::string name = "") const
@@ -183,6 +204,8 @@ void load(std::istream& in)
 **Example:** `sdsl::store_to_file(index, filename);` writes `index` to `filename`.
 
 **Example:** `GBWT index; sdsl::load_from_file(index, filename);` loads `index` from `filename`.
+
+The `store_to_file()` / `load_from_file()` functions do not enable iostream exceptions.
 
 ## References
 
