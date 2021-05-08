@@ -15,6 +15,7 @@
 
 |Metadata format version|GBWT version|Changes|
 |:---------------------:|:----------:|:------|
+|2                      |v1.3        |Serialization using simple-sds data structures. Compatible with versions 0 to 1.|
 |1                      |v0.9        |Path/sample/contig names. Compatible with version 0.|
 |0                      |v0.7        | |
 
@@ -179,4 +180,5 @@ metadata_tool [options] basename
 * `-s`: Print all sample names.
 * `-c`: Print all contig names.
 * `-p`: Print all path names.
+* `-t`: Print all tags.
 * `-r`: Remove all metadata and overwrite the original index.
