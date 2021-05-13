@@ -201,7 +201,7 @@ void simple_sds_load(std::istream& in)
 
 **Example:** `GBWT index; sdsl::simple_sds::load_from(index, filename);` loads `index` from `filename`.
 
-The `serialize_to()` / `load_from()` functions enable iostream exceptions.
+The `serialize_to()` / `load_from()` functions enable iostream exceptions. They throw `sdsl::simple_sds::CannotOpenFile` if the file cannot be opened.
 
 ### SDSL format
 
