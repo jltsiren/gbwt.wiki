@@ -6,7 +6,7 @@ The default extension is `.gbwt`.
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
-|5                  |v1.3        |Support for serialization using Simple-SDS structures. Metadata version 2. Compatible with versions 1 to 4.|
+|5                  |v1.3        |Support for serialization using Simple-SDS structures. Tags structure. Metadata version 2. Compatible with versions 1 to 4.|
 |4                  |v0.9        |Metadata version 1 with path/sample/contig names. Compatible with versions 1 to 3.|
 |3                  |v0.7        |Optional metadata in the index. Compatible with versions 1 and 2.|
 |2                  |v0.5        |A flag for bidirectional search in the header. Compatible with version 1.|
@@ -33,10 +33,10 @@ The dynamic FM-index is used for **construction**.
 ```
 class DynamicGBWT
 {
-  GBWTHeader                         header;
-  std::map<std::string, std::string> tags;
-  std::vector<DynamicRecord>         bwt;
-  Metadata                           metadata;
+  GBWTHeader                 header;
+  Tags                       tags;
+  std::vector<DynamicRecord> bwt;
+  Metadata                   metadata;
 };
 ```
 
@@ -88,11 +88,11 @@ Note that the serialized index can be loaded as either `GBWT` or `DynamicGBWT`.
 ```
 class GBWT
 {
-  GBWTHeader                         header;
-  std::map<std::string, std::string> tags;
-  RecordArray                        bwt;
-  DASamples                          da_samples;
-  Metadata                           metadata;
+  GBWTHeader  header;
+  Tags        tags;
+  RecordArray bwt;
+  DASamples   da_samples;
+  Metadata    metadata;
 };
 ```
 
