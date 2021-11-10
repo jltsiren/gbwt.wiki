@@ -90,6 +90,15 @@ These operations are based on **positions** expressed as a combination of a **no
 
 ### Bidirectional LF-mapping
 
+These functions require a bidirectional index.
+
+```
+edge_type inverseLF(node_type from, size_type i) const`
+edge_type inverseLF(edge_type position) const
+```
+
+Inverse LF-mapping from node `from` offset `i` moves to the **previous node** on the path. It is several times slower than going forward.
+
 ```
 range_type bdLF(SearchState state, node_type to, size_type& reverse_offset) const
 ```
