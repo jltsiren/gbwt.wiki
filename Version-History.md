@@ -5,6 +5,7 @@
   * Optional serialization using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md).
   * `Tags` structure storing arbitrary key-value pairs.
   * Compatible with versions 1-4.
+* `inverseLF()`: Follow the sequence backward in a bidirectional index.
 * Serialization and loading use exceptions to handle failures.
 * Requires version 2.3 of the vgteam fork of SDSL.
 
