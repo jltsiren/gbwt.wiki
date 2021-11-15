@@ -1,15 +1,20 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v1.3 (2021-11-15)
+
 * Supports 64-bit ARM.
 * File format version 5:
   * Optional serialization using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md).
   * `Tags` structure storing arbitrary key-value pairs.
   * Compatible with versions 1-4.
+  * Uses `Metadata` version 2 (compatible with versions 0-1).
 * `inverseLF()`: Follow the sequence backward in a bidirectional index.
 * Serialization and loading use exceptions to handle failures.
-* Requires version 2.3 of the vgteam fork of SDSL.
-
-## Releases
+* Requires the [vgteam fork](https://github.com/vgteam/sdsl-lite) of SDSL.
 
 ### v1.2 (2021-01-22)
 
