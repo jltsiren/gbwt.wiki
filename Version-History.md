@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* Empty paths are fully supported (but still discouraged).
 
 ## Releases
 
