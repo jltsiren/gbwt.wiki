@@ -1,6 +1,6 @@
 ## General
 
-All queries use a **single thread**. They check that the query parameters are **valid**. The following functions are member functions of `GBWT` and `DynamicGBWT`. The structures are defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h) and [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h), respectively.
+All queries use a **single thread**. They check that the query parameters are **valid**. The following functions are member functions of `GBWT`, `CachedGBW`, and `DynamicGBWT`. The structures are defined in [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h), [cached_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/cached_gbwt.h), and [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h), respectively.
 
 See [[Query Interface]] for the definitions of **search states**.
 
