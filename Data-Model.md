@@ -17,6 +17,10 @@ There is [[a separate page|Identifiers]] for further discussion on node and path
 * Each path is terminated by **endmarker** node *0* (`ENDMARKER`), which is not a real node of the graph.
 * **Path identifiers** are integers starting from *0* denoting the order of insertion.
 
+## Empty paths
+
+The GBWT assumes a **node-centric** graph where **paths** are sequences of **node visits**. Empty paths are supported but discouraged, because they are unintuitive. Unlike in an edge-centric graph where paths are sequences of node transitions, an empty path is not located anywhere in the graph. As a result, algorithms based on, for example, partitioning a graph into components may fail to handle empty paths properly.
+
 ## Construction and input format
 
 ```
