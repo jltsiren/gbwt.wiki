@@ -20,7 +20,7 @@ See also: [[Data model|Data Model]] | [[Merging|GBWT Merging]]
 
 ## Construction tool
 
-The main construction tool is `build_gbwt`. It is effectively **single-threaded**, though it uses separate threads for reading the input and for building the index.
+The main construction tool is `build_gbwt`. It is effectively **single-threaded**, though it uses separate threads for reading the input and for building the index. Unless otherwise specified, each input file is assumed to be a serialized `sdsl::int_vector<0>`.
 
 ```
 build_gbwt [options] input1 [input2 ...]
@@ -41,6 +41,8 @@ This builds an index for **all input files** `output.gbwt`. If no output is spec
 * `-r`: Insert the sequences in both orientations. This is required for bidirectional search.
 * `-R`: Resample the sequence ids in the loaded index (implies `-l`).
 * `-s N`: Use sample interval `N`. Default: 1024. Use 0 for no samples.
+* `-S`: Skip overlapping variants. Use with `-p`.
+* `-t`: The inputs are text files containing one path per line. Each path is a comma-separated list of node identifiers.
 * `-v`: Verify the correctness of the index with various queries based on the input.
 
 **Example:** `build_gbwt -b 200 input` reads the sequences from `input`, builds the GBWT in batches of 200 million nodes, and writes the index to `input.gbwt`.
