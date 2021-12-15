@@ -2,6 +2,7 @@
 
 * Empty paths are fully supported (but still discouraged).
 * Text input format for `build_gbwt` (mostly for testing).
+* The broken CMake support has been removed.
 
 ## Releases
 
