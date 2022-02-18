@@ -1,10 +1,14 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v1.3.1 (2022-02-17)
+
 * Empty paths are fully supported (but still discouraged).
 * Text input format for `build_gbwt` (mostly for testing).
 * The broken CMake support has been removed.
-
-## Releases
 
 ### v1.3 (2021-11-15)
 
