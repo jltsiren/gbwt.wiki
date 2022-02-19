@@ -1,6 +1,6 @@
 ## General
 
-**Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase number**, and a running **count** for the same sample/contig/phase combination. Each sample and contig may also have a **unique** string as its **name**.
+**Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase number**, and a running **count** for the same sample/contig/phase combination. The count field names each path name **unique**. Each sample and contig may also have a **unique** string as its **name**.
 
 ### Data model
 
