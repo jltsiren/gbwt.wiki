@@ -6,10 +6,19 @@
 
 * **Samples** and **contigs** are **semantically meaningful** fields. Selecting paths by sample or contig should yield meaningful results.
 * **Contigs** should correspond to **non-overlapping** objects such as reference contigs/paths or graph components.
-* **Phase number** can be used for differentiating **fully overlapping** paths for the same sample and contig. The field is typically used for haplotypes in diploid/polyploid samples.
+* **Phase number** (or **haplotype identifier**) can be used for differentiating **fully overlapping** paths for the same sample and contig. The field is typically used for haplotypes in diploid/polyploid samples.
 * **Haplotype count** should be equal to the number of distinct **(sample, phase) pairs**.
-* The **count** field can be used for **non-overlapping** or **potentially overlapping** paths with the same sample and contig.
+* The **count** (or **fragment identifier**) field can be used for **non-overlapping** or **potentially overlapping** paths with the same sample and contig.
 * If there are multiple **phase numbers** in use, selecting paths by **sample**, **contig**, and **phase** should yield meaningful results. For example, this could retrieve path fragments that can be ordered by the count field.
+
+### Ideal data model
+
+Path names are unique and hierarchical.
+
+* Sample name is the top-level name.
+* Contigs are non-overlapping parts of a sample. Their names should be shared between samples and should refer to the weakly connected components of the graph.
+* Haplotypes are overlapping parts of a (sample, contig). Their identifiers are arbitrary integers.
+* Fragments are non-overlapping parts of (sample, contig, haplotype). Their identifiers are arbitrary integers, but the order of the identifiers for the same (sample, contig, haplotype) should match the order of the underlying sequences.
 
 ## Technical information
 
