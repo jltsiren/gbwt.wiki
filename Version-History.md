@@ -1,6 +1,7 @@
 ## Current version
 
-* ...
+* New functionality:
+  * `FastLocate::decompressSA()` and `FastLocate::decompressDA()` for decompressing the part of the suffix array / document array corresponding to a node.
 
 ## Releases
 
