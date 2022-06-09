@@ -96,6 +96,36 @@ std::vector<size_type> result = r_index.locate(state, first);
 
 This searches for `vector_type pattern` in `FastLocate r_index` and stores the **identifiers** of the paths containing it in `result`.
 
+### Decompressing the SA / DA
+
+The r-index can also decompress the part of the **suffix array** or the **document array** corresponding to a **node**. This is almost the same as `locate()`, but the duplicates are not filtered out and the results are returned in order.
+
+```
+std::vector<size_type> decompressSA(node_type node) const;
+std::vector<size_type> decompressDA(node_type node) const;
+```
+
+**Example:**
+
+```
+std::vector<size_type> result = r_index.decompressSA(node);
+for(size_type i = 0; i < result.size(); i++)
+{
+  result[i] = r_index.seqId(result[i]);
+}
+```
+
+This is equivalent to `decompressDA(node)`.
+
+**Example:**
+
+```
+std::vector<size_type> result = r_index.decompressDA(node);
+removeDuplicates(result, false);
+```
+
+This is equivalent to `r_index.locate(r_index.index->find(node))`.
+
 ### Low-level interface
 
 A **suffix array value** (`offset`) encodes both a **path identifier** (`seq_id`) and a **sequence offset** (`seq_offset`) in `size_type`. As a result, the product of the number of sequences and the length of the longest sequence must fit in 64 bits.
@@ -119,6 +149,12 @@ size_type locateNext(size_type prev) const;
 ```
 
 Given the **value** `prev` at unknown **suffix array** offset `i`, return the **next value** at suffix array offset `i + 1`.
+
+```
+size_type locateFirst(node_type node) const;
+```
+
+This returns the **first** suffix array value in the given **node**. It can be used as a starting point for **iterating** over the node, as in `decompressSA()` and `decompressDA()`.
 
 ## File format
 
