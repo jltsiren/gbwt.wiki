@@ -1,5 +1,6 @@
 ## Current version
 
+* `GBWTBuilder` (and related tools) will automatically increase buffer size if a sequence is too large for the buffer.
 * New functionality:
   * `FastLocate::decompressSA()` and `FastLocate::decompressDA()` for decompressing the part of the suffix array / document array corresponding to a node.
 
