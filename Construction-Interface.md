@@ -119,6 +119,8 @@ This inserts the sequences from file `input_name` into an empty GBWT in batches 
 
 `class GBWTBuilder` (defined in [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h)) provides a simple interface for **incremental construction**. Sequences are inserted into the **input buffer** one-by-one. When the buffer gets full, it is swapped with the **construction buffer**. A **worker thread** is then launched to insert the sequences in the construction buffer into the index.
 
+**2023-11-19:** `GBWTBuilder` will now **automatically increase** buffer size if a sequence is too large for the buffer. For best performance, buffer size should still be specified in advance.
+
 The `build_gbwt` tool and the `insert(text_buffer_type& text, ...)` function are based on `GBWTBuilder`.
 
 The **public interface** consists of the following member functions. The index itself can be accessed through the `index` member variable.
