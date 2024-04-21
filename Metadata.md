@@ -2,6 +2,9 @@
 
 **Metadata** is optional information associated with **path identifiers**. Each path can have a **name** that consists of four components: **sample identifier**, **contig identifier**, **phase number**, and a running **count** for the same sample/contig/phase combination. The count field names each path name **unique**. Each sample and contig may also have a **unique** string as its **name**.
 
+The internal representation of path names is an array of `PathName` objects that store each component as an integer.
+It is also possible to extract `FullPathName` objects that store sample/contig names as strings, converting the identifiers to strings if names are not present.
+
 ### Data model
 
 * **Samples** and **contigs** are **semantically meaningful** fields. Selecting paths by sample or contig should yield meaningful results.
@@ -67,6 +70,7 @@ The metadata record itself has an interface defined in [metadata.h](https://gith
 * `bool hasPathNames() const`: Does the metadata contain **path names**?
 * `size_type paths() const`: **Number of paths** in the metadata.
 * `const PathName& path(size_type i) const`: **Name** of the path with identifier `i`.
+* `FullPathName full_path(size_type i) const`: Return a standalone representation of the **name** of the path with identifier `i`.
 * `std::vector<size_type> findPaths(size_type sample_id, size_type contig_id) const`: Sorted list of **path identifiers** for sample `sample_id` and contig `contig_id`.
 * `std::vector<size_type> pathsForSample(size_type sample_id) const`: Sorted list of **path identifiers** for sample `sample_id`.
 * `std::vector<size_type> pathsForContig(size_type contig_id) const`: Sorted list of **path identifiers** for contig `contig_id`.
