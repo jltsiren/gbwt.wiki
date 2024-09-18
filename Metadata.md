@@ -70,7 +70,10 @@ The metadata record itself has an interface defined in [metadata.h](https://gith
 * `bool hasPathNames() const`: Does the metadata contain **path names**?
 * `size_type paths() const`: **Number of paths** in the metadata.
 * `const PathName& path(size_type i) const`: **Name** of the path with identifier `i`.
-* `FullPathName full_path(size_type i) const`: Return a standalone representation of the **name** of the path with identifier `i`.
+* `PathName path(const FullPathName& name) const`: **Internal representation** of the given path name (which may not exist in the metadata).
+* `FullPathName full_path(size_type i) const`: **Standalone representation** of the name of the path with identifier `i`.
+* `size_type findFragment(const PathName& name) const`: **Identifier** of the path with the largest `count <= name.count` matching the other three fields, or `paths()` if there is no such path.
+* `size_type findFragment(const FullPathName& name) const`: **Identifier** of the path with the largest `count <= name.fragment` matching the other three fields, or `paths()` if there is no such path.
 * `std::vector<size_type> findPaths(size_type sample_id, size_type contig_id) const`: Sorted list of **path identifiers** for sample `sample_id` and contig `contig_id`.
 * `std::vector<size_type> pathsForSample(size_type sample_id) const`: Sorted list of **path identifiers** for sample `sample_id`.
 * `std::vector<size_type> pathsForContig(size_type contig_id) const`: Sorted list of **path identifiers** for contig `contig_id`.
@@ -78,7 +81,7 @@ The metadata record itself has an interface defined in [metadata.h](https://gith
 * `void addPath(size_type sample, size_type contig, size_type phase, size_type count)`: **Append** a new path name.
 * `void clearPathNames()`: **Remove** path names from the metadata.
 
-In a **bidirectional index**, metadata **path identifier** `i` corresponds to GBWT path identifiers `Path::encode(i, false)` and `Path::encode(i, true)`.
+In a **bidirectional index**, metadata **path identifier** `i` corresponds to GBWT sequence identifiers `Path::encode(i, false)` and `Path::encode(i, true)`.
 
 ### Sample names
 
