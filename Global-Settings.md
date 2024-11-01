@@ -4,10 +4,10 @@ The construction writes **status information** to `stderr`. There are four possi
 
 |Level                |Numerical|Description|
 |---------------------|:-------:|-----------|
-|`Verbosity::SILENT`  |        0|No status information|
+|`Verbosity::SILENT`  |        0|No status information (default)|
 |`Verbosity::BASIC`   |        1|Basic progress information and statistics on the input and the final index|
 |`Verbosity::EXTENDED`|        2|Adds intermediate statistics for each batch|
-|`Verbosity::FULL`    |        3|Adds detailed information for each batch (default)|
+|`Verbosity::FULL`    |        3|Adds detailed information for each batch|
 
 ## Temporary files
 
