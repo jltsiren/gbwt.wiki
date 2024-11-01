@@ -1,5 +1,6 @@
 ## Current version
 
+* GBWT is now silent by default; adjust with `Verbosity::set()` if necessary.
 * `GBWTBuilder` (and related tools) will automatically increase buffer size if a sequence is too large for the buffer.
 * Metadata improvements:
   * `FullPathName`: A standalone version of `PathName` that stores sample/contig names/ids as strings without requiring `Metadata`.
