@@ -4,7 +4,7 @@ Graph BWT (GBWT) is a **substring index** for collections of **similar paths** i
 
 We build BWT for the **reverse** sequences, or equivalently sort the **reverse prefixes** of the paths in **lexicographic order**. As a result, **LF-mapping** moves forward on the paths.
 
-Note: **paths** and **sequences** are synonymous in GBWT. In general, we use "path" in high-level discussion and "sequence" when discussing implementation details.
+Note: **paths** and **sequences** are synonymous in GBWT. In general, we use "path" in high-level discussion and "sequence" when discussing implementation details. In some contexts, we use "path identifier" for the **unoriented** identifiers in [[metadata|Metadata]] and "sequence identifier" for the identifiers of **oriented** paths stored in a bidirectional GBWT.
 
 There is [[a separate page|Identifiers]] for further discussion on node and path identifiers.
 
