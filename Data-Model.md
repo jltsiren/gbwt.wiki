@@ -15,6 +15,7 @@ There is [[a separate page|Identifiers]] for further discussion on node and path
 * There are less than 2^32 **nodes** in the graph and less than 2^32 **occurrences** of each node in the collection.
 * The set of **node identifiers** is a **dense** subset of unsigned 32-bit integers in some range *[a,b]*.
 * Each path is terminated by **endmarker** node *0* (`ENDMARKER`), which is not a real node of the graph.
+* Because the GBWT is a **multi-string BWT**, LF-mapping does not work correctly with the endmarker.
 * **Path identifiers** are integers starting from *0* denoting the order of insertion.
 
 ## Empty paths
