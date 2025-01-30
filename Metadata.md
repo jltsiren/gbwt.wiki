@@ -120,6 +120,25 @@ void removeSamples(DynamicGBWT& index, const std::vector<std::string>& sample_na
 }
 ```
 
+## Fragmented haplotypes
+
+`struct FragmentMap` is a helper structure for dealing with **fragmented haplotypes**. A fragmented haplotype can be represented as a **chain** that consist of one or more paths sharing the sample, contig, and phase/haplotype fields in path metadata. The paths in a chain are ordered by the count/fragment field. If a chain consists of paths A, B, and C, the same chain in **reverse orientation** consists of reverse(C), reverse(B), and reverse(A).
+
+### Basic functionality
+
+* `FragmentMap(const Metadata& metadata)`: Build a `FragmentMap` from the **path names** in the metadata.
+* `size_type size() const`: **Number of chains** in the metadata.
+
+### Queries
+
+The following return `invalid_sequence()` when the arguments are invalid or the answer does not exist.
+
+* `size_type next(size_type path_id, bool is_reverse) const`: **Path identifier** of the **next** fragment in the chain in the given orientation.
+* `size_type oriented_next(size_type sequence_id) const`: **Sequence identifier** of the **next** fragment in the chain in the orientation implied by the argument.
+* `size_type prev(size_type path_id, bool is_reverse) const`: **Path identifier** of the **previous** fragment in the chain in the given orientation.
+* `size_type oriented_prev(size_type sequence_id) const`: **Sequence identifier** of the **previous** fragment in the chain in the orientation implied by the argument.
+* `size_type chain(size_type path_id) const`: **Chain identifier** (between 0 and `size() - 1`) for the given path.
+
 ## Metadata tool
 
 The `metadata_tool` tool can be used to view and remove metadata. By default, the tool prints the **basic metadata**.
