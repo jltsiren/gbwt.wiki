@@ -126,7 +126,7 @@ void removeSamples(DynamicGBWT& index, const std::vector<std::string>& sample_na
 
 ### Basic functionality
 
-* `FragmentMap(const Metadata& metadata)`: Build a `FragmentMap` from the **path names** in the metadata.
+* `FragmentMap(const Metadata& metadata, bool verbose)`: Build a `FragmentMap` from the **path names** in the metadata. If `verbose` is set, prints information on fragmented haplotypes to stderr.
 * `size_type size() const`: **Number of chains** in the metadata.
 
 ### Queries
