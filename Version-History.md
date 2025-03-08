@@ -1,5 +1,11 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v1.4 (2025-03-08)
+
 * GBWT is now silent by default; adjust with `Verbosity::set()` if necessary.
 * `GBWTBuilder` (and related tools) will automatically increase buffer size if a sequence is too large for the buffer.
 * Metadata improvements:
@@ -8,8 +14,6 @@
   * `FragmentMap`: A helper structure for working with fragmented haplotypes.
 * New functionality:
   * `FastLocate::decompressSA()` and `FastLocate::decompressDA()` for decompressing the part of the suffix array / document array corresponding to a node.
-
-## Releases
 
 ### v1.3.1 (2022-02-17)
 
