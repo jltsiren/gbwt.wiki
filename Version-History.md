@@ -1,6 +1,6 @@
 ## Current version
 
-* ...
+* GBWTs written by [GBWT-rs](https://github.com/jltsiren/gbwt-rs) will no longer be resampled if DA samples are present.
 
 ## Releases
 
