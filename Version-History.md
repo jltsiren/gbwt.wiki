@@ -2,6 +2,7 @@
 
 * GBWTs written by [GBWT-rs](https://github.com/jltsiren/gbwt-rs) will no longer be resampled if DA samples are present.
 * Replaced `view_type` with `std::string_view`.
+* Optional Zstandard compression for the sequences in Simple-SDS serialized `StringArray`.
 
 ## Releases
 
