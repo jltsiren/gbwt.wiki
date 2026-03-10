@@ -18,14 +18,20 @@
 
 Everything is in namespace `gbwt`. Use linker option `-lgbwt` to link against the GBWT library.
 
+### Main interface
+
 * [dynamic_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/dynamic_gbwt.h): Construction interface
 * [gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h): Query interface
 * [metadata.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h): GBWT metadata
+
+### Other operations
 
 * [algorithms.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/algorithms.h): Search algorithms
 * [cached_gbwt.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/cached_gbwt.h): Cached query interface
 * [fast_locate.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h): R-index locate structure
 * [variants.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/variants.h): Support structures for haplotype generation
+
+### Support functions and structures
 
 * [files.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/files.h): File formats
 * [support.h](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/support.h): Support structures
