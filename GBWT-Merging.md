@@ -20,6 +20,12 @@ When the **node ids do not overlap** between the GBWTs, the record for a particu
 
 The fast algorithm is inteded for merging the GBWTs for different **chromosomes** of the same genome. By building the chromosome-specific indexes in **parallel** and merging them into a whole-genome GBWT, we can significantly reduce the wall-clock time required for index construction.
 
+### Splitting algorithm
+
+The inverse of the fast algorithm is also supported: we can **split** a GBWT into disjoint subgraphs corresponding to sets of weakly connected components in the underlying graph. Splitting preserves **metadata** (but only if path names are present) but discards **tags**.
+
+We can also use the splitting algorithm for **extracing** only some subgraphs (e.g. a single chromosome from a whole-genome graph).
+
 ### Parallel algorithm
 
 This is an adaptation of the [BWT-merge](https://github.com/jltsiren/bwt-merge) algorithm for GBWT. The insertion algorithm **searches** for the input sequences in the current index, determines the **lexicographic rank** of each prefix of each sequence in the index, and **updates** the index immediately. In contrast, the parallel algorithm **stores** the lexicographic ranks, **sorts** them to form the **rank array**, and uses the rank array to **interleave** the GBWTs.
@@ -116,6 +122,37 @@ GBWT merged(inputs);
 ```
 
 This reads the GBWT indexes for the base names specified in the command line arguments and merges them into a single index.
+
+### Splitting algorithm
+
+The splitting algorithm is a GBWT member function:
+
+```
+std::vector<GBWT> split(size_type subgraphs, const std::function<size_type(node_type)>& mapping) const
+```
+
+* `subgraphs`: Number of subgraphs in the output.
+* `mapping`: A function that maps node identifiers to subgraph indexes, or to `subgraph` if the node should be left out.
+
+If `mapping` is not consistent with the weakly connected components of the graph, the outputs will likely be invalid.
+
+**Example:**
+
+```
+GBWT input;
+sdsl::load_from_file(input, argv[optind]);
+
+auto node_to_subgraph = [&](node_type node) -> size_type
+{
+  if(node >= Node::encode(11, false) && node <= Node::encode(17, true)) { return 0; }
+  if(node >= Node::encode(21, false) && node <= Node::encode(25, true)) { return 1; }
+  return 2;
+};
+std::vector<GBWT> subgraphs = input.split(2, node_to_subgraph);
+```
+
+This reads a GBWT index from a file given as a command line argument and splits it into two subgraphs.
+The first consists of nodes from 11 to 17 and the second of nodes from 21 to 25, in both orientations.
 
 ### Parallel algorithm
 
