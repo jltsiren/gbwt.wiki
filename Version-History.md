@@ -1,6 +1,7 @@
 ## Current version
 
-* ...
+* New functionality:
+  * `GBWT::split()`: Split a GBWT into disjoint partial indexes corresponding to (sets of) weakly connected components in the graph.
 
 ## Releases
 
