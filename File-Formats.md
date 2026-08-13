@@ -130,7 +130,7 @@ struct RecordArray
 
 * The array contains `records` records.
 * `index` marks the start of each record with 1-bits, while `select` is used for finding the 1-bits.
-* `data` is a byte array containing the encoding. Starting from Simple-SDS file format version `6`, this is compressed with Zstandard.
+* `data` is a byte array containing the encoding.
 
 ### Stored path identifiers
 
