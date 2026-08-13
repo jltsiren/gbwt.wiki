@@ -2,10 +2,13 @@
 
 This describes the **current version** of the GBWT file format based on the in-memory SDSL data structures. The file format using [simple-sds structures](https://github.com/jltsiren/simple-sds/blob/main/SERIALIZATION.md) is documented [on a separate page](https://github.com/jltsiren/gbwt/blob/master/SERIALIZATION.md). All tools output the simple-sds format by default, with an option for using the SDSL format.
 
+Specific versions of a `GBWT` / `DynamicGBWT` can be serialized with the member function `simple_sds_serialize_version()`. `GBWTHeader` describes the ranges of versions that can be read and written.
+
 The default extension is `.gbwt`.
 
 |File format version|GBWT version|Changes|
 |:-----------------:|:----------:|:------|
+|6                  |v1.6        |Simple-SDS serialization compresses the BWT with Zstandard. Compatible with versions 1 to 5.|
 |5                  |v1.3        |Support for serialization using Simple-SDS structures. Tags structure. Metadata version 2. Compatible with versions 1 to 4.|
 |4                  |v0.9        |Metadata version 1 with path/sample/contig names. Compatible with versions 1 to 3.|
 |3                  |v0.7        |Optional metadata in the index. Compatible with versions 1 and 2.|
@@ -127,7 +130,7 @@ struct RecordArray
 
 * The array contains `records` records.
 * `index` marks the start of each record with 1-bits, while `select` is used for finding the 1-bits.
-* `data` is a byte array containing the encoding.
+* `data` is a byte array containing the encoding. Starting from Simple-SDS file format version `6`, this is compressed with Zstandard.
 
 ### Stored path identifiers
 
