@@ -1,12 +1,16 @@
 ## Current version
 
+* ...
+
+## Releases
+
+### v1.6 (2026-08-19)
+
 * File format version 6:
   * Simple-SDS serialization uses Zstandard for compressing the BWT.
   * Compatible with versions 1–5.
 * New functionality:
   * `GBWT::split()`: Split a GBWT into disjoint partial indexes corresponding to (sets of) weakly connected components in the graph.
-
-## Releases
 
 ### v1.5 (2026-02-09)
 
