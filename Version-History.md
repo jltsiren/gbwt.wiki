@@ -1,6 +1,8 @@
 ## Current version
 
-* ...
+* `SequenceLocate`: A version of `FastLocate` defined over positions in the underlying haplotype sequences.
+  * Can be used for mapping between sequence and graph positions.
+  * Eventual version 2 of `FastLocate` will subsume the functionalities of `SequenceLocate`.
 
 ## Releases
 
